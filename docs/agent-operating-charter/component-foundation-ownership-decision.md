@@ -10,9 +10,8 @@ A descendant selector only reaches elements inside its actual DOM scope. A porta
 wrapper loses those rules, even when its React ancestors remain unchanged. Applying the scopes to `body` reaches
 ordinary portals mounted under `body`, but requiring that application-wide choice would defeat scoped consumption.
 
-The incomplete adaptation was leaving some component-owned defaults dependent on optional ancestor scopes. This does
-not establish that every portal, layering, or sizing problem has the same cause. Overlay priorities and Toast width
-require their own investigations.
+The incomplete adaptation was leaving some component-owned defaults dependent on optional ancestor scopes. Scope
+coverage alone does not establish the cause of an overlay stacking or sizing problem.
 
 ### Contract
 
@@ -47,7 +46,27 @@ For each proposed change, identify the source declaration, the actual rendered e
 foundation scopes, and the intended override. Check state selectors against the primitive's native and custom render
 contracts. Preserve existing disabled behavior unless disabled handling is explicitly in scope.
 
-### Button: First Completed Case
+### Direct Defaults And Supported Extensions
+
+shadcn's `* { @apply border-border outline-ring/50; }` selects each element directly. It does not pass border or outline
+color from `body` or a parent component. The rule supplies colors without creating visible borders or outlines;
+visibility also requires the corresponding width and style. `outline-ring/50` colors the CSS outline, not Tailwind's
+separate ring effect.
+
+Supply the equivalent NUI color on a component part when its recipe draws a border or outline without a color, or
+explicitly supports enabling one through a documented class-dependent recipe. Preserve existing explicit colors,
+transparent borders, and state-specific overrides. Check borders, outlines, and rings separately.
+
+Do not preassign both boundary colors to every component part merely because the upstream universal selector reaches
+it. Component readiness guarantees the supplied appearance and supported styling extensions; it does not promise
+shadcn defaults for arbitrary borders or outlines added to arbitrary elements by a consumer. Consumers can select a
+foundation scope for those additions or specify their own colors.
+
+Semantic color utilities still resolve through runtime tokens. A consumer can override `--nui-border` in a DOM ancestor
+to theme descendant component borders. This is custom-property inheritance, not inheritance of `border-color` itself.
+Caller classes remain last in `mcn` so a local border-color utility can replace the component default.
+
+### Button Styling Contract
 
 The Base UI Button source on the official page uses explicit transparent borders in the base, a semantic border and
 background for `outline`, and explicit focus/invalid border and ring colors. These already exist with NUI tokens.
@@ -55,20 +74,33 @@ Neither `ghost` nor `outline` specifies a resting text color. Both inherit from 
 application foreground, or a closer surface's foreground. A portalled surface with its own text color supplies that
 color to its descendants. React ancestry outside the portal does not supply CSS inheritance.
 
-The accepted correction is only `cursor-pointer` in the existing `buttonVariants` base. Caller `className` remains
-merged after the recipe, so `cursor-default` can override it. Existing disabled pointer-event suppression is preserved;
-this change does not resolve the separate [disabled-cursor audit](../../backlog/unify-disabled-cursor-feedback.md).
+Button supplies `cursor-pointer` in its existing `buttonVariants` base. Caller `className` remains
+merged after the recipe, so `cursor-default` can override it. The existing `disabled:pointer-events-none` suppression
+remains part of the Button recipe.
 
 Do not add `text-nui-foreground` to `ghost` or `outline`: it would replace the original contextual inheritance. Do not
 add border, outline, ring, or background defaults already supplied by the recipe. Button's `link` variant continues
 to select `nui-link` itself, reusing the ready-built recipe without requiring a `nui-links` ancestor.
 
-Verification for this change passed TypeScript, focused Biome, JS/declaration generation, the public declaration check,
-and CSS compilation. A focused runtime check confirmed that the recipe includes `cursor-pointer`, caller
-`cursor-default` replaces it through `mcn`, and the compiled CSS contains the pointer declaration. Browser verification
-of standalone and portalled Button rendering remains pending; the attempted headless browser launch did not complete.
+### Card Styling Contract
 
-### Next Components And Overlay Contents
+Card owns `bg-nui-card`, `text-nui-card-foreground`, and `ring-nui-foreground/10`. Its title, content, action, and
+footer
+retain inherited text; its description owns a muted foreground. Those roles do not require an ancestor foundation.
+
+CardFooter's upstream recipe draws a top border with `border-t` and relies on the universal rule for its color. NUI adds
+`border-nui-border` to Footer itself so the separator has the same semantic color outside a `nui-boundaries` scope.
+
+CardHeader's upstream `[.border-b]:pb-(--card-spacing)` adjusts bottom padding when the same Header element carries
+`border-b`. NUI preserves this as `[.border-b]:pb-(--nui-card-spacing)`. The conditional padding utility does not create
+a border: the consumer's `border-b` supplies its width. Header owns `border-nui-border` to preserve the upstream color
+for that supported extension without requiring a foundation ancestor. Default Header still has no visible border.
+
+Header and Footer keep caller `className` last. A consumer can use `border-b border-nui-primary` on Header, for example,
+to enable the separator with a different semantic color. Arbitrary Card content is not automatically assigned border
+or outline colors, and Card does not select the descendant-link foundation merely by containing anchors.
+
+### Review Procedure And Overlay Contents
 
 Continue in small reviewable steps. Compare a component with and without foundation scopes while keeping the reset,
 tokens, and local environment identical. Exercise relevant states, standalone usage, a portalled composition, and a
@@ -77,16 +109,17 @@ consumer override. A successful build alone does not demonstrate cascade equival
 A styled overlay owns its surface and foreground. Its embedded NUI components retain their own styling and intended
 inheritance. Ordinary consumer-authored anchors and buttons inside it need a separate content-styling contract when
 the overlay promises NUI defaults for them. Nested portals require their own review because DOM descendant rules do
-not follow React ancestry. The implementation of that contract remains unaudited; do not apply all foundation classes
-to every overlay, introduce a theme provider, or change surface tokens without demonstrating the need.
-
-Remaining work is tracked in [the component foundation audit](../../backlog/audit-component-foundation-dependencies.md).
-An accepted later convenience is a separate opt-in stylesheet for document-wide foundation rules; its delivery is
-tracked in [the global foundation stylesheet record](../../backlog/add-opt-in-global-foundation-stylesheet.md).
+not follow React ancestry. Establish the content-styling contract from the source and intended NUI behavior before
+changing an overlay. Do not apply all foundation classes to every overlay, introduce a theme provider, or change
+surface tokens without demonstrating the need.
 
 ### Sources
 
 - [shadcn Base UI Button](https://ui.shadcn.com/docs/components/base/button): Manual source and the Cursor section.
+- [shadcn Base UI Card](https://ui.shadcn.com/docs/components/base/card): Manual source, Footer border, and Header's
+  conditional padding.
 - [shadcn theming](https://ui.shadcn.com/docs/theming#default-theme-css): global border/outline defaults and body
   surface.
+- [CSS border colors](https://www.w3.org/TR/css-backgrounds-3/#the-border-color): non-inherited border-color properties
+  with `currentcolor` as their initial value.
 - [NUI Link Foundation Decision](nui-link-foundation-decision.md): the existing shared link recipe.

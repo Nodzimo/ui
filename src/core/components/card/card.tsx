@@ -40,7 +40,7 @@ function CardHeader({ className, ...restProps }: CardHeaderProps) {
 			className={mcn(
 				'group/card-header @container/card-header grid auto-rows-min items-start',
 				'gap-1 px-(--nui-card-spacing)',
-				'rounded-t-nui-xl',
+				'rounded-t-nui-xl border-nui-border',
 				'has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]',
 				'[.border-b]:pb-(--nui-card-spacing)',
 				className,
@@ -111,7 +111,7 @@ function CardFooter({ className, ...restProps }: CardFooterProps) {
 	return (
 		<div
 			className={mcn(
-				'flex items-center rounded-b-nui-xl border-t bg-nui-muted/50 p-(--nui-card-spacing)',
+				'flex items-center rounded-b-nui-xl border-nui-border border-t bg-nui-muted/50 p-(--nui-card-spacing)',
 				className,
 			)}
 			data-slot={'card-footer'}

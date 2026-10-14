@@ -30,9 +30,12 @@ study when applying the component foundation ownership decision to structural bo
   [component foundation ownership decision](../docs/agent-operating-charter/component-foundation-ownership-decision.md)
   and do not depend on an optional `.nui-boundaries` ancestor. Existing explicit colors and deliberate contextual
   behavior are preserved.
+- Parts that explicitly support a consumer-enabled separator are included: CardHeader's conditional `border-b` padding
+  is the reference example. Do not add boundary colors to every part for hypothetical consumer extensions.
 - Existing components are normalized consistently without changing intended visual hierarchy or consumer override
   behavior.
-- The decision is recorded in durable project documentation if it applies beyond the audited components.
+- The shared decision and non-obvious component rationale remain in the foundation ownership document; review progress
+  remains in the component foundation audit.
 
 ## Next step
 
