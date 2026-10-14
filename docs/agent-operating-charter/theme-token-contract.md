@@ -32,7 +32,8 @@ For CSS entrypoint and source-detection rules, see [Tailwind And Styles](tailwin
     - `.nui-link` applies the same recipe to one element, including Button's `link` variant.
 - Consumers that want the full NUI foundation can add `nui-boundaries`, `nui-surface`, `nui-interactive`, and
   `nui-links` at the app root. Consumers can also apply only the specific foundation classes they want or scope them to
-  a subtree.
+  a subtree. Descendant scopes follow DOM ancestry, so a wrapper inside the application does not cover portals mounted
+  outside it. `body` scopes cover ordinary portals under `body`.
 - Keep `.nui-link` and `.nui-links :where(a:any-link)` in one grouped rule. The singular class and descendant scope are
   two applications of one visual contract, not separate style implementations.
 - Use `src/library.css` as the source of truth for raw runtime token values and `src/theme.css` as the source of truth
@@ -40,6 +41,9 @@ For CSS entrypoint and source-detection rules, see [Tailwind And Styles](tailwin
 
 For the research, rejected component-wrapper alternatives, selector rationale, and consumer examples, see
 [NUI Link Foundation Decision](nui-link-foundation-decision.md).
+
+For the distinction between required component styles and intentional inheritance, see
+[Component Foundation Ownership Decision](component-foundation-ownership-decision.md).
 
 ### Semantic Roles
 

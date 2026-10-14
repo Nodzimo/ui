@@ -199,6 +199,10 @@ See [docs/agent-operating-charter/design-system-doctrine.md](docs/agent-operatin
 
 ## Component Styling
 
+Component-owned defaults must remain independent of optional ancestor foundation scopes while preserving upstream
+contextual inheritance. Use the Button case study and audit procedure in
+[the component foundation ownership decision](docs/agent-operating-charter/component-foundation-ownership-decision.md).
+
 Component styles should use NUI-prefixed semantic tokens, CVA/class naming conventions, RTL-aware utilities, and focused
 class formatting.
 

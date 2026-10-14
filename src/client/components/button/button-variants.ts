@@ -70,7 +70,7 @@ const BUTTON_SIZES = Object.freeze(
 const buttonVariants = cva(
 	[
 		'group/button inline-flex shrink-0 items-center justify-center',
-		'select-none whitespace-nowrap text-sm font-medium',
+		'cursor-pointer select-none whitespace-nowrap text-sm font-medium',
 		'rounded-nui-lg border border-transparent outline-none',
 		'bg-clip-padding transition-all',
 		'focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50',

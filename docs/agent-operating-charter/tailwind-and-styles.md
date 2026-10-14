@@ -26,8 +26,9 @@
   and opt-in foundation classes are compiled into `dist/styles.css`; only document normalization is left to the
   application.
 - Keep broad NUI foundation behavior opt-in through `nui-boundaries`, `nui-surface`, `nui-interactive`, and `nui-links`.
-  These classes are package features, not a replacement for Preflight, and they must not become unscoped global
-  selectors.
+  These classes are package features, not a replacement for Preflight, and must not become unscoped global selectors
+  in the default runtime stylesheet. Required component defaults and contextual inheritance follow
+  [Component Foundation Ownership Decision](component-foundation-ownership-decision.md).
 - Storybook is a separate application and the visual reference environment for the kit. Its `.storybook/preview.css`
   intentionally imports full Tailwind, including Preflight, while the package artifact does not.
 

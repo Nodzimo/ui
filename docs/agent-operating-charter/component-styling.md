@@ -24,6 +24,10 @@
 
 ### Shared Link Styling
 
+For component-owned defaults, optional foundation scopes, contextual inheritance, and the Button case study, follow
+[Component Foundation Ownership Decision](component-foundation-ownership-decision.md). Audit missing styles against
+both the selected shadcn recipe and its shared application CSS before adding a utility.
+
 - Use `.nui-link` as the single visual recipe for NUI text links. Do not repeat its foreground, underline, hover, or
   active classes in React variants or consumer examples.
 - Button `variant='link'` composes `.nui-link` with the Button base. The class shares presentation; it does not turn a

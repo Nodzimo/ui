@@ -80,6 +80,10 @@ Native, fragment, external, and Next.js links then need no NUI wrapper or repeat
 <NextLink href="/dashboard">Dashboard</NextLink>
 ```
 
+Root scopes follow DOM ancestry. A scope on an application wrapper does not reach portals mounted outside that wrapper;
+a `body` scope reaches ordinary portals mounted below `body`. Library overlay content ownership is covered by
+[Component Foundation Ownership Decision](component-foundation-ownership-decision.md).
+
 Use the singular class for one link outside a foundation scope:
 
 ```text

@@ -10,7 +10,8 @@ Nodzimo components currently use two valid-looking border patterns: a structural
 the opt-in `.nui-boundaries` foundation, and an explicit `border-nui-border` or semantic border token owned by the
 component. The upstream shadcn/Base UI sources commonly use the structural form with a global app-level border rule.
 During the Toast token pass, an explicit `border-nui-border` was briefly added and then removed to preserve the
-component's structural behavior. The repository needs one deliberate rule instead of component-by-component guesses.
+component's structural behavior. The foundation ownership decision now establishes the rule; the component inventory
+and focused corrections remain outstanding.
 
 ### Current reference: Toast
 
@@ -18,28 +19,31 @@ component's structural behavior. The repository needs one deliberate rule instea
 source used `border`; the NUI token pass initially changed that to `border border-nui-border`, then removed the added
 color utility while retaining the structural `border`. The token pass was committed as
 `c065ac4 fix(toast): adapt styles to NUI theme tokens`. Use this component and its upstream source as the first case
-study when deciding whether the border color belongs to the component or to the opt-in `.nui-boundaries` foundation.
+study when applying the component foundation ownership decision to structural border colors.
 
 ## Outcome
 
 - Every component with a border is compared with its upstream shadcn/Base UI source and its intended Nodzimo surface
   role.
 - The audit distinguishes structural borders, input/control borders, semantic borders, and decorative separators.
-- The repository decides when components may rely on `.nui-boundaries` and when they must provide an explicit NUI border
-  token to remain self-contained.
+- Required component-owned border colors follow the
+  [component foundation ownership decision](../docs/agent-operating-charter/component-foundation-ownership-decision.md)
+  and do not depend on an optional `.nui-boundaries` ancestor. Existing explicit colors and deliberate contextual
+  behavior are preserved.
 - Existing components are normalized consistently without changing intended visual hierarchy or consumer override
   behavior.
 - The decision is recorded in durable project documentation if it applies beyond the audited components.
 
 ## Next step
 
-Inventory border utilities across `src/core` and `src/client`, compare representative implementations with the upstream
-shadcn sources, then document and apply the agreed border-ownership rule in a focused pass.
+Inventory border utilities across `src/core` and `src/client`, compare implementations with the matching official
+shadcn component pages and their shared application CSS, then apply the ownership decision in focused reviewable steps.
+Coordinate with [the component foundation audit](audit-component-foundation-dependencies.md).
 
 ## References
 
 - [Nodzimo library foundation styles](../src/library.css)
 - [Current Toast implementation](../src/client/components/toast/toast.tsx)
 - [Nodzimo theme token contract](../docs/agent-operating-charter/theme-token-contract.md)
-- [shadcn Base UI Toast source](https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/bases/base/ui/toast.tsx)
-- [shadcn Base UI Dialog source](https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/bases/base/ui/dialog.tsx)
+- [shadcn Base UI Toast](https://ui.shadcn.com/docs/components/base/toast)
+- [shadcn Base UI Dialog](https://ui.shadcn.com/docs/components/base/dialog)
