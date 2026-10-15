@@ -25,7 +25,7 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [ ] Drawer
 - [ ] Dropdown Menu
 - [ ] Field
-- [ ] Input Group
+- [x] Input Group: Addon owns the semantic color for its supported block-start/block-end separators.
 - [ ] Kbd
 - [ ] Label
 - [ ] Popover
