@@ -55,7 +55,9 @@ separate ring effect.
 
 Supply the equivalent NUI color on a component part when its recipe draws a border or outline without a color, or
 explicitly supports enabling one through a documented class-dependent recipe. Preserve existing explicit colors,
-transparent borders, and state-specific overrides. Check borders, outlines, and rings separately.
+transparent borders, and state-specific overrides. Check borders, outlines, and rings separately. Include browser-drawn
+outlines in officially supported focusable render modes when the recipe retains them; absence of an `outline-*` class
+does not prove absence of an outline.
 
 Do not preassign both boundary colors to every component part merely because the upstream universal selector reaches
 it. Component readiness guarantees the supplied appearance and supported styling extensions; it does not promise
@@ -102,6 +104,11 @@ or outline colors, and Card does not select the descendant-link foundation merel
 
 ### Review Procedure And Overlay Contents
 
+For a supported focusable element, inspect the browser/reset focus behavior together with the component recipe and
+upstream global CSS. A retained browser outline needs the upstream color when that color comes only from `*`.
+An outline suppressed by the recipe needs no added color. Keep any separate ring effect unchanged. The mere existence
+of a polymorphic `render` prop does not promise styling for every arbitrary tag or consumer-added `tabIndex`.
+
 Continue in small reviewable steps. Compare a component with and without foundation scopes while keeping the reset,
 tokens, and local environment identical. Exercise relevant states, standalone usage, a portalled composition, and a
 consumer override. A successful build alone does not demonstrate cascade equivalence.
@@ -113,11 +120,36 @@ not follow React ancestry. Establish the content-styling contract from the sourc
 changing an overlay. Do not apply all foundation classes to every overlay, introduce a theme provider, or change
 surface tokens without demonstrating the need.
 
+### Badge Browser Outline Contract
+
+shadcn documents rendering Badge as an anchor through `render`. Badge's recipe draws a focus ring but does not suppress
+the anchor's browser outline. Under shadcn's shared `*` rule, that retained outline receives `outline-ring/50` directly.
+Outside an NUI foundation scope, the same anchor would retain its outline without that semantic color.
+
+```tsx
+<Badge>Status</Badge>
+<Badge render={<a href="/details"/>}>Details</Badge>
+```
+
+The first usage is a non-focusable span. The second is a native link with browser keyboard-focus behavior. Inspect the
+rendered element and its focus state, not only the presence of outline utilities in the component's source.
+
+NUI therefore supplies `outline-nui-ring/50` in the Badge base recipe. This sets only the color: it neither creates an
+outline on the default non-focusable `span` nor changes the browser's outline width/style on a focused anchor. Keep
+the existing focus ring and variant colors, and allow caller classes or CSS to override the outline color.
+
+This is reproduction of the source's observable cascade, not a claim about the author's undocumented intention or a
+new browser reset. Browser focus appearance varies; verify supported render modes in the project's target browser and
+reset environment. The distinction also explains why Button needs no analogous addition (`outline-none` suppresses
+its browser outline), and why Card's ordinary non-focusable `div` parts receive no speculative outline color.
+
 ### Sources
 
 - [shadcn Base UI Button](https://ui.shadcn.com/docs/components/base/button): Manual source and the Cursor section.
 - [shadcn Base UI Card](https://ui.shadcn.com/docs/components/base/card): Manual source, Footer border, and Header's
   conditional padding.
+- [shadcn Base UI Badge](https://ui.shadcn.com/docs/components/base/badge): Manual source and the supported Link
+  example.
 - [shadcn theming](https://ui.shadcn.com/docs/theming#default-theme-css): global border/outline defaults and body
   surface.
 - [CSS border colors](https://www.w3.org/TR/css-backgrounds-3/#the-border-color): non-inherited border-color properties

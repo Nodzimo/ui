@@ -38,7 +38,7 @@ const badgeVariants = cva(
 	[
 		'group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden',
 		'rounded-nui-4xl border border-transparent px-2 py-0.5',
-		'text-xs font-medium whitespace-nowrap transition-all',
+		'text-xs font-medium whitespace-nowrap outline-nui-ring/50 transition-all',
 		'focus-visible:border-nui-ring focus-visible:ring-[3px] focus-visible:ring-nui-ring/50',
 		'has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5',
 		'aria-invalid:border-nui-destructive aria-invalid:ring-nui-destructive/20',

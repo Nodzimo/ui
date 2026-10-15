@@ -41,6 +41,9 @@ final code is known. Small components may combine adjacent passes only when the 
   without copying a file-level directive into every client module when the client entrypoint already owns it.
 - Preserve upstream behavior, DOM structure, defaults, accessibility, and composition before adapting project details.
 - Record the source version or link when upstream behavior is ambiguous.
+- Compare the recipe with the shared application CSS and browser/reset behavior in officially supported render modes.
+  Preserve contextual inheritance and supply required direct defaults, including retained browser outline colors;
+  follow [Component Foundation Ownership Decision](component-foundation-ownership-decision.md).
 - Inventory every `cn-*` marker in copied registry source before styling it. A registry template is not the final CLI
   output: apply a documented specific transformation where one exists, then remove every residual marker. Never add NUI
   CSS for a marker merely because it appears in upstream source. See

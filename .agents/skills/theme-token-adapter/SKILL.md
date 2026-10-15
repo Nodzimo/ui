@@ -25,6 +25,8 @@ Read only the files relevant to the touched surface:
 - Product/design doctrine for color values, button hierarchy, interaction legibility, and expressive color:
   `docs/agent-operating-charter/design-system-doctrine.md`
 - Component composition and public surface rules: `docs/agent-operating-charter/component-styling.md`
+- Component defaults versus shared CSS and inheritance, including retained browser focus outlines:
+  `docs/agent-operating-charter/component-foundation-ownership-decision.md`
 - Storybook theme surface and Docs canvas behavior: `docs/agent-operating-charter/storybook-theming-and-docs.md`
 - Verification commands and CSS artifact checks: `docs/agent-operating-charter/verification.md`
 - When copied shadcn source contains `cn-*`: `docs/agent-operating-charter/tailwind-shadcn-extensions-decision.md`,
@@ -45,6 +47,11 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
     - Keep ordinary Tailwind layout, typography, sizing, and state utilities unchanged unless they encode a
       design-system token decision.
     - Do not combine token replacement with class regrouping, public type/export changes, decomposition, or story work.
+    - Compare the matching official component page's Manual source with its shared application CSS. Classify missing
+      styling as direct defaults, contextual inheritance, or transparent surfaces before adding a utility.
+    - Inspect officially supported focusable render modes, including browser/reset outlines retained by the recipe.
+      Trace their color with and without foundation scopes. Do not add a color when the outline is suppressed, and
+      do not infer an outline from a separate ring effect. Follow the foundation ownership decision and Badge example.
 
 3. Audit shadcn registry markers before treating copied classes as runtime styling.
     - Inventory every `cn-*` token in the copied source.

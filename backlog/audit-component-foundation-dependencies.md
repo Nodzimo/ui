@@ -17,7 +17,7 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Input: source comparison found no missing foundation defaults; no change required.
 - [x] Card: Header and Footer own the semantic color for their supported separators.
 - [ ] Alert Dialog
-- [ ] Badge
+- [x] Badge: own the retained browser outline color for the supported anchor render mode.
 - [ ] Button Group
 - [ ] Calendar
 - [ ] Checkbox
@@ -44,6 +44,11 @@ Completed review is not a claim of full browser verification. Button's standalon
 separator rendering checks remain pending. Button passed build, declaration, CSS, and merge-override checks; Card passed
 TypeScript, focused Biome, CSS compilation, and border-color merge/width checks. Keep pending checks here rather than in
 the permanent decision document.
+
+Badge passed TypeScript, focused Biome, JS/declaration and CSS builds, and the public declaration check. In Chromium,
+all six variants in light/dark matched the previously scoped recipe's computed keyboard-focus styles without a
+foundation ancestor. Default spans retained no outline; inherited ghost text, consumer CSS overrides, and class-merge
+overrides passed. This covers the retained-outline case, not a cross-browser reset audit.
 
 ## Outcome
 
