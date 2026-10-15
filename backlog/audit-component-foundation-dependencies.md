@@ -18,7 +18,8 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Card: Header and Footer own the semantic color for their supported separators.
 - [ ] Alert Dialog
 - [x] Badge: own the retained browser outline color for the supported anchor render mode.
-- [ ] Button Group
+- [x] Button Group: Text owns its drawn border color; container geometry, separator background, and inherited text
+  remain unchanged.
 - [ ] Calendar
 - [ ] Checkbox
 - [ ] Dialog

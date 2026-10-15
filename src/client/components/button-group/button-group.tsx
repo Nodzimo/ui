@@ -80,7 +80,7 @@ function ButtonGroupText({
 				className: mcn(
 					'flex items-center',
 					'gap-2 px-2.5',
-					'rounded-nui-lg border bg-nui-muted',
+					'rounded-nui-lg border border-nui-border bg-nui-muted',
 					'text-sm font-medium',
 					"[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
 					className,
