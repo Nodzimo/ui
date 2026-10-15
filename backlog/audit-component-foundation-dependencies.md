@@ -25,10 +25,10 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [ ] Dialog
 - [ ] Drawer
 - [ ] Dropdown Menu
-- [ ] Field
+- [x] Field: Label owns its choice-card border color; Description owns the retained outline color of direct child links.
 - [x] Input Group: Addon owns the semantic color for its supported block-start/block-end separators.
 - [ ] Kbd
-- [ ] Label
+- [x] Label: no missing foundation defaults; preserve inherited text and existing disabled feedback.
 - [ ] Popover
 - [ ] Radio Group
 - [ ] Resizable
@@ -38,7 +38,8 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [ ] Slider
 - [ ] Spinner
 - [ ] Switch
-- [ ] Textarea
+- [x] Textarea: no missing foundation defaults; preserve explicit boundary colors, transparent background, and inherited
+  text.
 - [ ] Toast
 
 Completed review is not a claim of full browser verification. Button's standalone/portal browser checks and Card's

@@ -23,7 +23,7 @@ function FieldLabel({ className, ...restProps }: FieldLabelProps) {
 	return (
 		<Label
 			className={mcn(
-				'group/field-label peer/field-label flex w-fit gap-2 leading-snug',
+				'group/field-label peer/field-label flex w-fit gap-2 border-nui-border leading-snug',
 				'has-[>[data-slot=field]]:rounded-nui-lg has-[>[data-slot=field]]:border',
 				'has-data-checked:border-nui-primary/30 has-data-checked:bg-nui-primary/5',
 				'*:data-[slot=field]:p-2.5',
@@ -64,7 +64,7 @@ function FieldDescription({ className, ...restProps }: FieldDescriptionProps) {
 				'group-has-data-horizontal/field:text-balance',
 				'[[data-variant=legend]+&]:-mt-1.5',
 				'nth-last-2:-mt-1 last:mt-0',
-				'[&>a:hover]:text-nui-primary [&>a]:underline [&>a]:underline-offset-4',
+				'[&>a:hover]:text-nui-primary [&>a]:underline [&>a]:underline-offset-4 [&>a]:outline-nui-ring/50',
 				className,
 			)}
 			data-slot={'field-description'}

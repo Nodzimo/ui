@@ -1,0 +1,37 @@
+---
+status: ready
+---
+
+# Review upstream recipe updates separately from foundation ownership
+
+## Context
+
+The foundation audit compares component styling with the shared CSS it originally relied on. Updating recipes to the
+latest shadcn source is a separate accepted task, to follow completion of that audit. Do not mix upstream behavior
+changes into foundation corrections.
+
+Two current website differences need review: FieldLabel has choice-card hover and descendant-focus styles absent
+locally; Button secondary hover uses a color mix where NUI uses `hover:bg-nui-secondary/80`. These
+differences alone do not establish when they arose or whether a local adaptation was intentional.
+
+## Outcome
+
+- Every shadcn-derived component has a source comparison against the matching primitive family and style preset.
+- Original port references and later upstream changes are distinguished from intentional NUI adaptations and accidental
+  class loss, coordinating with the existing class-contract audit.
+- Updates are explained and approved before changing behavior, with relevant verification.
+- A repeatable update skill defines source capture, baseline comparison, retained NUI transformations, and review gates.
+  Website announcements alone are not treated as a complete component change history.
+
+## Next step
+
+After the foundation audit, establish the original source baseline from local history and recorded references. Compare
+it with current official website sources and upstream history, beginning with FieldLabel and Button secondary hover.
+Use that work to define the update skill before processing the full component inventory.
+
+## References
+
+- [Foundation audit](audit-component-foundation-dependencies.md)
+- [Class-contract audit](audit-shadcn-component-class-contracts.md)
+- [shadcn Field](https://ui.shadcn.com/docs/components/base/field)
+- [shadcn Button](https://ui.shadcn.com/docs/components/base/button)
