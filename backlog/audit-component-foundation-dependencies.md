@@ -37,7 +37,8 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Separator: line uses an explicit background, not a CSS border; no missing foundation defaults.
 - [x] Skeleton: explicit muted background; no component-owned boundaries or focus styling to complete.
 - [x] Slider: explicit track/fill/thumb colors, border, and interaction rings; outline is hidden on keyboard focus.
-- [ ] Spinner
+- [x] Spinner: explicit size/animation and contextual `currentColor`; no missing foundation styles. Its semantic SVG
+  explicitly overrides the generated icon's decorative hiding.
 - [x] Switch: explicit transparent border, state backgrounds, thumb colors, and focus/invalid rings.
 - [x] Textarea: no missing foundation defaults; preserve explicit boundary colors, transparent background, and inherited
   text.
@@ -74,6 +75,8 @@ overrides passed. This covers the retained-outline case, not a cross-browser res
 Select the next component with the maintainer and report its dependencies before editing. Follow the Button procedure
 in the decision record. Coordinate border findings with the existing border-token audit rather than duplicating it.
 Do not fold overlay z-index, Toast width, or disabled hit-testing work into this audit.
+The separate [component icon accessibility audit](audit-component-icon-accessibility.md) also covers components already
+reviewed here; a completed foundation review does not establish their accessibility attribute correctness.
 
 ## References
 

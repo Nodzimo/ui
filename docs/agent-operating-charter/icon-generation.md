@@ -142,9 +142,11 @@ maintained definitions without introducing runtime wrappers or dependencies. See
   component state or recoloring. The wrapper gives consumers one typed JSX import from the existing RSC-safe icon
   surface, accepts ordinary SVG props, and renders offline inline markup without a URL request. Keep the flag's authored
   colors and geometry intact.
-- Generated icons are decorative by default when their raw source carries `aria-hidden="true"`. If a usage needs an
-  accessible name, put that name on the containing control or write a focused custom icon component instead of enabling
-  SVGR `titleProp` globally.
+- Generated icons are decorative by default when their raw source carries `aria-hidden="true"`. Name an icon-only
+  button on the containing control; its icon can remain hidden. When the SVG itself carries semantic meaning, the
+  usage must explicitly override `aria-hidden` and supply its role/name as appropriate. Generated `{...props}` follows
+  source attributes, so ordinary SVG props can override the decorative default without editing assets or generated
+  output. Do not enable SVGR `titleProp` globally for a usage-specific requirement.
 - Generated icon components are raw assets, not semantic usage decisions. Do not edit generated output to add
   `rtl:rotate-180` or other usage-specific behavior; apply those classes where a component uses an icon to mean
   inline-start or inline-end movement.
@@ -153,6 +155,26 @@ maintained definitions without introducing runtime wrappers or dependencies. See
 - Flag icons are a generated icon category, not a separate top-level component family. Keep their generated files under
   `src/core/icons/generated/flags`, re-export them through `src/core/icons`, and include them in the common Storybook
   iconography gallery.
+
+### Spinner Accessibility Contract
+
+`src/core/components/spinner/spinner.tsx` uses the generated `LoaderCircleIcon` as the status element itself. It
+supplies
+`role="status"`, `aria-label="Loading"`, and `aria-hidden={false}`. Without the last prop, the icon's decorative
+`aria-hidden="true"` default excludes that same SVG from the accessibility tree despite its role and name.
+[`aria-hidden`](https://www.w3.org/TR/wai-aria-1.2/#aria-hidden) controls exposure; `aria-label` does not cancel hiding.
+
+Keep the override in Spinner, where the semantic usage is known. Raw SVGs and generated icons retain their decorative
+defaults; no wrapper, generator condition, or third-party icon runtime is needed. Spinner forwards caller props last,
+so consumers can localize its label or explicitly hide it when equivalent loading information is already exposed.
+Setting `aria-hidden={false}` does not overcome a hidden ancestor, and role/name attributes alone do not guarantee an
+announcement on every mount across screen readers.
+
+When replacing an upstream icon runtime, inspect the resulting SVG attributes, not only the wrapper's JSX. Lucide's
+[React icon implementation](https://github.com/lucide-icons/lucide/blob/main/packages/lucide-react/src/Icon.ts) accounts
+for accessibility props when choosing its hidden default; NUI's plain generated SVG intentionally requires an explicit
+usage override. Do not assume identical defaults from identical-looking component props. Preserve the
+[RSC-safe icon dependency decision](rsc-boundary-incident-lucide-spinner.md).
 
 ### Iconography Gallery
 

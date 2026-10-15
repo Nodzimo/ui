@@ -41,6 +41,9 @@ final code is known. Small components may combine adjacent passes only when the 
   without copying a file-level directive into every client module when the client entrypoint already owns it.
 - Preserve upstream behavior, DOM structure, defaults, accessibility, and composition before adapting project details.
 - Record the source version or link when upstream behavior is ambiguous.
+- When replacing upstream icons with NUI generated icons, inspect the final SVG's accessibility attributes. Decorative
+  defaults must not hide a semantic status/image; a named containing button normally keeps its icon decorative. Follow
+  the [icon usage and Spinner contract](icon-generation.md#spinner-accessibility-contract), including caller overrides.
 - Compare the recipe with the shared application CSS and browser/reset behavior in officially supported render modes.
   Preserve contextual inheritance and supply required direct defaults, including retained browser outline colors;
   follow [Component Foundation Ownership Decision](component-foundation-ownership-decision.md).

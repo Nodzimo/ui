@@ -47,6 +47,10 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
     - Keep ordinary Tailwind layout, typography, sizing, and state utilities unchanged unless they encode a
       design-system token decision.
     - Do not combine token replacement with class regrouping, public type/export changes, decomposition, or story work.
+    - When replacing an upstream icon with a generated NUI icon, inspect the final SVG's `aria-hidden`, role, and name.
+      Read `docs/agent-operating-charter/icon-generation.md#spinner-accessibility-contract`: keep decorative icons
+      hidden,
+      but explicitly override hiding when the SVG itself supplies semantic status/image content. Preserve caller props.
     - Compare the matching official component page's Manual source with its shared application CSS. Classify missing
       styling as direct defaults, contextual inheritance, or transparent surfaces before adding a utility.
     - Inspect officially supported focusable render modes, including browser/reset outlines retained by the recipe.

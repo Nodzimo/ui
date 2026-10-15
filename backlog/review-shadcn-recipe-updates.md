@@ -14,6 +14,8 @@ Current website differences need review:
 
 - FieldLabel has choice-card hover and descendant-focus styles absent locally.
 - Button secondary hover uses a color mix where NUI uses `hover:bg-nui-secondary/80`.
+- Spinner's Manual source includes `data-slot="spinner"`, absent locally. Establish its history and selector usage
+  before carrying it over; the accessibility override is a separate NUI icon adaptation, not this recipe update.
 - Checkbox and RadioGroupItem have three FieldLabel descendant-focus rules absent locally:
   `group-has-[:focus-visible]/field-label:ring-0`,
   `group-has-[:focus-visible]/field-label:not-data-checked:border-input`, and
@@ -53,3 +55,4 @@ Use that work to define the update skill before processing the full component in
 - [shadcn Checkbox](https://ui.shadcn.com/docs/components/base/checkbox)
 - [shadcn Radio Group](https://ui.shadcn.com/docs/components/base/radio-group)
 - [shadcn Switch](https://ui.shadcn.com/docs/components/base/switch)
+- [shadcn Spinner](https://ui.shadcn.com/docs/components/base/spinner)
