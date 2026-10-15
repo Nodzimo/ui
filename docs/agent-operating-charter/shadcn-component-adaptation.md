@@ -90,6 +90,13 @@ final code is known. Small components may combine adjacent passes only when the 
 
 ### Simple Wrapper API
 
+For a native wrapper, derive props from the element actually rendered. The shadcn
+[Kbd Manual source](https://ui.shadcn.com/docs/components/base/kbd) types `KbdGroup` with
+`React.ComponentProps<'div'>` but renders `<kbd>`. This is an upstream type/DOM mismatch, not a styling contract to
+preserve. NUI uses `KbdGroupProps = ComponentProps<'kbd'>` in `src/core/components/kbd/kbd.tsx`, matching the rendered
+element, its ref, and element-specific event types. Preserve this correction during upstream updates; it requires no
+DOM or visual change.
+
 Preserve the public contract of the copied wrapper before considering the broader contract of its internal primitive. An
 implementation based on Base UI does not automatically promise every Base UI prop.
 

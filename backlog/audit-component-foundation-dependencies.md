@@ -21,23 +21,24 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Button Group: Text owns its drawn border color; container geometry, separator background, and inherited text
   remain unchanged.
 - [ ] Calendar
-- [ ] Checkbox
+- [x] Checkbox: explicit border, state colors, and focus ring; browser outline suppressed; no missing foundation
+  defaults.
 - [ ] Dialog
 - [ ] Drawer
 - [ ] Dropdown Menu
 - [x] Field: Label owns its choice-card border color; Description owns the retained outline color of direct child links.
 - [x] Input Group: Addon owns the semantic color for its supported block-start/block-end separators.
-- [ ] Kbd
+- [x] Kbd: explicit background/text, including Tooltip-context rules; KbdGroup preserves contextual inheritance.
 - [x] Label: no missing foundation defaults; preserve inherited text and existing disabled feedback.
 - [ ] Popover
-- [ ] Radio Group
-- [ ] Resizable
+- [x] Radio Group: explicit border, selected-state colors, and focus ring; browser outline suppressed.
+- [x] Resizable: separator and grip use explicit backgrounds; focus ring is explicit and outline is hidden on focus.
 - [ ] Select
-- [ ] Separator
-- [ ] Skeleton
-- [ ] Slider
+- [x] Separator: line uses an explicit background, not a CSS border; no missing foundation defaults.
+- [x] Skeleton: explicit muted background; no component-owned boundaries or focus styling to complete.
+- [x] Slider: explicit track/fill/thumb colors, border, and interaction rings; outline is hidden on keyboard focus.
 - [ ] Spinner
-- [ ] Switch
+- [x] Switch: explicit transparent border, state backgrounds, thumb colors, and focus/invalid rings.
 - [x] Textarea: no missing foundation defaults; preserve explicit boundary colors, transparent background, and inherited
   text.
 - [ ] Toast
@@ -46,6 +47,11 @@ Completed review is not a claim of full browser verification. Button's standalon
 separator rendering checks remain pending. Button passed build, declaration, CSS, and merge-override checks; Card passed
 TypeScript, focused Biome, CSS compilation, and border-color merge/width checks. Keep pending checks here rather than in
 the permanent decision document.
+
+Checkbox, Radio Group, Switch, Slider, Separator, Resizable, Kbd, and Skeleton received source-level review against
+the official website Manual recipes and local implementation; no code changes or new browser checks were made.
+Deferred FieldLabel-related recipe differences are captured in the
+[upstream update review](review-shadcn-recipe-updates.md).
 
 Badge passed TypeScript, focused Biome, JS/declaration and CSS builds, and the public declaration check. In Chromium,
 all six variants in light/dark matched the previously scoped recipe's computed keyboard-focus styles without a
