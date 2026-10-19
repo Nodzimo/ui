@@ -53,6 +53,8 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
       but explicitly override hiding when the SVG itself supplies semantic status/image content. Preserve caller props.
     - Compare the matching official component page's Manual source with its shared application CSS. Classify missing
       styling as direct defaults, contextual inheritance, or transparent surfaces before adding a utility.
+    - Distinguish contextual anchor recipes from canonical `nui-links`. Restoring their missing outline color does not
+      authorize replacing their appearance or adding hyperlink scopes to arbitrary overlay content.
     - For unstyled behavioral parts, inspect the primitive's default DOM element and the presentation owner under
       `render`. Follow the foundation decision's replaceable default-element contract: native defaults only without
       a replacement, resolve string/function `className` from the same state, and merge caller classes last. Verify

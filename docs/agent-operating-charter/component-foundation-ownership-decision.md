@@ -162,6 +162,29 @@ PopoverContent already owns its popover surface, foreground, and ring color; its
 inherit its foreground, while Description supplies muted text. Completing Trigger does not require foundation classes
 on the popup or change overlay layering.
 
+### Dialog Styling Contract
+
+DialogTrigger and the public DialogClose apply the replaceable default-element contract above: their default native
+buttons own `outline-nui-ring/50` and an enabled pointer cursor, while replacements own presentation. Their
+string/function `className` contracts remain intact. The built-in close controls in DialogContent and DialogFooter
+already render NUI Button and keep that Button's styling. The X icon stays decorative because adjacent `sr-only` text
+supplies the close button's accessible name.
+
+DialogContent owns its popover background, foreground, and explicit ring color, with `outline-none`. Header and Title
+retain contextual text inheritance. Footer draws `border-t`, so it owns `border-nui-border` rather than relying on the
+upstream universal selector. Caller classes remain last and can override the separator color.
+
+DialogDescription's upstream recipe styles direct child anchors through `*:[a]`: an underline, offset 3, and foreground
+on hover. NUI preserves that contextual appearance and supplies `*:[a]:outline-nui-ring/50` for the retained browser
+focus outline, as FieldDescription does with `[&>a]`. Neither selector is an application-wide universal rule; each
+selects direct child anchors of its own description. It does not style arbitrary nested links throughout the dialog.
+
+These contextual recipes are not equivalent to the canonical `nui-link`/`nui-links` recipe. Foundation completion
+restores required direct defaults; replacing a contextual link design or promising a hyperlink scope over arbitrary
+overlay content is a separate presentation decision. Do not silently add `nui-links` to overlays or substitute its
+recipe while correcting a missing border/outline color. See the
+[NUI link decision](nui-link-foundation-decision.md) for the canonical appearance and scope semantics.
+
 ### Badge Browser Outline Contract
 
 shadcn documents rendering Badge as an anchor through `render`. Badge's recipe draws a focus ring but does not suppress
@@ -195,6 +218,9 @@ its browser outline), and why Card's ordinary non-focusable `div` parts receive 
 - [shadcn Base UI Popover](https://ui.shadcn.com/docs/components/base/popover): behavioral Trigger and styled Popup
   recipe.
 - [Base UI Popover](https://base-ui.com/react/components/popover): default Trigger element, state, and render API.
+- [shadcn Base UI Dialog](https://ui.shadcn.com/docs/components/base/dialog): native Trigger/Close, Footer separator,
+  and
+  Description's contextual anchor recipe.
 - [shadcn theming](https://ui.shadcn.com/docs/theming#default-theme-css): global border/outline defaults and body
   surface.
 - [CSS border colors](https://www.w3.org/TR/css-backgrounds-3/#the-border-color): non-inherited border-color properties

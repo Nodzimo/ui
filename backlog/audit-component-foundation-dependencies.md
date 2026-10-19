@@ -23,7 +23,9 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [ ] Calendar
 - [x] Checkbox: explicit border, state colors, and focus ring; browser outline suppressed; no missing foundation
   defaults.
-- [ ] Dialog
+- [x] Dialog: native Trigger/Close own fallback outline/cursor; Footer owns its top-border color; Description owns
+  direct
+  child anchor outline color. Existing contextual link appearance is preserved.
 - [ ] Drawer
 - [ ] Dropdown Menu
 - [x] Field: Label owns its choice-card border color; Description owns the retained outline color of direct child links.
@@ -90,6 +92,8 @@ in the decision record. Coordinate border findings with the existing border-toke
 Do not fold overlay z-index, Toast width, or disabled hit-testing work into this audit.
 The separate [component icon accessibility audit](audit-component-icon-accessibility.md) also covers components already
 reviewed here; a completed foundation review does not establish their accessibility attribute correctness.
+Coordinate the separate [contextual hyperlink presentation review](reconcile-component-link-presentation.md) without
+mixing canonical link redesign into missing foundation-default corrections.
 
 ## References
 

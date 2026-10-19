@@ -19,14 +19,44 @@ function Dialog({ ...props }: DialogProps) {
 
 type DialogTriggerProps = DialogPrimitive.Trigger.Props
 
-function DialogTrigger({ ...props }: DialogTriggerProps) {
-	return <DialogPrimitive.Trigger data-slot={'dialog-trigger'} {...props} />
+function DialogTrigger({
+	className,
+	render,
+	...restProps
+}: DialogTriggerProps) {
+	return (
+		<DialogPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'dialog-trigger'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 type DialogCloseProps = DialogPrimitive.Close.Props
 
-function DialogClose({ ...props }: DialogCloseProps) {
-	return <DialogPrimitive.Close data-slot={'dialog-close'} {...props} />
+function DialogClose({ className, render, ...restProps }: DialogCloseProps) {
+	return (
+		<DialogPrimitive.Close
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'dialog-close'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 type DialogHeaderProps = ComponentProps<'div'>
@@ -55,7 +85,7 @@ function DialogFooter({
 		<div
 			className={mcn(
 				'-mx-4 -mb-4 flex flex-col-reverse gap-2 p-4',
-				'rounded-b-nui-xl border-t bg-nui-muted/50',
+				'rounded-b-nui-xl border-nui-border border-t bg-nui-muted/50',
 				'sm:flex-row sm:justify-end',
 				className,
 			)}
@@ -97,7 +127,7 @@ function DialogDescription({
 		<DialogPrimitive.Description
 			className={mcn(
 				'text-nui-muted-foreground text-sm',
-				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-nui-foreground',
+				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:outline-nui-ring/50 *:[a]:hover:text-nui-foreground',
 				className,
 			)}
 			data-slot={'dialog-description'}
