@@ -72,8 +72,25 @@ function Drawer({
 
 type DrawerTriggerProps = DrawerPrimitive.Trigger.Props
 
-function DrawerTrigger({ ...props }: DrawerTriggerProps) {
-	return <DrawerPrimitive.Trigger data-slot={'drawer-trigger'} {...props} />
+function DrawerTrigger({
+	className,
+	render,
+	...restProps
+}: DrawerTriggerProps) {
+	return (
+		<DrawerPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'drawer-trigger'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 type DrawerPortalProps = DrawerPrimitive.Portal.Props
@@ -84,8 +101,21 @@ function DrawerPortal({ ...props }: DrawerPortalProps) {
 
 type DrawerCloseProps = DrawerPrimitive.Close.Props
 
-function DrawerClose({ ...props }: DrawerCloseProps) {
-	return <DrawerPrimitive.Close data-slot={'drawer-close'} {...props} />
+function DrawerClose({ className, render, ...restProps }: DrawerCloseProps) {
+	return (
+		<DrawerPrimitive.Close
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'drawer-close'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 type DrawerOverlayProps = DrawerPrimitive.Backdrop.Props
