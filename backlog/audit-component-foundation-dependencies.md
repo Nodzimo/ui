@@ -40,7 +40,8 @@ below tracks the remaining review; component analysis precedes implementation ap
   Popup already owns its surface, foreground, and ring.
 - [x] Radio Group: explicit border, selected-state colors, and focus ring; browser outline suppressed.
 - [x] Resizable: separator and grip use explicit backgrounds; focus ring is explicit and outline is hidden on focus.
-- [ ] Select
+- [x] Select: styled Trigger owns its pointer cursor and retains disabled cursor feedback; focusable Popup owns its
+  retained browser outline color. Existing borders, rings, surfaces, item styling, and scroll-arrow cursors remain.
 - [x] Separator: line uses an explicit background, not a CSS border; no missing foundation defaults.
 - [x] Skeleton: explicit muted background; no component-owned boundaries or focus styling to complete.
 - [x] Slider: explicit track/fill/thumb colors, border, and interaction rings; outline is hidden on keyboard focus.

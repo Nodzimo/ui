@@ -21,7 +21,7 @@ function SelectTrigger({
 			className={mcn(
 				'flex w-fit items-center justify-between',
 				'gap-1.5 py-2 ps-2.5 pe-2',
-				'select-none whitespace-nowrap text-sm',
+				'cursor-pointer select-none whitespace-nowrap text-sm',
 				'rounded-nui-lg border border-nui-input outline-none',
 				'bg-transparent transition-colors',
 				'focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50',
