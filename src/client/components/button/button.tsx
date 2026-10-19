@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button'
 import type { VariantProps } from 'class-variance-authority'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 import { buttonVariants } from './button-variants'
 
 export type ButtonProps = ButtonPrimitive.Props &
@@ -14,7 +14,7 @@ export function Button({
 }: ButtonProps) {
 	return (
 		<ButtonPrimitive
-			className={mcn(buttonVariants({ className, size, variant }))}
+			className={ccn(buttonVariants({ size, variant }), className)}
 			data-slot={'button'}
 			{...restProps}
 		/>
