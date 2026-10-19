@@ -14,7 +14,7 @@ export function Button({
 }: ButtonProps) {
 	return (
 		<ButtonPrimitive
-			className={ccn(buttonVariants({ size, variant }), className)}
+			className={ccn(className, buttonVariants({ size, variant }))}
 			data-slot={'button'}
 			{...restProps}
 		/>
