@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render'
 import { cva } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
 import { Separator, type SeparatorProps } from '#client/components/separator'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 const BUTTON_GROUP_ORIENTATION_CLASSES = {
 	horizontal: [
@@ -104,12 +104,12 @@ function ButtonGroupSeparator({
 }: ButtonGroupSeparatorProps) {
 	return (
 		<Separator
-			className={mcn(
+			className={ccn(
+				className,
 				'relative self-stretch',
 				'bg-nui-input',
 				'data-horizontal:mx-px data-vertical:my-px',
 				'data-vertical:h-auto data-horizontal:w-auto',
-				className,
 			)}
 			data-slot={'button-group-separator'}
 			orientation={orientation}

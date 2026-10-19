@@ -1,7 +1,7 @@
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import type { ComponentProps } from 'react'
 import { Button, type ButtonProps } from '#client/components/button'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 type AlertDialogProps = AlertDialogPrimitive.Root.Props
 
@@ -99,10 +99,10 @@ type AlertDialogTitleProps = AlertDialogPrimitive.Title.Props
 function AlertDialogTitle({ className, ...restProps }: AlertDialogTitleProps) {
 	return (
 		<AlertDialogPrimitive.Title
-			className={mcn(
+			className={ccn(
+				className,
 				'font-medium font-nui-heading text-base',
 				'sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2',
-				className,
 			)}
 			data-slot={'alert-dialog-title'}
 			{...restProps}
@@ -118,11 +118,11 @@ function AlertDialogDescription({
 }: AlertDialogDescriptionProps) {
 	return (
 		<AlertDialogPrimitive.Description
-			className={mcn(
+			className={ccn(
+				className,
 				'text-balance text-nui-muted-foreground text-sm',
 				'md:text-pretty',
 				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:outline-nui-ring/50 *:[a]:hover:text-nui-foreground',
-				className,
 			)}
 			data-slot={'alert-dialog-description'}
 			{...restProps}
@@ -138,7 +138,7 @@ function AlertDialogAction({
 }: AlertDialogActionProps) {
 	return (
 		<Button
-			className={mcn(className)}
+			className={ccn(className)}
 			data-slot={'alert-dialog-action'}
 			{...restProps}
 		/>
@@ -156,7 +156,7 @@ function AlertDialogCancel({
 }: AlertDialogCancelProps) {
 	return (
 		<AlertDialogPrimitive.Close
-			className={mcn(className)}
+			className={ccn(className)}
 			data-slot={'alert-dialog-cancel'}
 			render={<Button size={size} variant={variant} />}
 			{...restProps}

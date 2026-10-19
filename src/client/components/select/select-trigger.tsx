@@ -1,6 +1,6 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { ChevronDownIcon } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 const SELECT_TRIGGER_SIZES = Object.freeze(['default', 'sm'] as const)
 
@@ -18,7 +18,8 @@ function SelectTrigger({
 }: SelectTriggerProps) {
 	return (
 		<SelectPrimitive.Trigger
-			className={mcn(
+			className={ccn(
+				className,
 				'flex w-fit items-center justify-between',
 				'gap-1.5 py-2 ps-2.5 pe-2',
 				'cursor-pointer select-none whitespace-nowrap text-sm',
@@ -33,7 +34,6 @@ function SelectTrigger({
 				'*:data-[slot=select-value]:line-clamp-1',
 				'*:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-				className,
 			)}
 			data-size={size}
 			data-slot={'select-trigger'}

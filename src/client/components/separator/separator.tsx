@@ -1,5 +1,5 @@
 import { Separator as SeparatorPrimitive } from '@base-ui/react/separator'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 type SeparatorProps = SeparatorPrimitive.Props
 
@@ -17,9 +17,9 @@ function Separator({
 }: SeparatorProps) {
 	return (
 		<SeparatorPrimitive
-			className={mcn(
-				'shrink-0 bg-nui-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch',
+			className={ccn(
 				className,
+				'shrink-0 bg-nui-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch',
 			)}
 			data-slot={'separator'}
 			orientation={orientation}

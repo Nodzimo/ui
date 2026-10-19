@@ -1,5 +1,5 @@
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 type AlertDialogPortalProps = AlertDialogPrimitive.Portal.Props
 
@@ -17,13 +17,13 @@ function AlertDialogOverlay({
 }: AlertDialogOverlayProps) {
 	return (
 		<AlertDialogPrimitive.Backdrop
-			className={mcn(
+			className={ccn(
+				className,
 				'fixed inset-0 isolate z-50',
 				'bg-black/10',
 				'data-open:fade-in-0 data-closed:fade-out-0',
 				'data-closed:animate-out data-open:animate-in',
 				'duration-100 supports-backdrop-filter:backdrop-blur-xs',
-				className,
 			)}
 			data-slot={'alert-dialog-overlay'}
 			{...restProps}
@@ -48,7 +48,8 @@ function AlertDialogContent({
 		<AlertDialogPortal>
 			<AlertDialogOverlay />
 			<AlertDialogPrimitive.Popup
-				className={mcn(
+				className={ccn(
+					className,
 					'group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full',
 					'-translate-x-1/2 -translate-y-1/2 gap-4 p-4',
 					'rounded-nui-xl outline-none ring-1 ring-nui-foreground/10',
@@ -56,7 +57,6 @@ function AlertDialogContent({
 					'data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95',
 					'data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in',
 					'duration-100 data-[size=default]:sm:max-w-sm',
-					className,
 				)}
 				data-size={size}
 				data-slot={'alert-dialog-content'}

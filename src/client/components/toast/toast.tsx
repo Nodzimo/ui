@@ -9,7 +9,7 @@ import {
 	TriangleAlertIcon,
 	XIcon,
 } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -49,9 +49,9 @@ type ToastViewportProps = ToastPrimitive.Viewport.Props
 function ToastViewport({ className, ...restProps }: ToastViewportProps) {
 	return (
 		<ToastPrimitive.Viewport
-			className={mcn(
-				'pointer-events-none fixed inset-x-4 bottom-4 z-60 mx-auto w-auto max-w-sm outline-none sm:inset-e-4 sm:inset-s-auto sm:mx-0 sm:w-full',
+			className={ccn(
 				className,
+				'pointer-events-none fixed inset-x-4 bottom-4 z-60 mx-auto w-auto max-w-sm outline-none sm:inset-e-4 sm:inset-s-auto sm:mx-0 sm:w-full',
 			)}
 			data-slot={'toast-viewport'}
 			{...restProps}
@@ -62,7 +62,8 @@ function ToastViewport({ className, ...restProps }: ToastViewportProps) {
 function Toast({ className, ...restProps }: ToastProps) {
 	return (
 		<ToastPrimitive.Root
-			className={mcn(
+			className={ccn(
+				className,
 				'group/toast pointer-events-auto absolute inset-e-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom select-none rounded-nui-2xl border border-nui-border bg-nui-popover text-nui-popover-foreground shadow-lg outline-none will-change-transform focus-visible:border-nui-ring focus-visible:ring-[3px] focus-visible:ring-nui-ring/50',
 				'[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',
 				'transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] h-(--height) [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
@@ -78,7 +79,6 @@ function Toast({ className, ...restProps }: ToastProps) {
 				'data-expanded:data-ending-style:data-[swipe-direction=left]:transform-[translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]',
 				'data-expanded:data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]',
 				'data-expanded:data-ending-style:data-[swipe-direction=up]:transform-[translateY(calc(var(--toast-swipe-movement-y)-150%))]',
-				className,
 			)}
 			data-slot={'toast'}
 			{...restProps}
@@ -91,9 +91,9 @@ type ToastContentProps = ToastPrimitive.Content.Props
 function ToastContent({ className, ...restProps }: ToastContentProps) {
 	return (
 		<ToastPrimitive.Content
-			className={mcn(
-				'flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100',
+			className={ccn(
 				className,
+				'flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100',
 			)}
 			data-slot={'toast-content'}
 			{...restProps}
@@ -106,7 +106,7 @@ type ToastTitleProps = ToastPrimitive.Title.Props
 function ToastTitle({ className, ...restProps }: ToastTitleProps) {
 	return (
 		<ToastPrimitive.Title
-			className={mcn('font-medium text-sm', className)}
+			className={ccn(className, 'font-medium text-sm')}
 			data-slot={'toast-title'}
 			{...restProps}
 		/>
@@ -118,7 +118,7 @@ type ToastDescriptionProps = ToastPrimitive.Description.Props
 function ToastDescription({ className, ...restProps }: ToastDescriptionProps) {
 	return (
 		<ToastPrimitive.Description
-			className={mcn('text-nui-muted-foreground text-sm', className)}
+			className={ccn(className, 'text-nui-muted-foreground text-sm')}
 			data-slot={'toast-description'}
 			{...restProps}
 		/>
@@ -134,7 +134,7 @@ function ToastAction({
 }: ToastActionProps) {
 	return (
 		<ToastPrimitive.Action
-			className={mcn('shrink-0', className)}
+			className={ccn(className, 'shrink-0')}
 			data-slot={'toast-action'}
 			render={render}
 			{...restProps}
@@ -153,9 +153,9 @@ function ToastClose({
 	return (
 		<ToastPrimitive.Close
 			aria-label={'Close toast'}
-			className={mcn(
-				"relative shrink-0 text-nui-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-nui-foreground",
+			className={ccn(
 				className,
+				"relative shrink-0 text-nui-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-nui-foreground",
 			)}
 			data-slot={'toast-close'}
 			render={render}

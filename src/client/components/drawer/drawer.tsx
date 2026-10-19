@@ -1,6 +1,6 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
 import { type ComponentProps, createContext, useContext, useMemo } from 'react'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 type DrawerProps = DrawerPrimitive.Root.Props & {
 	showSwipeHandle?: boolean
@@ -123,12 +123,12 @@ type DrawerOverlayProps = DrawerPrimitive.Backdrop.Props
 function DrawerOverlay({ className, ...restProps }: DrawerOverlayProps) {
 	return (
 		<DrawerPrimitive.Backdrop
-			className={mcn(
+			className={ccn(
+				className,
 				'fixed inset-0 z-50 min-h-dvh select-none bg-black/30',
 				'opacity-[max(var(--drawer-overlay-min-opacity,0),calc(1-var(--drawer-swipe-progress)))] transition-opacity duration-450 ease-[cubic-bezier(0.32,0.72,0,1)]',
 				'data-ending-style:pointer-events-none data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:duration-0',
 				'supports-[-webkit-touch-callout:none]:absolute supports-backdrop-filter:backdrop-blur-sm data-snap-points:[--drawer-overlay-min-opacity:0.5]',
-				className,
 			)}
 			data-slot={'drawer-overlay'}
 			{...restProps}
@@ -187,7 +187,8 @@ function DrawerContent({
 				data-slot={'drawer-viewport'}
 			>
 				<DrawerPrimitive.Popup
-					className={mcn(
+					className={ccn(
+						className,
 						// Base
 						'group/drawer-popup transform-[translate3d(var(--translate-x,0px),var(--translate-y,0px),0)_scale(var(--stack-scale))] pointer-events-auto fixed z-50 m-(--drawer-inset,0px) flex h-(--drawer-content-height) max-h-(--drawer-content-max-height,none) min-h-0 w-(--drawer-content-width,auto) select-none flex-col',
 						'rounded-[min(var(--radius-nui-4xl),24px)] border border-nui-popover bg-nui-popover text-nui-popover-foreground text-sm shadow-xl outline-none',
@@ -232,7 +233,6 @@ function DrawerContent({
 						'data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:origin-right',
 						'data-[swipe-direction=right]:[--closed-transform:translate3d(calc(100%+var(--drawer-inset,0px)+2px),0,0)]',
 						'data-[swipe-direction=right]:[--translate-x:calc(var(--drawer-swipe-movement-x)-var(--stack-peek-offset)-(var(--stack-shrink)*100%))]',
-						className,
 					)}
 					data-slot={'drawer-popup'}
 					data-snap-points={hasSnapPoints ? '' : undefined}
@@ -291,9 +291,9 @@ type DrawerTitleProps = DrawerPrimitive.Title.Props
 function DrawerTitle({ className, ...restProps }: DrawerTitleProps) {
 	return (
 		<DrawerPrimitive.Title
-			className={mcn(
-				'font-medium font-nui-heading text-base text-nui-foreground',
+			className={ccn(
 				className,
+				'font-medium font-nui-heading text-base text-nui-foreground',
 			)}
 			data-slot={'drawer-title'}
 			{...restProps}
@@ -309,9 +309,9 @@ function DrawerDescription({
 }: DrawerDescriptionProps) {
 	return (
 		<DrawerPrimitive.Description
-			className={mcn(
-				'text-balance text-nui-muted-foreground text-sm',
+			className={ccn(
 				className,
+				'text-balance text-nui-muted-foreground text-sm',
 			)}
 			data-slot={'drawer-description'}
 			{...restProps}

@@ -1,6 +1,6 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { CheckIcon } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 export type SelectItemProps = SelectPrimitive.Item.Props
 
@@ -11,7 +11,8 @@ export function SelectItem({
 }: SelectItemProps) {
 	return (
 		<SelectPrimitive.Item
-			className={mcn(
+			className={ccn(
+				className,
 				'relative flex w-full items-center',
 				'gap-1.5 py-1 ps-1.5 pe-8',
 				'cursor-default select-none text-sm',
@@ -20,7 +21,6 @@ export function SelectItem({
 				'not-data-[variant=destructive]:focus:**:text-nui-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50',
 				'*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2',
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-				className,
 			)}
 			data-slot={'select-item'}
 			{...restProps}

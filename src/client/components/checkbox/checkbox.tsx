@@ -1,13 +1,14 @@
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
 import { CheckIcon, MinusIcon } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 type CheckboxProps = CheckboxPrimitive.Root.Props
 
 function Checkbox({ className, ...restProps }: CheckboxProps) {
 	return (
 		<CheckboxPrimitive.Root
-			className={mcn(
+			className={ccn(
+				className,
 				'peer relative flex size-4 shrink-0 items-center justify-center',
 				'rounded-nui-sm border border-nui-input outline-none transition-colors',
 				'after:absolute after:-inset-x-3 after:-inset-y-2',
@@ -18,7 +19,6 @@ function Checkbox({ className, ...restProps }: CheckboxProps) {
 				'data-indeterminate:border-nui-primary data-indeterminate:bg-nui-primary data-indeterminate:text-nui-primary-foreground',
 				'dark:bg-nui-input/30 dark:data-checked:bg-nui-primary dark:data-indeterminate:bg-nui-primary dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40',
 				'group-has-disabled/field:opacity-50',
-				className,
 			)}
 			data-slot={'checkbox'}
 			{...restProps}

@@ -1,6 +1,6 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 import { CheckIcon } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 const DROPDOWN_MENU_ITEM_VARIANTS = Object.freeze([
 	'default',
@@ -22,7 +22,8 @@ function DropdownMenuItem({
 }: DropdownMenuItemProps) {
 	return (
 		<MenuPrimitive.Item
-			className={mcn(
+			className={ccn(
+				className,
 				'group/dropdown-menu-item relative flex cursor-default select-none items-center gap-1.5 rounded-nui-md px-1.5 py-1 text-sm outline-hidden',
 				'focus:bg-nui-accent focus:text-nui-accent-foreground',
 				'not-data-[variant=destructive]:focus:**:text-nui-accent-foreground',
@@ -31,7 +32,6 @@ function DropdownMenuItem({
 				'dark:data-[variant=destructive]:focus:bg-nui-destructive/20',
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 				'data-[variant=destructive]:*:[svg]:text-nui-destructive',
-				className,
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-item'}
@@ -55,12 +55,12 @@ function DropdownMenuCheckboxItem({
 	return (
 		<MenuPrimitive.CheckboxItem
 			checked={checked}
-			className={mcn(
+			className={ccn(
+				className,
 				'relative flex cursor-default select-none items-center gap-1.5 rounded-nui-md py-1 ps-1.5 pe-8 text-sm outline-hidden',
 				'focus:bg-nui-accent focus:text-nui-accent-foreground focus:**:text-nui-accent-foreground',
 				'data-disabled:pointer-events-none data-inset:ps-7 data-disabled:opacity-50',
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-				className,
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-checkbox-item'}
@@ -104,12 +104,12 @@ function DropdownMenuRadioItem({
 }: DropdownMenuRadioItemProps) {
 	return (
 		<MenuPrimitive.RadioItem
-			className={mcn(
+			className={ccn(
+				className,
 				'relative flex cursor-default select-none items-center gap-1.5 rounded-nui-md py-1 ps-1.5 pe-8 text-sm outline-hidden',
 				'focus:bg-nui-accent focus:text-nui-accent-foreground focus:**:text-nui-accent-foreground',
 				'data-disabled:pointer-events-none data-inset:ps-7 data-disabled:opacity-50',
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-				className,
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-radio-item'}

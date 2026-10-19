@@ -1,5 +1,5 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 type SliderProps = SliderPrimitive.Root.Props
 
@@ -44,7 +44,7 @@ function Slider({
 
 	return (
 		<SliderPrimitive.Root
-			className={mcn('data-vertical:h-full data-horizontal:w-full', className)}
+			className={ccn(className, 'data-vertical:h-full data-horizontal:w-full')}
 			data-slot={'slider'}
 			defaultValue={defaultValue}
 			max={max}

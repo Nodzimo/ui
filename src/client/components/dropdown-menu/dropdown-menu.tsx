@@ -1,6 +1,6 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 import type { ComponentProps } from 'react'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 type DropdownMenuProps = MenuPrimitive.Root.Props
 
@@ -58,9 +58,9 @@ function DropdownMenuLabel({
 }: DropdownMenuLabelProps) {
 	return (
 		<MenuPrimitive.GroupLabel
-			className={mcn(
-				'px-1.5 py-1 font-medium text-nui-muted-foreground text-xs data-inset:ps-7',
+			className={ccn(
 				className,
+				'px-1.5 py-1 font-medium text-nui-muted-foreground text-xs data-inset:ps-7',
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-label'}
@@ -77,7 +77,7 @@ function DropdownMenuSeparator({
 }: DropdownMenuSeparatorProps) {
 	return (
 		<MenuPrimitive.Separator
-			className={mcn('-mx-1 my-1 h-px bg-nui-border', className)}
+			className={ccn(className, '-mx-1 my-1 h-px bg-nui-border')}
 			data-slot={'dropdown-menu-separator'}
 			{...restProps}
 		/>

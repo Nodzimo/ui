@@ -1,5 +1,5 @@
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 const SWITCH_SIZES = Object.freeze(['default', 'sm'] as const)
 
@@ -12,7 +12,8 @@ type SwitchProps = SwitchPrimitive.Root.Props & {
 function Switch({ className, size = 'default', ...restProps }: SwitchProps) {
 	return (
 		<SwitchPrimitive.Root
-			className={mcn(
+			className={ccn(
+				className,
 				'peer group/switch relative inline-flex shrink-0 items-center',
 				'rounded-full border border-transparent outline-none',
 				'transition-all',
@@ -23,7 +24,6 @@ function Switch({ className, size = 'default', ...restProps }: SwitchProps) {
 				'data-checked:bg-nui-primary data-unchecked:bg-nui-input',
 				'data-disabled:cursor-not-allowed data-disabled:opacity-50',
 				'dark:data-unchecked:bg-nui-input/80 dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40',
-				className,
 			)}
 			data-size={size}
 			data-slot={'switch'}

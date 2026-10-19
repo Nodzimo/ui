@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import { Button, type ButtonProps } from '#client/components/button'
 import { Input } from '#client/components/input'
 import { Textarea } from '#core/components/textarea'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 import {
 	type InputGroupAddonAlign,
 	type InputGroupButtonSize,
@@ -79,7 +79,7 @@ function InputGroupButton({
 }: InputGroupButtonProps) {
 	return (
 		<Button
-			className={mcn(inputGroupButtonVariants({ size }), className)}
+			className={ccn(className, inputGroupButtonVariants({ size }))}
 			data-size={size}
 			type={type}
 			variant={variant}

@@ -1,6 +1,6 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import type { ComponentProps } from 'react'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 type PopoverProps = PopoverPrimitive.Root.Props
 
@@ -56,7 +56,7 @@ type PopoverTitleProps = PopoverPrimitive.Title.Props
 function PopoverTitle({ className, ...restProps }: PopoverTitleProps) {
 	return (
 		<PopoverPrimitive.Title
-			className={mcn('font-medium', className)}
+			className={ccn(className, 'font-medium')}
 			data-slot={'popover-title'}
 			{...restProps}
 		/>
@@ -71,7 +71,7 @@ function PopoverDescription({
 }: PopoverDescriptionProps) {
 	return (
 		<PopoverPrimitive.Description
-			className={mcn('text-nui-muted-foreground', className)}
+			className={ccn(className, 'text-nui-muted-foreground')}
 			data-slot={'popover-description'}
 			{...restProps}
 		/>

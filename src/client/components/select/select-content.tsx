@@ -1,7 +1,7 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import type { ComponentProps } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 type SelectScrollUpButtonProps = ComponentProps<
 	typeof SelectPrimitive.ScrollUpArrow
@@ -13,11 +13,11 @@ function SelectScrollUpButton({
 }: SelectScrollUpButtonProps) {
 	return (
 		<SelectPrimitive.ScrollUpArrow
-			className={mcn(
+			className={ccn(
+				className,
 				'top-0 z-10 flex w-full items-center justify-center',
 				'cursor-default bg-nui-popover py-1',
 				"[&_svg:not([class*='size-'])]:size-4",
-				className,
 			)}
 			data-slot={'select-scroll-up-button'}
 			{...restProps}
@@ -37,11 +37,11 @@ function SelectScrollDownButton({
 }: SelectScrollDownButtonProps) {
 	return (
 		<SelectPrimitive.ScrollDownArrow
-			className={mcn(
+			className={ccn(
+				className,
 				'bottom-0 z-10 flex w-full items-center justify-center',
 				'cursor-default bg-nui-popover py-1',
 				"[&_svg:not([class*='size-'])]:size-4",
-				className,
 			)}
 			data-slot={'select-scroll-down-button'}
 			{...restProps}
@@ -97,7 +97,8 @@ function SelectContent({
 				sideOffset={sideOffset}
 			>
 				<SelectPrimitive.Popup
-					className={mcn(
+					className={ccn(
+						className,
 						'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36',
 						'origin-(--transform-origin) overflow-y-auto overflow-x-hidden',
 						'rounded-nui-lg bg-nui-popover text-nui-popover-foreground shadow-md outline-nui-ring/50 ring-1 ring-nui-foreground/10 duration-100',
@@ -107,7 +108,6 @@ function SelectContent({
 						'data-open:fade-in-0 data-open:zoom-in-95 data-open:animate-in',
 						'data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:animate-out',
 						'data-[align-trigger=true]:animate-none',
-						className,
 					)}
 					data-align-trigger={alignItemWithTrigger}
 					data-slot={'select-content'}

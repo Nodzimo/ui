@@ -1,7 +1,7 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import type { ComponentProps } from 'react'
 import { Button } from '#client/components/button'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 type DialogProps = DialogPrimitive.Root.Props
 
@@ -107,9 +107,9 @@ type DialogTitleProps = DialogPrimitive.Title.Props
 function DialogTitle({ className, ...restProps }: DialogTitleProps) {
 	return (
 		<DialogPrimitive.Title
-			className={mcn(
-				'font-medium font-nui-heading text-base leading-none',
+			className={ccn(
 				className,
+				'font-medium font-nui-heading text-base leading-none',
 			)}
 			data-slot={'dialog-title'}
 			{...restProps}
@@ -125,10 +125,10 @@ function DialogDescription({
 }: DialogDescriptionProps) {
 	return (
 		<DialogPrimitive.Description
-			className={mcn(
+			className={ccn(
+				className,
 				'text-nui-muted-foreground text-sm',
 				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:outline-nui-ring/50 *:[a]:hover:text-nui-foreground',
-				className,
 			)}
 			data-slot={'dialog-description'}
 			{...restProps}
