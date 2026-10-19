@@ -18,9 +18,24 @@ function DropdownMenuPortal({ ...restProps }: DropdownMenuPortalProps) {
 
 type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props
 
-function DropdownMenuTrigger({ ...restProps }: DropdownMenuTriggerProps) {
+function DropdownMenuTrigger({
+	className,
+	render,
+	...restProps
+}: DropdownMenuTriggerProps) {
 	return (
-		<MenuPrimitive.Trigger data-slot={'dropdown-menu-trigger'} {...restProps} />
+		<MenuPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'dropdown-menu-trigger'}
+			render={render}
+			{...restProps}
+		/>
 	)
 }
 

@@ -30,7 +30,8 @@ below tracks the remaining review; component analysis precedes implementation ap
   child anchor outline color. Existing contextual link appearance is preserved.
 - [x] Drawer: native Trigger/Close own fallback outline/cursor; Popup already owns its surface, text, and border colors.
   Footer draws no separator; SwipeHandle keeps its explicit background and grab cursors.
-- [ ] Dropdown Menu
+- [x] Dropdown Menu: native Trigger owns fallback outline/cursor; popup/submenu surfaces and rings are explicit.
+  Items and SubTrigger retain their own default cursors and hidden outlines; Separator uses its own background.
 - [x] Field: Label owns its choice-card border color; Description owns the retained outline color of direct child links.
 - [x] Input Group: Addon owns the semantic color for its supported block-start/block-end separators.
 - [x] Kbd: explicit background/text, including Tooltip-context rules; KbdGroup preserves contextual inheritance.
