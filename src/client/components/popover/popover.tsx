@@ -18,8 +18,25 @@ function Popover({ ...props }: PopoverProps) {
 
 type PopoverTriggerProps = PopoverPrimitive.Trigger.Props
 
-function PopoverTrigger({ ...props }: PopoverTriggerProps) {
-	return <PopoverPrimitive.Trigger data-slot={'popover-trigger'} {...props} />
+function PopoverTrigger({
+	className,
+	render,
+	...restProps
+}: PopoverTriggerProps) {
+	return (
+		<PopoverPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'popover-trigger'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 type PopoverHeaderProps = ComponentProps<'div'>

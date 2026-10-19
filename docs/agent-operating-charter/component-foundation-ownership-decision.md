@@ -120,6 +120,48 @@ not follow React ancestry. Establish the content-styling contract from the sourc
 changing an overlay. Do not apply all foundation classes to every overlay, introduce a theme provider, or change
 surface tokens without demonstrating the need.
 
+### Behavioral Parts With A Replaceable Default Element
+
+Inspect the DOM element produced by the primitive, not only the wrapper's JSX. For example, Base UI Popover Trigger
+renders a native `button` by default even though the NUI wrapper contains no literal `<button>`. In shadcn's application
+environment that button receives the universal outline color; NUI's optional ancestor scope may not reach it.
+
+For an otherwise unstyled behavioral part, distinguish its default element from a consumer-supplied `render` element:
+
+- Without `render`, the wrapper owns the required defaults of its native element.
+- With `render`, the replacement owns its presentation. Do not inject native fallback styles into it. This includes
+  element and callback forms of `render`; passing a replacement native button also opts into this responsibility.
+- This rule does not disable recipes of styled components such as Button or Badge when they use `render`. Their
+  appearance is part of their component contract, not fallback styling of a behavioral part.
+
+PopoverTrigger supplies `outline-nui-ring/50` only when `render == null`. Its native button retains the browser outline,
+so it needs the color from the upstream universal rule; setting the color does not create a border or a new outline.
+No border color is added because this recipe draws no border or supported separator. The enabled default button also
+supplies NUI's chosen pointer cursor through `!state.disabled && 'cursor-pointer'`. This cursor is an NUI policy, not a
+mandatory shadcn application default. Keep text inheritance and transparent background intact.
+
+Use one primitive JSX return and its state-aware `className` callback. Resolve a caller's string or function-valued
+`className` with the same primitive state, then pass that result last to `mcn` after the applicable defaults. This
+preserves the Base UI state callback contract and permits ordinary `cursor-default` or an outline-color utility to
+replace defaults. Keep `render` and remaining props forwarded; do not narrow their upstream types to avoid resolution.
+
+Unconditional Trigger utilities are not safe fallbacks for a replacement Button: Base UI merges the replacement's
+classes before Trigger classes, and Button's subsequent `mcn` can let Trigger defaults erase replacement overrides.
+An `enabled:cursor-pointer` default also has higher selector specificity than an ordinary `cursor-default`, even if
+both survive class merging. Using primitive disabled state avoids that override trap without adding pointer-event
+suppression or changing disabled interaction. Keeping defaults local avoids external slot-selector CSS and duplicated
+render branches. These are the reasons for the selected implementation, not a claim that upstream supplies this recipe.
+
+For every analogous part, verify the default DOM tag, drawn/retained boundaries, disabled state, and actual presentation
+owner before applying the pattern. Check absent/string/function `className`, enabled/disabled state, no replacement,
+element and callback replacements, and explicit overrides on both the wrapper and replacement. Check resulting classes
+and browser styles, including keyboard focus outside foundation scopes and inside a portalled composition. A simple
+`render` prop inventory does not establish a defect, and a passing class merge does not establish visible CSS priority.
+
+PopoverContent already owns its popover surface, foreground, and ring color; its outline is hidden. Header and Title
+inherit its foreground, while Description supplies muted text. Completing Trigger does not require foundation classes
+on the popup or change overlay layering.
+
 ### Badge Browser Outline Contract
 
 shadcn documents rendering Badge as an anchor through `render`. Badge's recipe draws a focus ring but does not suppress
@@ -150,6 +192,9 @@ its browser outline), and why Card's ordinary non-focusable `div` parts receive 
   conditional padding.
 - [shadcn Base UI Badge](https://ui.shadcn.com/docs/components/base/badge): Manual source and the supported Link
   example.
+- [shadcn Base UI Popover](https://ui.shadcn.com/docs/components/base/popover): behavioral Trigger and styled Popup
+  recipe.
+- [Base UI Popover](https://base-ui.com/react/components/popover): default Trigger element, state, and render API.
 - [shadcn theming](https://ui.shadcn.com/docs/theming#default-theme-css): global border/outline defaults and body
   surface.
 - [CSS border colors](https://www.w3.org/TR/css-backgrounds-3/#the-border-color): non-inherited border-color properties

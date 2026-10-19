@@ -47,6 +47,10 @@ final code is known. Small components may combine adjacent passes only when the 
 - Compare the recipe with the shared application CSS and browser/reset behavior in officially supported render modes.
   Preserve contextual inheritance and supply required direct defaults, including retained browser outline colors;
   follow [Component Foundation Ownership Decision](component-foundation-ownership-decision.md).
+- For behavioral parts backed by a primitive, inspect the default DOM element and replacement presentation owner.
+  Preserve string/function `className`, state, and both `render` forms. Use the
+  [replaceable default-element contract](component-foundation-ownership-decision.md#behavioral-parts-with-a-replaceable-default-element)
+  for native fallback styles; do not apply its `render` condition to styled Button/Badge recipes.
 - Inventory every `cn-*` marker in copied registry source before styling it. A registry template is not the final CLI
   output: apply a documented specific transformation where one exists, then remove every residual marker. Never add NUI
   CSS for a marker merely because it appears in upstream source. See

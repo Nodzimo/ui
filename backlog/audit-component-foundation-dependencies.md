@@ -30,7 +30,8 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Input Group: Addon owns the semantic color for its supported block-start/block-end separators.
 - [x] Kbd: explicit background/text, including Tooltip-context rules; KbdGroup preserves contextual inheritance.
 - [x] Label: no missing foundation defaults; preserve inherited text and existing disabled feedback.
-- [ ] Popover
+- [x] Popover: native Trigger owns its outline color and enabled cursor; replacement elements own their presentation.
+  Popup already owns its surface, foreground, and ring.
 - [x] Radio Group: explicit border, selected-state colors, and focus ring; browser outline suppressed.
 - [x] Resizable: separator and grip use explicit backgrounds; focus ring is explicit and outline is hidden on focus.
 - [ ] Select
@@ -59,6 +60,12 @@ all six variants in light/dark matched the previously scoped recipe's computed k
 foundation ancestor. Default spans retained no outline; inherited ghost text, consumer CSS overrides, and class-merge
 overrides passed. This covers the retained-outline case, not a cross-browser reset audit.
 
+PopoverTrigger passed focused Biome, TypeScript, and CSS builds in both synchronized kits. Chromium checked nine
+SSR-rendered cases in each light/dark theme outside foundation scopes: native/default/disabled behavior, string and
+state-function classes, Button and callback replacements, explicit cursor/outline overrides, and inherited native text.
+These 18 style checks do not cover hydration, live state changes, popup opening, or a real nested-portal composition;
+those interaction/composition checks remain pending.
+
 ## Outcome
 
 - Each reviewed component's dependency is traced to the matching official shadcn page source and shared application CSS.
@@ -71,6 +78,12 @@ overrides passed. This covers the retained-outline case, not a cross-browser res
 - Changes remain small and independently reviewable, with state and override checks appropriate to each component.
 
 ## Next step
+
+Recheck previously reviewed primitive-backed parts against the
+[replaceable default-element contract](../docs/agent-operating-charter/component-foundation-ownership-decision.md#behavioral-parts-with-a-replaceable-default-element).
+Include default native elements hidden behind primitive wrappers, string/function `className`, disabled-state cursor
+selection, and replacement-element overrides. Do not apply fallback gating to already styled component recipes.
+This supplemental composition check remains pending; the checked component entries above retain their original scope.
 
 Select the next component with the maintainer and report its dependencies before editing. Follow the Button procedure
 in the decision record. Coordinate border findings with the existing border-token audit rather than duplicating it.
