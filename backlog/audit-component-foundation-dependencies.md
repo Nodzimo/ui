@@ -16,7 +16,9 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Button: own pointer cursor; preserve inherited `ghost`/`outline` text and existing boundary colors.
 - [x] Input: source comparison found no missing foundation defaults; no change required.
 - [x] Card: Header and Footer own the semantic color for their supported separators.
-- [ ] Alert Dialog
+- [x] Alert Dialog: native Trigger owns fallback outline/cursor; Footer owns its top-border color; Description owns
+  direct
+  child anchor outline color. Action/Cancel keep their existing Button presentation and contextual link styles remain.
 - [x] Badge: own the retained browser outline color for the supported anchor render mode.
 - [x] Button Group: Text owns its drawn border color; container geometry, separator background, and inherited text
   remain unchanged.

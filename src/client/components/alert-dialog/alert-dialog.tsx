@@ -11,11 +11,23 @@ function AlertDialog({ ...props }: AlertDialogProps) {
 
 type AlertDialogTriggerProps = AlertDialogPrimitive.Trigger.Props
 
-function AlertDialogTrigger({ ...props }: AlertDialogTriggerProps) {
+function AlertDialogTrigger({
+	className,
+	render,
+	...restProps
+}: AlertDialogTriggerProps) {
 	return (
 		<AlertDialogPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
 			data-slot={'alert-dialog-trigger'}
-			{...props}
+			render={render}
+			{...restProps}
 		/>
 	)
 }
@@ -51,7 +63,7 @@ function AlertDialogFooter({
 		<div
 			className={mcn(
 				'-mx-4 -mb-4 flex flex-col-reverse gap-2 p-4',
-				'rounded-b-nui-xl border-t',
+				'rounded-b-nui-xl border-nui-border border-t',
 				'bg-nui-muted/50',
 				'group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2',
 				'sm:flex-row sm:justify-end',
@@ -109,7 +121,7 @@ function AlertDialogDescription({
 			className={mcn(
 				'text-balance text-nui-muted-foreground text-sm',
 				'md:text-pretty',
-				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-nui-foreground',
+				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:outline-nui-ring/50 *:[a]:hover:text-nui-foreground',
 				className,
 			)}
 			data-slot={'alert-dialog-description'}
