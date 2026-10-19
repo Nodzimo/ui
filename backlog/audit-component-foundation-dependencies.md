@@ -22,7 +22,8 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Badge: own the retained browser outline color for the supported anchor render mode.
 - [x] Button Group: Text owns its drawn border color; container geometry, separator background, and inherited text
   remain unchanged.
-- [ ] Calendar
+- [x] Calendar: day/navigation buttons reuse Button styles; dropdown selects are transparent; no missing visible
+  foundation defaults. Contextual text inheritance and consumer-added boundaries remain unchanged.
 - [x] Checkbox: explicit border, state colors, and focus ring; browser outline suppressed; no missing foundation
   defaults.
 - [x] Dialog: native Trigger/Close own fallback outline/cursor; Footer owns its top-border color; Description owns
@@ -50,7 +51,8 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Switch: explicit transparent border, state backgrounds, thumb colors, and focus/invalid rings.
 - [x] Textarea: no missing foundation defaults; preserve explicit boundary colors, transparent background, and inherited
   text.
-- [ ] Toast
+- [x] Toast: Root owns its drawn border color; existing surface, foreground, focus treatment, and Button-based controls
+  remain unchanged. Width-collapse and overlay-layer investigations are separate concerns.
 
 Completed review is not a claim of full browser verification. Button's standalone/portal browser checks and Card's
 separator rendering checks remain pending. Button passed build, declaration, CSS, and merge-override checks; Card passed
