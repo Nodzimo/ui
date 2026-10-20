@@ -79,6 +79,7 @@
 			"import": "./dist/client.js"
 		},
 		"./styles.css": "./dist/styles.css",
+		"./globals.css": "./dist/globals.css",
 		"./theme.css": "./src/theme.css"
 	},
 	"files": [
@@ -91,7 +92,7 @@
 		"biome:migrate": "biome migrate --write",
 		"build": "bun run build:ts && bun run build:js && bun run check:dist-types",
 		"build:all": "bun run build:icons && bun run build && bun run build:css",
-		"build:css": "tailwindcss --input src/styles.css --output dist/styles.css --minify",
+		"build:css": "tailwindcss --input src/globals.css --output dist/globals.css --minify && tailwindcss --input src/styles.css --output dist/styles.css --minify",
 		"build:css-watch": "bun run build:css --watch",
 		"build:icons": "svgr --config-file config/svgr/icons.cjs assets/icons && svgr --config-file config/svgr/flags.cjs assets/flags && bun run check:fix-unsafe",
 		"build:js": "vite build",

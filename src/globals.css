@@ -1,0 +1,31 @@
+@layer theme, base, components, utilities;
+
+@reference "tailwindcss";
+@reference "./theme.css";
+
+@layer base {
+	* {
+		@apply border-nui-border outline-nui-ring/50;
+	}
+
+	body {
+		@apply bg-nui-background text-nui-foreground;
+	}
+
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	a:any-link {
+		@apply text-nui-foreground underline decoration-2 decoration-nui-primary underline-offset-4;
+
+		&:hover {
+			@apply text-nui-primary;
+		}
+
+		&:active {
+			@apply decoration-1;
+		}
+	}
+}
