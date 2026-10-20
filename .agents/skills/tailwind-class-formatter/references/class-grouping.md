@@ -15,7 +15,8 @@ Use this order:
    `md:*`.
 6. Descendant relation selectors: `*:data-*:*`, `group-*:*`, `peer-*:*`.
 7. Arbitrary descendant selectors: `[&_svg]:*`, `[&>span]:*`, `[&_[data-slot=x]]:*`, and similar bracket selectors.
-8. External override input such as `className`.
+8. External override input such as `className` in the effective merge. In `ccn(className, ...base)`, keep the caller
+   argument first; the helper applies it last after resolving the primitive state.
 
 If one modifier family grows too large, split it by the same visible prefix: one line for `focus-visible:*`, one line
 for `disabled:*`, one line for `dark:hover:*`, etc.
@@ -37,8 +38,10 @@ When a base family is tiny, it can share a line with a nearby family. Prefer obv
 
 ## Formatting Pattern
 
-For long inline `className` values, wrap them in the existing merge helper if one is already used nearby. In this
-project, prefer `mcn` from `#lib` for class merging.
+For long inline `className` values, preserve the existing helper and its argument roles. `mcn` from `#lib` combines
+ready classes; `ccn(className, ...base)` adapts a state-capable caller prop. The string-merge example below assumes a
+string or already resolved caller. Do not copy it over a state-callback API; follow the
+[class composition contract](../../../../docs/agent-operating-charter/functional-class-name-incident.md).
 
 Good:
 

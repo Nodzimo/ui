@@ -54,26 +54,26 @@ below tracks the remaining review; component analysis precedes implementation ap
 - [x] Toast: Root owns its drawn border color; existing surface, foreground, focus treatment, and Button-based controls
   remain unchanged. Width-collapse and overlay-layer investigations are separate concerns.
 
-Completed review is not a claim of full browser verification. Button's standalone/portal browser checks and Card's
-separator rendering checks remain pending. Button passed build, declaration, CSS, and merge-override checks; Card passed
-TypeScript, focused Biome, CSS compilation, and border-color merge/width checks. Keep pending checks here rather than in
-the permanent decision document.
+## Verification coverage
 
-Checkbox, Radio Group, Switch, Slider, Separator, Resizable, Kbd, and Skeleton received source-level review against
-the official website Manual recipes and local implementation; no code changes or new browser checks were made.
-Deferred FieldLabel-related recipe differences are captured in the
-[upstream update review](review-shadcn-recipe-updates.md).
+The source review covers all listed components. Required border-color corrections are implemented, including Toast
+and Card's supported separators; the separate border-token inventory no longer represents outstanding work.
 
-Badge passed TypeScript, focused Biome, JS/declaration and CSS builds, and the public declaration check. In Chromium,
-all six variants in light/dark matched the previously scoped recipe's computed keyboard-focus styles without a
-foundation ancestor. Default spans retained no outline; inherited ghost text, consumer CSS overrides, and class-merge
-overrides passed. This covers the retained-outline case, not a cross-browser reset audit.
+- Badge: six variants in light/dark matched the previously scoped recipe's computed keyboard-focus styles without a
+  foundation ancestor. Default spans, inherited ghost text, CSS overrides, and class-merge overrides passed.
+- PopoverTrigger: 18 SSR-rendered Chromium style cases covered native/default/disabled behavior, string/function
+  classes, element/callback replacements, explicit cursor/outline overrides, and inherited text outside scopes.
+- The supplemental class-composition review is complete. All 50 adapting sites preserve primitive-state types; the
+  built package passed static/function class checks on 48 public parts, including live popup composition, nested
+  wrappers, and selected controlled-state changes. See the
+  [functional className incident](../docs/agent-operating-charter/functional-class-name-incident.md) for the contract
+  and evidence boundaries. Existing native-trigger state/render policies were preserved.
+- These DOM/class checks do not establish foundation CSS equivalence for every component. Button's focused
+  standalone/portal style matrix, Card's separator rendering, and a real nested-portal foundation-style composition
+  remain to be verified. Card already passed source, TypeScript, CSS compilation, and border-color merge/width checks.
 
-PopoverTrigger passed focused Biome, TypeScript, and CSS builds in both synchronized kits. Chromium checked nine
-SSR-rendered cases in each light/dark theme outside foundation scopes: native/default/disabled behavior, string and
-state-function classes, Button and callback replacements, explicit cursor/outline overrides, and inherited native text.
-These 18 style checks do not cover hydration, live state changes, popup opening, or a real nested-portal composition;
-those interaction/composition checks remain pending.
+Keep those remaining checks here rather than in permanent guidance. Deferred FieldLabel-related recipe differences
+belong to the [upstream update review](review-shadcn-recipe-updates.md).
 
 ## Outcome
 
@@ -88,14 +88,11 @@ those interaction/composition checks remain pending.
 
 ## Next step
 
-Recheck previously reviewed primitive-backed parts against the
-[replaceable default-element contract](../docs/agent-operating-charter/component-foundation-ownership-decision.md#behavioral-parts-with-a-replaceable-default-element).
-Include default native elements hidden behind primitive wrappers, string/function `className`, disabled-state cursor
-selection, and replacement-element overrides. Do not apply fallback gating to already styled component recipes.
-This supplemental composition check remains pending; the checked component entries above retain their original scope.
+Complete the remaining Button, Card, and nested-portal style checks above with the consumer reset and runtime tokens
+held constant. Compare with and without foundation scopes, verify relevant focus/disabled states, and exercise caller
+overrides. Preserve the selected source recipes and the replaceable default-element contract. Do not repeat the
+completed callback-composition migration or reopen the border inventory merely because these style checks remain.
 
-Select the next component with the maintainer and report its dependencies before editing. Follow the Button procedure
-in the decision record. Coordinate border findings with the existing border-token audit rather than duplicating it.
 Do not fold overlay z-index, Toast width, or disabled hit-testing work into this audit.
 The separate [component icon accessibility audit](audit-component-icon-accessibility.md) also covers components already
 reviewed here; a completed foundation review does not establish their accessibility attribute correctness.
@@ -105,5 +102,5 @@ mixing canonical link redesign into missing foundation-default corrections.
 ## References
 
 - [Component foundation ownership decision](../docs/agent-operating-charter/component-foundation-ownership-decision.md)
-- [Border-token audit](audit-border-token-ownership.md)
+- [Functional className incident](../docs/agent-operating-charter/functional-class-name-incident.md)
 - [Library foundation CSS](../src/library.css)

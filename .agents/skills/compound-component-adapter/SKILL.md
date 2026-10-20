@@ -13,6 +13,8 @@ class formatting, or Storybook implementation into this skill.
 ## Required Reading
 
 - Read `docs/agent-operating-charter/shadcn-component-adaptation.md` completely.
+- Read `docs/agent-operating-charter/functional-class-name-incident.md` when preserving or changing primitive-backed
+  class composition; it owns the `mcn`/`ccn`, CVA, and state-inference contract.
 - Read `docs/agent-operating-charter/source-layout.md` and
   `docs/agent-operating-charter/internal-package-imports.md` when changing files or barrels.
 - Read `docs/agent-operating-charter/code-style-conventions.md` before adding documentation snippets or changing
@@ -40,6 +42,10 @@ class formatting, or Storybook implementation into this skill.
    primitive.
 3. When the same prop name exists at several scopes, trace each owner and any upstream state propagation in the
    installed implementation. Do not infer equivalence from a simple closed demo.
+    - Preserve exposed string/function `className` through every wrapping layer. Use `ccn(className, ...base)` with
+      caller classes outside CVA, or retain an explicit state callback for wrapper-owned state/render policy. Verify
+      exact state types, callback execution, and final override priority; source typechecking alone misses dropped
+      callbacks. Do not expand string-only native APIs merely because their runtime uses a primitive.
 4. For compound parts created by NUI, derive props from upstream primitive namespaces. Compose only the extra contracts
    the wrapper really owns.
 5. Identify finite public values that consumers and Storybook need at runtime, including useful upstream-only candidates

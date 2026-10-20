@@ -29,7 +29,9 @@ This is a formatting and grouping skill only. It must preserve the exact style c
 - Do not move styles into CVA only to shorten a class string. Use CVA only for real component variants such as `size`,
   `variant`, `tone`, `side`, or `orientation`.
 - Do not move styles into CSS files unless the selector is already a public/reused stylesheet contract.
-- Preserve external override order. Caller `className` must remain the last merge input when it was already last.
+- Preserve external override order. Caller `className` remains last in `mcn`; in `ccn(className, ...base)` it is the
+  first argument, resolved and merged last by the helper. Do not move it or change helpers during formatting. See
+  `docs/agent-operating-charter/functional-class-name-incident.md` for the contract.
 - If a class appears unsafe or suspicious, report it separately instead of editing it during formatting.
 
 Before editing, treat the original class list as source-of-truth data. After editing, verify that every original class
@@ -38,7 +40,8 @@ still exists exactly once unless the original intentionally contained duplicates
 ## Mandatory Mechanical Preservation Gate
 
 Before editing, capture the exact current source as the baseline. After editing, mechanically compare the classes in
-each changed `className`, `mcn`, `cn`, and `cva` block with its baseline block. The comparison must preserve token
+each changed `className`, `mcn`, `ccn`, `cn`, and `cva` block with its baseline block. The comparison must preserve
+token
 counts, not merely set membership, and must report every missing or added token. Include named `group/*` and `peer/*`
 markers, `data-*` selectors, arbitrary selectors, animation utilities, and CSS variable references.
 
@@ -66,11 +69,11 @@ families. For the full order, family list, and examples, read `references/class-
 
 ## Workflow
 
-1. Identify long Tailwind class lists in `className`, `mcn`, `cn`, `cva`, or similar class composition calls.
+1. Identify long Tailwind class lists in `className`, `mcn`, `ccn`, `cn`, `cva`, or similar class composition calls.
 2. Treat the original classes as an immutable set. Do not reinterpret the design.
 3. Split classes into the modifier groups and base utility families above.
 4. Keep static class chunks as literal strings so Tailwind source scanning still sees them.
-5. Keep caller `className` or override values last.
+5. Preserve effective override priority: caller last in `mcn`, caller first in `ccn`, with base group order unchanged.
 6. Run the smallest relevant verification, usually `bunx biome check <changed-file>` or `bun run check:lint`.
 7. Run the mandatory mechanical preservation gate and confirm that every changed style block has identical token counts
    before and after formatting.
@@ -84,6 +87,6 @@ families. For the full order, family list, and examples, read `references/class-
 - No class was silently "fixed" or token-adapted by this skill.
 - Static Tailwind classes remain statically discoverable in string literals.
 - Group boundaries follow visible prefixes first, then obvious base utility families.
-- `className` remains last in merge calls.
+- Caller overrides remain last in the effective merge; `ccn` still receives that caller as its first argument.
 - The mechanical before/after comparison reports no missing or added tokens in any changed style block.
 - The result reduces horizontal scrolling and improves diff review.

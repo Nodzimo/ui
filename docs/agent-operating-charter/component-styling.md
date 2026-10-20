@@ -5,11 +5,14 @@
 - Base interactive primitives are built on `@base-ui/react` where appropriate.
 - Use `class-variance-authority` for component variant class composition when a component has meaningful variants or
   sizes.
-- Use the internal class-name merge helper from `#lib` for combining generated variant classes with caller `className`.
-  Keep the exported helper name at the implementation module boundary, for example `export { mergeClassNames as mcn }`
-  from the helper module itself, and let the barrel re-export `mcn` directly. Avoid hiding public local aliases only in
-  a distant barrel, because imports, editor hovers, and generated bundles should reflect the name consumers actually
-  use.
+- Import class helpers from `#lib`: `mcn(...inputs)` combines ready classes into a string;
+  `ccn(className, ...base)` preserves the existing state-callback contract of primitive-backed wrappers. Keep caller
+  `className` outside CVA. `ccn` takes that argument first but merges its resolved value last. Use `ccn(className)` when
+  the wrapper adds no classes. Follow
+  the [functional className incident and contract](functional-class-name-incident.md)
+  for the cause, helper boundaries, upstream evidence, and verification procedure.
+- Keep short helper exports at their implementation module boundary, for example `mergeClassNames as mcn` and
+  `composeClassNames as ccn`, with direct barrel re-exports.
 
 ### Token Adaptation
 
@@ -40,8 +43,9 @@ See [NUI Link Foundation Decision](nui-link-foundation-decision.md) for the owne
 ### Class Formatting
 
 - Long Tailwind class lists should be split into readable static chunks without changing visual behavior. Prefer
-  recognizable groups to equal line lengths, keep caller `className` last in merge calls, and do not use CVA only as a
-  line-break mechanism.
+  recognizable groups to equal line lengths, preserve the caller's final merge priority, and do not use CVA only as a
+  line-break mechanism. With `mcn`, caller classes are last; with `ccn`, the caller argument is first and the helper
+  resolves and merges it last. Do not reorder `ccn` arguments to resemble a string merge.
 - Prefer a plain string for a short static `className`. For a static internal part whose class list is too long to
   review on one line, multiple static `mcn(...)` arguments are an accepted readability exception even when there is no
   caller class to merge. Use this only when Biome would collapse a grouped template literal; keep each argument as one

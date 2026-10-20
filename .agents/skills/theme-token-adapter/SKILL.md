@@ -46,6 +46,9 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
     - Port copied components by adapting theme-facing classes, not by redesigning behavior.
     - Keep ordinary Tailwind layout, typography, sizing, and state utilities unchanged unless they encode a
       design-system token decision.
+    - Preserve helper choice and argument roles: `mcn` merges ready classes; `ccn` takes caller `className` first and
+      base classes after it. Follow `docs/agent-operating-charter/functional-class-name-incident.md` when a callback
+      contract is involved; do not move that caller into CVA during token adaptation.
     - Do not combine token replacement with class regrouping, public type/export changes, decomposition, or story work.
     - When replacing an upstream icon with a generated NUI icon, inspect the final SVG's `aria-hidden`, role, and name.
       Read `docs/agent-operating-charter/icon-generation.md#spinner-accessibility-contract`: keep decorative icons

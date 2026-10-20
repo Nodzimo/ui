@@ -66,7 +66,9 @@ foundation scope for those additions or specify their own colors.
 
 Semantic color utilities still resolve through runtime tokens. A consumer can override `--nui-border` in a DOM ancestor
 to theme descendant component borders. This is custom-property inheritance, not inheritance of `border-color` itself.
-Caller classes remain last in `mcn` so a local border-color utility can replace the component default.
+Caller classes retain final merge priority so a local border-color utility can replace the component default. `mcn`
+takes them last; `ccn(className, ...base)` takes the caller first and merges its resolved value last. See the
+[functional className contract](functional-class-name-incident.md).
 
 ### Button Styling Contract
 
@@ -146,7 +148,8 @@ preserves the Base UI state callback contract and permits ordinary `cursor-defau
 replace defaults. Keep `render` and remaining props forwarded; do not narrow their upstream types to avoid resolution.
 
 Unconditional Trigger utilities are not safe fallbacks for a replacement Button: Base UI merges the replacement's
-classes before Trigger classes, and Button's subsequent `mcn` can let Trigger defaults erase replacement overrides.
+classes before Trigger classes, and Button's subsequent class composition can let Trigger defaults erase replacement
+overrides.
 An `enabled:cursor-pointer` default also has higher selector specificity than an ordinary `cursor-default`, even if
 both survive class merging. Using primitive disabled state avoids that override trap without adding pointer-event
 suppression or changing disabled interaction. Keeping defaults local avoids external slot-selector CSS and duplicated

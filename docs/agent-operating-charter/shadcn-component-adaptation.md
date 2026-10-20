@@ -40,6 +40,10 @@ final code is known. Small components may combine adjacent passes only when the 
   Label can remain RSC-safe; Base UI-backed or stateful primitives belong in `src/client`. Preserve the package boundary
   without copying a file-level directive into every client module when the client entrypoint already owns it.
 - Preserve upstream behavior, DOM structure, defaults, accessibility, and composition before adapting project details.
+- Preserve any state-function `className` already exposed by the wrapper. Keep it outside CVA and use
+  `ccn(className, ...base)` or an existing explicit primitive-state callback; ordinary string merges remain `mcn`.
+  Check forwarding wrappers too. Follow the [functional className incident](functional-class-name-incident.md) rather
+  than copying a callback-dropping upstream merge or widening native prop types.
 - Record the source version or link when upstream behavior is ambiguous.
 - When replacing upstream icons with NUI generated icons, inspect the final SVG's accessibility attributes. Decorative
   defaults must not hide a semantic status/image; a named containing button normally keeps its icon decorative. Follow

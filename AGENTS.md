@@ -208,6 +208,9 @@ class formatting.
 
 See [docs/agent-operating-charter/component-styling.md](docs/agent-operating-charter/component-styling.md).
 
+For string versus state-callback class composition, CVA boundaries, and the reason for separate `mcn`/`ccn` helpers,
+see [the functional className incident](docs/agent-operating-charter/functional-class-name-incident.md).
+
 ## shadcn Component Adaptation
 
 Port shadcn/Base UI components through separate source, cleanup, token, RTL, public API, decomposition, Storybook, and
