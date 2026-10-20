@@ -40,4 +40,4 @@ Do not change component width recipes or the public utility namespace before thi
 - [Toast viewport source](../src/client/components/toast/toast.tsx)
 - [Tailwind stylesheet delivery](../docs/agent-operating-charter/tailwind-and-styles.md)
 - [Preflight ownership decision](../docs/agent-operating-charter/tailwind-preflight-ownership-decision.md)
-- [Component foundation audit](audit-component-foundation-dependencies.md)
+- [Component foundation ownership](../docs/agent-operating-charter/component-foundation-ownership-decision.md)

@@ -39,7 +39,7 @@ navigation components.
 
 ## Next step
 
-After completing the foundation audit, inventory component-owned anchor selectors and overlay content boundaries.
+Inventory component-owned anchor selectors and overlay content boundaries.
 Begin with FieldDescription, DialogDescription, and Popover; propose the canonical/contextual ownership policy and its
 styled-anchor exclusions before implementation. This is a presentation decision, not an upstream recipe-update pass.
 
@@ -47,7 +47,6 @@ styled-anchor exclusions before implementation. This is a presentation decision,
 
 - [NUI link decision](../docs/agent-operating-charter/nui-link-foundation-decision.md)
 - [Component foundation ownership](../docs/agent-operating-charter/component-foundation-ownership-decision.md)
-- [Foundation audit](audit-component-foundation-dependencies.md)
 - [shadcn Field](https://ui.shadcn.com/docs/components/base/field)
 - [shadcn Dialog](https://ui.shadcn.com/docs/components/base/dialog)
 - [shadcn Popover](https://ui.shadcn.com/docs/components/base/popover)

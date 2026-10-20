@@ -112,18 +112,6 @@ Removing this internal render callback eliminates dependence on its generated fu
 lowercase named callback would not guarantee its name survives bundling or minification. Global Compiler exceptions,
 function-name preservation settings, and console suppression were not needed for this two-icon presentation change.
 
-### Incident Verification
-
-The implementation passed TypeScript build, focused Biome checking, JavaScript/declaration build, CSS build, and
-`git diff --check`. The emitted Checkbox Indicator had ordinary children and no `render` callback; its public
-declaration
-still used Base UI Root props.
-
-Rendering the built component in development mode produced no warnings for unchecked, checked, and indeterminate props.
-A Chromium check of that rendered markup with the compiled package CSS confirmed the correct icon visibility in light
-and dark themes, decorative SVG attributes, and hidden input names. This check covered rendering and CSS; it did not
-verify hydration, keyboard interaction, disabled/read-only interaction, or the complete visual regression matrix below.
-
 ### Disabled Styling Incident
 
 The copied shadcn Base UI Checkbox used native `disabled:` variants. Base UI's default Checkbox Root, however, renders a

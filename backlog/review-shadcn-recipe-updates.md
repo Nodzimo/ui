@@ -7,7 +7,7 @@ status: ready
 ## Context
 
 The foundation audit compares component styling with the shared CSS it originally relied on. Updating recipes to the
-latest shadcn source is a separate accepted task, to follow completion of that audit. Do not mix upstream behavior
+latest shadcn source is a separate accepted task. Do not mix upstream behavior
 changes into foundation corrections.
 
 Current website differences need review:
@@ -41,14 +41,14 @@ alone do not establish when they arose or whether a local adaptation was intenti
 
 ## Next step
 
-After the foundation audit, establish the original source baseline from local history and recorded references. Compare
+Establish the original source baseline from local history and recorded references. Compare
 it with current official website sources and upstream history, beginning with FieldLabel and its Checkbox, Radio Group,
 and Switch compositions, plus Button secondary hover.
 Use that work to define the update skill before processing the full component inventory.
 
 ## References
 
-- [Foundation audit](audit-component-foundation-dependencies.md)
+- [Component foundation ownership](../docs/agent-operating-charter/component-foundation-ownership-decision.md)
 - [Class-contract audit](audit-shadcn-component-class-contracts.md)
 - [shadcn Field](https://ui.shadcn.com/docs/components/base/field)
 - [shadcn Button](https://ui.shadcn.com/docs/components/base/button)

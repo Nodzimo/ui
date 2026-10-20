@@ -133,9 +133,8 @@ instead of being accepted as an ordinary class dictionary.
 
 The separation does not duplicate Tailwind merging: `ccn` delegates to `mcn`. It adds a deferred call, without hooks,
 subscriptions, providers, a state cache, or new runtime dependencies. Overloads are erased TypeScript declarations,
-not an inherent runtime-performance problem. Local class-computation micro-benchmarks did not establish a meaningful
-speed advantage for the universal candidate; they are not application-rendering benchmarks. Keep one class merger
-and select the adapter for its contract, not an unsupported performance claim.
+not an inherent runtime-performance problem. Keep one class merger and select the adapter for its contract, not an
+unsupported performance claim.
 
 ## Adaptation And Verification
 
@@ -151,14 +150,6 @@ Verification must cover:
 - nested NUI wrappers, element/callback replacements, and relevant controlled state changes;
 - source TypeScript, production JS/declaration builds, and the public declaration consumer check;
 - import-graph and root RSC checks when shared helpers or entrypoint dependencies are affected.
-
-The repair was checked at 50 integration sites with exact state types and no remaining callback-dropping merge among
-the inspected component wrappers. Source comparison preserved class tokens and component structure. Chromium checks
-against the built package exercised 48 public parts with static and functional classes, portalled compositions,
-nested wrappers, and selected controlled-state changes. The two internal Select scroll-arrow wrappers received source,
-type, and class-computation checks rather than independent public-part browser tests. Production JS/declaration builds,
-the declaration consumer, dependency graph, and root import under `react-server` also passed. This evidence establishes
-the composition repair; it does not replace broader foundation-style or cross-browser component verification.
 
 ## References
 

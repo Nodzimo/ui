@@ -26,11 +26,11 @@ foundation audit, still need review. This is an attribute/composition audit, not
 
 Inventory icon imports/usages under `src/core/components` and `src/client/components`, including forwarded role/name
 props. Trace which DOM element receives the role, name, and hidden state. Prioritize semantic SVG usages, then review
-decorative icons inside named controls. Coordinate the remaining foundation reviews without treating earlier checked
-components as already cleared for this concern.
+decorative icons inside named controls. A completed foundation review does not establish accessibility attribute
+correctness.
 
 ## References
 
 - [Icon usage and Spinner contract](../docs/agent-operating-charter/icon-generation.md#spinner-accessibility-contract)
 - [shadcn adaptation workflow](../docs/agent-operating-charter/shadcn-component-adaptation.md)
-- [Foundation audit](audit-component-foundation-dependencies.md)
+- [Component foundation ownership](../docs/agent-operating-charter/component-foundation-ownership-decision.md)

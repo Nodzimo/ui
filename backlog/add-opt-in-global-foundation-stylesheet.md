@@ -23,11 +23,10 @@ first priority. No new stylesheet or public export has been implemented yet.
 
 ## Next step
 
-After the component foundation audit, choose the public import name, global selectors, and shared-recipe compilation
+Choose the public import name, global selectors, and shared-recipe compilation
 structure. Then implement the focused CSS build/export change and inspect the package artifacts.
 
 ## References
 
-- [Component foundation audit](audit-component-foundation-dependencies.md)
 - [Component foundation ownership decision](../docs/agent-operating-charter/component-foundation-ownership-decision.md)
 - [Public package shape](../docs/agent-operating-charter/public-package-shape.md)
