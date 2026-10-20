@@ -24,8 +24,10 @@
 - `bun run build:js` runs the Vite library build, including declaration generation and rollup. As a low-level command
   it does not run the separate declaration gate; use `build` for an automatically checked result.
 - `bun run build:js-watch` watches the Vite library build.
-- `bun run build:css` builds `src/styles.css` to minified `dist/styles.css`.
-- `bun run build:css-watch` watches and rebuilds the CSS output.
+- `bun run build:css` builds minified `dist/globals.css` first and `dist/styles.css` second from their matching inputs.
+- `bun run build:css-watch` builds globals once, then watches and rebuilds the main stylesheet. Restart it or run
+  `build:css` after changing globals. The final-command argument forwarding and minimal script structure are explained
+  in the [global stylesheet decision](global-foundation-stylesheet-decision.md#compilation-and-distribution).
 - `bun run build:all` regenerates icons, runs the JS/type build, and then builds CSS. Keep CSS after Vite because Vite
   clears `dist`.
 

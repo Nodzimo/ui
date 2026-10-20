@@ -113,6 +113,22 @@ References: [strict](https://www.typescriptlang.org/tsconfig/strict.html),
     - Confirm the built link contract contains one grouped rest rule plus grouped hover and active rules for
       `.nui-link` and `.nui-links :where(a:any-link)`. Verify Button's built `link` variant references only `nui-link`,
       and confirm `theme.css` does not duplicate the runtime selector contract.
+    - Inspect `dist/globals.css` independently: only the agreed universal boundary, body surface, button cursor, and
+      anchor state rules belong there. Reject Preflight, component utility sets, runtime token definitions, animations,
+      and surviving compiler directives. Confirm package exports resolve both runtime CSS files from the packed artifact
+      and that only `src/theme.css` is published from `src`.
+    - For a globals-only change, compare the rebuilt main CSS and separately compiled Storybook preview CSS against
+      their pre-change artifacts. Global rules must not leak into either default entrypoint through imports or source
+      detection. Keep Storybook's own reset and consumer-only theme generation intact.
+    - Compare global foundations with equivalent body scopes under the same consumer reset and tokens. Cover both
+      runtime import orders, light/dark, native and role buttons, disabled states, consumer overrides, link
+      rest/hover/active/focus, and content mounted outside the application wrapper. The universal global selector also
+      reaches `body` itself; scoped `.nui-boundaries *` does not, so do not mistake that intentional difference for a
+      cascade regression.
+    - Verify `build:css-watch` builds globals once and then rebuilds the main CSS after a source change, and that
+      stopping
+      watch leaves no compiler processes. It does not watch subsequent globals edits; see the
+      [global stylesheet decision](global-foundation-stylesheet-decision.md#compilation-and-distribution).
 
 ### Built JS Inspection
 

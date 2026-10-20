@@ -30,9 +30,9 @@
     4. Import `@nodzimo/ui/styles.css` once at the application root before application globals.
     5. In a Tailwind consumer global stylesheet, import `tailwindcss` first and `@nodzimo/ui/theme.css` second. See
        [Tailwind And Styles](tailwind-and-styles.md#consumer-tailwind-theme) for the complete CSS contract.
-    6. When the product uses the complete NUI foundation, add
-       `nui-surface nui-boundaries nui-interactive nui-links` to the application root. Native anchors and Next.js links
-       inside that scope receive the shared link recipe without a React wrapper.
+    6. Choose scoped foundation classes or explicitly import `@nodzimo/ui/globals.css` alongside `styles.css` for
+       document-wide defaults. Neither mode is required for component-owned styling. See the
+       [global stylesheet decision](global-foundation-stylesheet-decision.md) for scope and portal behavior.
 
 ### Tarball Testing
 

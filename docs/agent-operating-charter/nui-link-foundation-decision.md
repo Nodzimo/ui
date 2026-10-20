@@ -32,16 +32,19 @@ they would add an unnecessary wrapper contract for Nodzimo's current presentatio
 
 ### Decision
 
-Nodzimo UI provides one CSS-owned link recipe with two application modes:
+The default stylesheet provides one grouped CSS-owned link recipe with two application modes:
 
 - `.nui-link` applies the canonical appearance to one element.
 - `.nui-links` is an opt-in foundation scope that applies the same appearance to descendant hyperlinks.
 
-Button `variant='link'` uses `.nui-link` on top of the existing Button base. The grouped CSS selector is the only source
-of the link-specific rest, hover, and active styles. Button geometry, hit area, focus treatment, disabled behavior, and
+Button `variant='link'` uses `.nui-link` on top of the existing Button base. The grouped CSS selector owns those scoped
+and single-element rest, hover, and active styles. Button geometry, hit area, focus treatment, disabled behavior, and
 other action-component concerns remain in the Button base.
 
-There is no public Nodzimo React `Link` component and no unscoped global `a` rule.
+There is no public Nodzimo React `Link` component or unscoped anchor rule in the default stylesheet. The optional
+`@nodzimo/ui/globals.css` import explicitly applies the same appearance document-wide; its small recipe mirror and
+different selector specificity are explained in
+the [global stylesheet decision](global-foundation-stylesheet-decision.md).
 
 ### Visual Contract
 
@@ -94,6 +97,10 @@ Use the singular class for one link outside a foundation scope:
 An `<a>` without `href` is an anchor target, not an interactive hyperlink, and is intentionally not selected by
 `.nui-links`.
 
+For document-wide foundations without ancestor classes, import `@nodzimo/ui/globals.css` alongside the main stylesheet.
+This does not reconcile contextual description-link recipes; their policy remains a
+[separate review](../../backlog/reconcile-component-link-presentation.md).
+
 ### Selector And Cascade
 
 The implementation lives in `src/library.css` inside Tailwind's `base` layer:
@@ -120,6 +127,8 @@ stylesheet and do not require `@source inline(...)` safelisting.
 
 - `src/library.css` owns the recipe and foundation selector.
 - `src/styles.css` compiles them into published `dist/styles.css` without Preflight.
+- `src/globals.css` separately compiles the global recipe mirror into optional `dist/globals.css`, using references
+  rather than including the main stylesheet again.
 - Storybook imports `src/library.css` and compiles the same source into its independent application stylesheet.
 - `src/theme.css` does not contain these selectors. It remains consumer compiler metadata for token-derived Tailwind
   utilities, while `nui-link` and `nui-links` are ready-built runtime CSS classes.
@@ -143,8 +152,8 @@ anchors, and `link-scope` or `link-foundation` as implementation terminology inc
 
 ### Alternatives Rejected
 
-- **Unscoped global `a` styling.** Rejected because importing the library stylesheet would silently restyle every
-  consumer link. Broad NUI behavior remains opt-in.
+- **Unscoped anchor styling in the default stylesheet.** Rejected because importing component CSS would silently
+  restyle every consumer link. A separate explicit globals import preserves application-wide opt-in.
 - **A Nodzimo React `Link` wrapper.** Rejected because it would add an API and wrapper without adding semantics or
   behavior. Native anchors and framework links already own navigation.
 - **Polymorphic `as`, `asChild`, Slot, or Base UI `render` composition.** Rejected for this feature because the
@@ -163,16 +172,6 @@ anchors, and `link-scope` or `link-foundation` as implementation terminology inc
 Revisit a React `Link` only when Nodzimo must own behavior that CSS and native anchors cannot provide consistently, such
 as analytics instrumentation, external-link disclosure, security defaults, pending navigation state, active-route
 semantics, or a real cross-router API. Do not introduce the wrapper in anticipation of those requirements.
-
-### Evidence
-
-The library build emitted one grouped rest rule plus grouped hover and active rules into `dist/styles.css`. Button's
-built variant table referenced only `nui-link`, and the package stylesheet remained free of Preflight. Storybook built
-the same source contract into its own iframe stylesheet.
-
-Published version 0.0.15 was installed in the Next.js consumer. Root-scoped ordinary links, fragment links, Next.js
-links, individual `nui-link` usage, and Button `variant='link'` worked without consumer-local copies of the visual
-classes.
 
 ### External References
 
@@ -200,8 +199,8 @@ classes.
 - Do not confuse Button's `link` appearance with hyperlink semantics. They share a visual recipe; the rendered element
   and component base still own behavior.
 - Do not copy the recipe between TypeScript variants and global CSS. `.nui-link` is the visual source of truth.
-- Do not make broad package styling unconditional. A one-time root class is minimal setup while preserving consumer
-  ownership.
+- Do not make broad package styling unconditional. Scoped classes and the separate globals import both preserve
+  explicit consumer ownership.
 - Do not replace `:where(a:any-link)` with a stronger descendant selector without checking override behavior and
   non-link anchors.
 - Do not put ready-built foundation selectors into `theme.css`. Compiler mappings and runtime CSS classes are different

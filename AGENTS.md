@@ -84,8 +84,8 @@ See [docs/agent-operating-charter/webstorm-project-settings.md](docs/agent-opera
 
 ## Public Package Shape
 
-The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client JavaScript plus runtime stylesheet
-and Tailwind-theme CSS entrypoints.
+The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client JavaScript, compiled runtime CSS,
+optional document-wide foundations, and Tailwind-theme metadata.
 
 See [docs/agent-operating-charter/public-package-shape.md](docs/agent-operating-charter/public-package-shape.md).
 
@@ -150,6 +150,14 @@ Tailwind is build-time styling tooling for the library, while the published styl
 for consumers.
 
 See [docs/agent-operating-charter/tailwind-and-styles.md](docs/agent-operating-charter/tailwind-and-styles.md).
+
+## Global Foundation Stylesheet
+
+Ready components, scoped foundations, and the explicit document-wide `globals.css` import have separate ownership.
+The global stylesheet decision explains selectors, specificity, references, artifact isolation, and CSS build/watch
+order.
+
+See [docs/agent-operating-charter/global-foundation-stylesheet-decision.md](docs/agent-operating-charter/global-foundation-stylesheet-decision.md).
 
 ## Tailwind shadcn Extensions Decision
 

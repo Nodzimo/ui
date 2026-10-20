@@ -18,6 +18,7 @@
     - `@nodzimo/ui/client` for client-boundary exports.
 - The public CSS API is split by tool:
     - `@nodzimo/ui/styles.css` is compiled runtime CSS for browsers.
+    - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for browsers, used with `styles.css`.
     - `@nodzimo/ui/theme.css` is uncompiled theme metadata for a consumer Tailwind compiler.
 - Consumers should import from public package entrypoints, not from `src` or deep internal paths.
 - `files` intentionally publishes runtime build output, the exact Tailwind compiler theme, and the AI-readable
@@ -34,6 +35,7 @@
     - `exports["./client"].import` points to `dist/client.js`.
     - `exports["./client"].types` points to `dist/client.d.ts`.
     - `exports["./styles.css"]` points to `dist/styles.css`.
+    - `exports["./globals.css"]` points to `dist/globals.css`.
     - `exports["./theme.css"]` points to `src/theme.css` while exposing only the stable public alias.
 - Do not add documentation paths to `exports`. Markdown files are shipped as local package documentation, not as
   importable runtime API.

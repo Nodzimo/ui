@@ -33,12 +33,16 @@ runtime token contract to pass while the consumer Tailwind contract remained inc
 
 ### Decision
 
-Nodzimo UI publishes two explicit CSS surfaces:
+Nodzimo UI separates browser CSS from consumer compiler metadata:
 
 - `@nodzimo/ui/styles.css` points to compiled `dist/styles.css`. Browsers receive ready-built component styles,
   runtime `--nui-*` values, animations, and opt-in foundation classes. It contains no Preflight.
 - `@nodzimo/ui/theme.css` points to uncompiled `src/theme.css`. Tailwind consumers receive `@theme inline` mappings and
   the class-based `dark` variant needed to generate application-owned NUI utilities.
+
+The optional `@nodzimo/ui/globals.css` adds document-wide foundation rules alongside `styles.css`. It is another browser
+artifact, not compiler metadata or a substitute for `theme.css`; see the
+[global stylesheet decision](global-foundation-stylesheet-decision.md).
 
 `src/library.css` imports `src/theme.css`, so library CSS, Storybook, and consumers share one mapping source rather than
 maintaining copies. Raw light/dark values remain in `src/library.css` and therefore in compiled `styles.css` at runtime.
@@ -72,8 +76,9 @@ Application `@theme`, `@layer base`, and other global rules follow those imports
 consumer-owned Preflight, registers NUI mappings with the same Tailwind compilation, and leaves application overrides
 after the library runtime stylesheet.
 
-Non-Tailwind consumers import only `@nodzimo/ui/styles.css`. They receive ready-built components and raw runtime tokens
-without loading compiler-only `@theme` metadata.
+Non-Tailwind consumers import `@nodzimo/ui/styles.css` and optionally `@nodzimo/ui/globals.css`. They receive
+ready-built
+components and raw runtime tokens without loading compiler-only `@theme` metadata.
 
 After integration, consumer markup and CSS may use the full token-driven Tailwind API on demand:
 
@@ -94,11 +99,12 @@ knows the NUI theme namespace.
 
 ### What Each Artifact Contains
 
-| Surface                                     | Read by                    | Contains                                                                              | Does not contain                                                  |
-|---------------------------------------------|----------------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| `dist/styles.css`                           | Browser                    | Compiled component utilities, raw token values, animations, opt-in foundation classes | Preflight, every possible token utility                           |
-| `src/theme.css` via `@nodzimo/ui/theme.css` | Consumer Tailwind compiler | `@theme inline` mappings, class-based `dark` variant                                  | Tailwind import, Preflight, raw token values, generated utilities |
-| Storybook iframe CSS                        | Storybook browser          | Story/component utilities, raw token values, Storybook-owned Preflight                | Consumer package runtime contract                                 |
+| Surface                                     | Read by                    | Contains                                                                              | Does not contain                                                       |
+|---------------------------------------------|----------------------------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| `dist/styles.css`                           | Browser                    | Compiled component utilities, raw token values, animations, opt-in foundation classes | Preflight, every possible token utility                                |
+| `dist/globals.css`                          | Browser                    | Optional document-wide foundation rules referencing runtime NUI tokens                | Preflight, component CSS, runtime token definitions, compiler metadata |
+| `src/theme.css` via `@nodzimo/ui/theme.css` | Consumer Tailwind compiler | `@theme inline` mappings, class-based `dark` variant                                  | Tailwind import, Preflight, raw token values, generated utilities      |
+| Storybook iframe CSS                        | Storybook browser          | Story/component utilities, raw token values, Storybook-owned Preflight                | Consumer package runtime contract                                      |
 
 ### Alternatives Rejected
 

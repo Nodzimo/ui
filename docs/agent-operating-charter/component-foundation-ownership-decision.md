@@ -19,6 +19,10 @@ NUI components must supply required component-owned styling through the package 
 The consumer imports `@nodzimo/ui/styles.css`; component readiness must not require manually repeating foundation
 classes at each usage site. Keep the existing scoped foundations as optional conveniences for consumer-authored HTML.
 
+The separate `@nodzimo/ui/globals.css` import offers document-wide foundations for applications that choose them.
+It does not replace component-owned defaults. See the
+[global stylesheet decision](global-foundation-stylesheet-decision.md) for the three consumption modes.
+
 Preserve the selected shadcn base's behavior, including contextual inheritance. Self-contained styling does not mean
 assigning every inherited property directly to each component. Missing explicit color utilities are not by themselves
 proof of incomplete styling. The consumer-owned reset remains governed by
