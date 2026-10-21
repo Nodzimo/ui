@@ -1,11 +1,16 @@
 import babel from '@rolldown/plugin-babel'
-import tailwindcss from '@tailwindcss/vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import dts from 'unplugin-dts/vite'
 import { defineConfig } from 'vite'
 import packageJson from './package.json' with { type: 'json' }
 
 const clientCompilerIncludes = [/src[\\/]client\.ts$/, /src[\\/]client[\\/]/]
+
+const libraryEntries = {
+	client: 'src/client',
+	ui: 'src/index',
+}
+
 const { dependencies, peerDependencies } = packageJson
 
 const runtimePackageNames = [
@@ -29,15 +34,18 @@ function isExternalRuntimeImport(importId: string) {
 // https://vite.dev/config/
 export default defineConfig({
 	build: {
+		cssCodeSplit: true,
+		cssMinify: false,
 		lib: {
-			entry: {
-				client: 'src/client',
-				ui: 'src/index',
-			},
+			entry: libraryEntries,
 			formats: ['es'],
 		},
 		rolldownOptions: {
 			external: isExternalRuntimeImport,
+			input: {
+				...libraryEntries,
+				tailwind: 'src/tailwind.css',
+			},
 			output: {
 				chunkFileNames: 'internal/[name]-[hash].js',
 			},
@@ -59,6 +67,5 @@ export default defineConfig({
 			exclude: '**/*.stories.*',
 			tsconfigPath: 'tsconfig.app.json',
 		}),
-		tailwindcss(),
 	],
 })

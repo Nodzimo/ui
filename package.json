@@ -80,6 +80,7 @@
 		},
 		"./styles.css": "./dist/styles.css",
 		"./globals.css": "./dist/globals.css",
+		"./tailwind.css": "./dist/tailwind.css",
 		"./theme.css": "./src/theme.css"
 	},
 	"files": [

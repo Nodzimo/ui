@@ -1,0 +1,4 @@
+@import "./library.css";
+
+@source "../dist/**/*.js";
+@source inline("{hover:,active:,group-hover:,}nui-animate-paused");

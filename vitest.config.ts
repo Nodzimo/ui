@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
+import tailwindcss from '@tailwindcss/vite'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig, mergeConfig } from 'vitest/config'
 import viteConfig from './vite.config'
@@ -16,6 +17,7 @@ export default mergeConfig(
 				{
 					extends: true,
 					plugins: [
+						tailwindcss(),
 						// The plugin will run tests for the stories defined in your Storybook config
 						// See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
 						storybookTest({
