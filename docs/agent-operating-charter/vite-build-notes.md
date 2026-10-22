@@ -1,6 +1,6 @@
 ## Vite Build Notes
 
-- Library mode uses two entries:
+- Library mode declares two JavaScript entries through `libraryEntries`:
     - `ui: 'src/index'`
     - `client: 'src/client'`
 - Only `formats: ['es']` is needed for the modern target.
@@ -87,3 +87,34 @@ dts({
 - Keep non-entry build chunks visually private by setting Vite/Rolldown output names to
   `chunkFileNames: 'internal/[name]-[hash].js'`. Use `.js` explicitly; `[format]` produces format labels such as `es`
   instead of the expected JavaScript extension.
+
+### Bundled Tailwind Input
+
+- `build.lib.entry` uses the JS-only map because `unplugin-dts` reads it to determine public declaration entries.
+- `build.rolldownOptions.input` reuses that map and adds `tailwind: 'src/tailwind.css'`. It supplies the actual bundler
+  roots for one build. Adding CSS to `lib.entry` instead produced an unnecessary empty `tailwind.d.ts` in verification.
+- Vite's normal CSS import bundling emits self-contained `dist/tailwind.css`. It preserves Tailwind instructions for
+  the consumer; the root config must not run `@tailwindcss/vite` over this input.
+- Keep `cssCodeSplit: true`. This overrides library mode's `false` default, which rejects CSS files in the bundler input
+  map. The independent CSS input must remain a separate asset.
+- Keep `cssMinify: false` for the intermediate compiler input. This overrides CSS minification in the normal client
+  build; final browser CSS is optimized by the consumer. The local minified variant still compiled, but the browser
+  minifier warned about unknown Tailwind at-rules. Do not describe this setting as a proven syntax-failure fix or a
+  default. Ready-built CLI CSS still uses `--minify`.
+- Do not add import-inlining scripts, fragment-copy jobs, package scripts, or another build plugin for this asset. The
+  existing `build:js` and `build:js-watch` own it. Full builds run Vite before the CLI outputs because Vite clears
+  `dist`.
+
+### Tailwind Plugin Ownership
+
+The root plugin ceased to own ready-built production CSS when that artifact moved to CLI compilation. It was still
+inherited by `vitest.config.ts`, so deleting it without replacement removed preview CSS generation from browser tests.
+
+- The root Vite build has no Tailwind plugin; it packages compiler input rather than consuming its directives.
+- The Storybook test project in `vitest.config.ts` explicitly includes `tailwindcss()`.
+- `.storybook/vite.config.ts` retains its existing plugin for preview development and production builds.
+- Consumer Vite applications keep their Tailwind plugin to compile the shared application/package input.
+
+This changes plugin placement, not dependency classification or JS externalization. For the incident, full rationale,
+source registration, and rejected alternatives, see the
+[consumer compilation decision](tailwind-consumer-compilation-decision.md).

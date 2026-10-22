@@ -108,7 +108,8 @@ valid where no shared alias exists.
 - Preserve it as one upstream-owned source unit. Project formatting and declaration ordering may differ, but utilities,
   variants, keyframes, properties, selectors, and behavior must remain complete.
 - Import it once from `src/library.css`, between `tw-animate-css` and `theme.css`.
-- Treat it as private build input, not as a public NUI stylesheet or consumer Tailwind contract.
+- Keep the file as private build input, without its own export. Its definitions also enter the bundled public
+  `tailwind.css` input through `library.css`; do not publish the raw file or its private path as a second entrypoint.
 - Update it deliberately by comparing a new pinned upstream snapshot; no automatic shadcn dependency update owns it.
 
 The vendored source is licensed under the MIT License: Copyright © 2023 shadcn. The
@@ -133,6 +134,10 @@ src/styles.css   .storybook/preview.css
 dist/styles.css  storybook-static/assets/iframe-*.css
 ```
 
+There is also `library.css -> src/tailwind.css -> Vite -> dist/tailwind.css -> consumer Tailwind`. This path bundles the
+complete compiler definitions before the consumer generates its used utility selectors. It is governed by the
+[consumer compilation decision](tailwind-consumer-compilation-decision.md).
+
 `src/styles.css` scans production source and excludes stories, so the package artifact emits component classes and their
 used state variants without story-only utilities or Preflight. Storybook imports the same `library.css` but scans
 stories and preview source and intentionally includes its application-owned Preflight.
@@ -141,16 +146,17 @@ Tailwind handles the vendored constructs by kind:
 
 - `@custom-variant` registers a compiler transformation. It emits no standalone runtime rule; a concrete selector is
   generated only when scanned source uses that variant.
-- `@utility` registers CSS-first utilities. Unused utilities such as `no-scrollbar` and `scroll-fade` are not emitted.
+- `@utility` registers CSS-first utilities. Unused utilities such as `no-scrollbar` and `scroll-fade` are not emitted as
+  selectors in ready-built browser CSS; their definitions remain available in the bundled consumer compiler input.
 - Plain rules and registration at-rules can remain even without a matching class. The current full source retains a
   small set of `@property` declarations and the reduced-motion `.shimmer` fallback.
 - The minified artifact contains concrete selectors, not the raw import, `@custom-variant`, or `@utility` directives.
 
-The raw file is excluded from npm by the package whitelist. Consumers receive `dist/styles.css`, which already contains
-the selectors required by NUI components, and the separate public `src/theme.css` compiler mapping. They do not install
-shadcn, import this file, or ask their Tailwind compiler to scan NUI component source. The extension is intentionally
-absent from `@nodzimo/ui/theme.css`; using shadcn's named variants in consumer-authored classes is not part of the NUI
-theme-token API.
+The raw file is excluded from npm by the package whitelist. Ready-built consumers receive its required selectors in
+`dist/styles.css`. Common-compilation consumers receive its definitions inside `dist/tailwind.css` and explicitly scan
+the package's built JavaScript through that input. Neither mode installs shadcn or imports the private extension file.
+The retained theme-only `@nodzimo/ui/theme.css` still contains no extension definitions; use the complete bundled input
+when consumer compilation needs the same named variants as NUI components.
 
 ### Alternatives Rejected
 
@@ -167,9 +173,9 @@ theme-token API.
   lists, loses the shared Radix/Base UI compatibility contract, and makes false/presence handling inconsistent.
 - **Rewrite the file as NUI-owned helpers.** The file is declarative upstream CSS, not a runtime framework. A forked
   abstraction would create more maintenance surface than preserving the complete source and reviewing upstream diffs.
-- **Publish the raw extension for consumers.** Consumers need compiled component CSS, not NUI's private shadcn
-  compatibility layer. Publishing it would create a second Tailwind compiler API and versioning obligation unrelated to
-  `theme.css`.
+- **Publish the raw extension as another consumer export.** Rejected: the later common-compilation mode bundles its
+  definitions through one supported `tailwind.css` input. An additional extension export or raw import graph would
+  expose private packaging paths and create unnecessary consumer wiring.
 
 ### Verification Evidence
 
@@ -203,7 +209,9 @@ The decision was verified against shadcn `4.16.0`, Tailwind CSS CLI `4.3.3`, and
 4. Format the file with project tooling. Compare all declarations and nested rules with upstream; do not review only a
    line diff because property sorting is expected.
 5. Review new or removed `@custom-variant`, `@utility`, `@theme`, `@property`, plain selector, media, and RTL behavior.
-6. Run `bun run build:css`, `bun run storybook:build`, and `bun pm pack --dry-run`.
+6. Run `bun run build:all`, `bun run storybook:build`, and `bun pm pack --dry-run`. Compile the packed `tailwind.css`
+   input in an isolated consumer as well as inspecting ready-built CSS; definitions and generated selectors are
+   different artifacts.
 7. Inspect both CSS artifacts for expected selectors, raw directives/import leakage, Preflight ownership, story-only
    leakage, and material size changes.
 8. Audit existing and newly ported components for unresolved `cn-*` CLI markers separately; this file does not resolve

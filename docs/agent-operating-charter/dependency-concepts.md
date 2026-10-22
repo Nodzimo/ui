@@ -51,9 +51,11 @@
 - Do not move a runtime import from `dependencies` to `devDependencies` merely because it is externalized. Externalized
   runtime imports still need to be installable by consumers.
 - Packages used only in Storybook stories, examples, tests, or docs belong in `devDependencies`.
-- CSS utility sources that are consumed only by the Tailwind build also belong in `devDependencies`. This includes
-  `tw-animate-css`: it is imported while compiling `src/styles.css` and Storybook preview CSS, then emitted into the
-  built stylesheet. Consumers receive `dist/styles.css`; they do not resolve `tw-animate-css` at runtime.
+- CSS utility sources consumed during package/style builds also belong in `devDependencies`. This includes
+  `tw-animate-css`: it is compiled into ready-built/Storybook browser CSS or bundled as definitions inside the public
+  `dist/tailwind.css` consumer input. Neither delivery mode leaves an import that consumers must resolve from that
+  development dependency. Do not move it into runtime dependencies to publish a raw CSS import graph; use the
+  [bundled compiler-input contract](tailwind-consumer-compilation-decision.md#what-the-package-builds).
 - Treat `bun run deps:audit` as security visibility, not an automatic mandate to rewrite the dependency tree. First
   check whether direct dependencies are already up to date with `bun run deps:outdated`; if they are, classify audit
   findings by severity, runtime exposure, and whether they affect package artifacts or only development tooling.

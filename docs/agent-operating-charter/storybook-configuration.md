@@ -25,6 +25,9 @@
 - Keep `.storybook/vite.config.ts` minimal and Storybook-specific. It should include the Tailwind Vite plugin so
   `.storybook/preview.css` compiles in the preview, but should not include `unplugin-dts`, `build.lib`, package
   externals, or declaration bundling.
+- Browser tests also need an explicit Tailwind plugin in the Storybook project in `vitest.config.ts`; the root library
+  Vite config no longer supplies one through inheritance. Its job is bundling compiler input. See
+  [Tailwind Plugin Ownership](tailwind-consumer-compilation-decision.md#tailwind-plugin-ownership).
 - Because Storybook's Vite config is loaded through Vite's native-config compatibility path, use explicit `.ts`
   extensions for its local TypeScript imports. Import build plugins directly from their concrete module files rather
   than through a directory barrel; this keeps the config compatible with native ESM resolution and avoids lint

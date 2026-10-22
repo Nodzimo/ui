@@ -21,15 +21,19 @@
 - `bun run build` runs TypeScript project checks, the Vite library build, and `check:dist-types` in that order.
 - `bun run build:ts` runs TypeScript project checks via `tsc --build`.
 - `bun run build:ts-watch` watches TypeScript project checks.
-- `bun run build:js` runs the Vite library build, including declaration generation and rollup. As a low-level command
-  it does not run the separate declaration gate; use `build` for an automatically checked result.
-- `bun run build:js-watch` watches the Vite library build.
+- `bun run build:js` runs the Vite library build, including declaration generation/rollup and bundled
+  `dist/tailwind.css`.
+  As a low-level command it does not run the separate declaration gate; use `build` for an automatically checked result.
+- `bun run build:js-watch` watches the Vite library build, including the consumer compiler input and its CSS imports.
+  It does not replace CLI watch for the separate ready-built stylesheets.
 - `bun run build:css` builds minified `dist/globals.css` first and `dist/styles.css` second from their matching inputs.
 - `bun run build:css-watch` builds globals once, then watches and rebuilds the main stylesheet. Restart it or run
   `build:css` after changing globals. The final-command argument forwarding and minimal script structure are explained
   in the [global stylesheet decision](global-foundation-stylesheet-decision.md#compilation-and-distribution).
 - `bun run build:all` regenerates icons, runs the JS/type build, and then builds CSS. Keep CSS after Vite because Vite
   clears `dist`.
+- Do not add another Tailwind-input build script or watcher. The new artifact is part of the existing Vite inputs; see
+  [Vite Build Notes](vite-build-notes.md#bundled-tailwind-input).
 
 ### Storybook Scripts
 

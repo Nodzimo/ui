@@ -13,4 +13,5 @@
 - React optimization: React Compiler via `@vitejs/plugin-react`, `@rolldown/plugin-babel`, and
   `babel-plugin-react-compiler`.
 - Declaration generation: `unplugin-dts` with API Extractor declaration bundling.
-- CSS generation: Tailwind CLI via `@tailwindcss/cli`.
+- Ready-built CSS generation: Tailwind CLI via `@tailwindcss/cli`. Consumer compiler-input bundling: native Vite CSS
+  import processing; the consumer's Tailwind compiler generates its final common utility set.

@@ -84,8 +84,8 @@ See [docs/agent-operating-charter/webstorm-project-settings.md](docs/agent-opera
 
 ## Public Package Shape
 
-The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client JavaScript, compiled runtime CSS,
-optional document-wide foundations, and Tailwind-theme metadata.
+The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client JavaScript, ready-built runtime CSS,
+a bundled Tailwind consumer input, optional document-wide foundations, and theme-only metadata.
 
 See [docs/agent-operating-charter/public-package-shape.md](docs/agent-operating-charter/public-package-shape.md).
 
@@ -146,8 +146,8 @@ See [docs/agent-operating-charter/dependency-graph-checks.md](docs/agent-operati
 
 ## Tailwind And Styles
 
-Tailwind is build-time styling tooling for the library, while the published stylesheet is an explicit package artifact
-for consumers.
+Tailwind consumers use common compilation through the explicit package input; other consumers can load ready-built
+component CSS. Both modes keep document normalization and optional foundations separate.
 
 See [docs/agent-operating-charter/tailwind-and-styles.md](docs/agent-operating-charter/tailwind-and-styles.md).
 
@@ -161,8 +161,9 @@ See [docs/agent-operating-charter/global-foundation-stylesheet-decision.md](docs
 
 ## Tailwind shadcn Extensions Decision
 
-NUI vendors shadcn's shared Tailwind compiler extensions as one pinned source unit, compiles only the selectors needed
-by package components and Storybook, and does not publish the raw extension file or depend on the shadcn CLI package.
+NUI vendors shadcn's shared Tailwind compiler extensions as one pinned source unit. Ready-built CSS compiles used
+selectors; the consumer compiler input bundles the definitions. The raw extension file is not separately published,
+and the package does not depend on the shadcn CLI.
 
 See
 [docs/agent-operating-charter/tailwind-shadcn-extensions-decision.md](docs/agent-operating-charter/tailwind-shadcn-extensions-decision.md).
@@ -178,11 +179,20 @@ See
 
 ## Tailwind Consumer Theme Integration Decision
 
-The package separates ready-built browser CSS from uncompiled Tailwind theme metadata so consumers can generate the full
-NUI token utility API without compiling library components or safelisting a combinatorial utility matrix.
+The theme integration decision explains the distinction between runtime tokens and compiler mappings and the retained
+theme-only export. Its earlier independent-utility delivery trade-off is superseded by common consumer compilation.
 
 See
 [docs/agent-operating-charter/tailwind-consumer-theme-integration-decision.md](docs/agent-operating-charter/tailwind-consumer-theme-integration-decision.md).
+
+## Tailwind Consumer Compilation Decision
+
+Compatible Tailwind applications import `@nodzimo/ui/tailwind.css` for one shared utility compilation instead of mixing
+ready-built component CSS with another utility set. The decision records the Toast width incident, delivery modes,
+native Vite bundling, CSS options, plugin ownership, rejected alternatives, and responsive override migration.
+
+See
+[docs/agent-operating-charter/tailwind-consumer-compilation-decision.md](docs/agent-operating-charter/tailwind-consumer-compilation-decision.md).
 
 ## Theme Token Contract
 
@@ -193,7 +203,7 @@ See [docs/agent-operating-charter/theme-token-contract.md](docs/agent-operating-
 
 ## NUI Link Foundation Decision
 
-NUI uses one ready-built CSS recipe for Button's link appearance, individually styled elements, and opt-in descendant
+NUI uses one shared CSS recipe for Button's link appearance, individually styled elements, and opt-in descendant
 hyperlinks without introducing a React wrapper or an unscoped global anchor rule.
 
 See [the NUI link foundation decision](docs/agent-operating-charter/nui-link-foundation-decision.md).

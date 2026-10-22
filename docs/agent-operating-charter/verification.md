@@ -37,9 +37,10 @@
   generates declarations but does not run the gate.
 - After changing declaration excludes, Tailwind source detection, or package output names, inspect `bun pm pack
   --dry-run` and confirm Storybook-only files are not in the package unless intentionally kept.
-- After changing CSS exports or the package whitelist, confirm the pack contains `dist/styles.css` and exactly
-  `src/theme.css`, that `package.json#exports` maps their public aliases correctly, and that no broader `src` tree or
-  stale `dist/theme.css` is included.
+- After changing CSS exports or the package whitelist, confirm the pack contains `dist/styles.css`, `dist/globals.css`,
+  `dist/tailwind.css`, and exactly `src/theme.css` under `src`. Check their public aliases and reject a broader source
+  tree, raw extension files, stale `dist/theme.css`, or empty `tailwind.d.ts`. Built JavaScript under `dist/internal`
+  remains required private package content.
 - Before publishing to npmjs, run `bun run publish:dry` after the final build and confirm the package name, version,
   file list, access, and registry are expected.
 - After changing declaration bundling or package type exports, confirm `dist` contains `ui.d.ts` and
@@ -81,6 +82,34 @@ References: [strict](https://www.typescriptlang.org/tsconfig/strict.html),
 [config inheritance](https://www.typescriptlang.org/tsconfig/extends.html).
 
 ### CSS Artifacts
+
+- Validate both component-style modes after changing the shared CSS graph or its delivery. The compiler input is
+  intentionally different from browser CSS:
+    - `dist/tailwind.css` must be self-contained: no unresolved CSS imports or references requiring unpublished source
+      files or consumer-installed animation tooling. It must retain theme/utility/variant instructions, the public
+      utility safelist, and source registration pointing to the installed package's built JavaScript.
+    - Install a fresh tarball in a compatible Tailwind consumer. Import `tailwindcss` and `@nodzimo/ui/tailwind.css`
+      into one input, with no separate package `styles.css` or `theme.css` import. Check generated component selectors,
+      consumer-only NUI utilities, promised `nui-animate-paused` variants, and `@apply` with a mapped token utility.
+    - Final application CSS must have one consumer-owned Preflight and no unconsumed Tailwind compiler directives.
+      Ready-built package CSS must remain reset-free. Compiler instructions in `dist/tailwind.css` are expected, not a
+      leak into browser output.
+    - Exercise Toast with an unrelated consumer `w-auto` class below and above the `sm` breakpoint, in development and
+      production. Measure viewport and item separately, then cover Dialog context and string/callback overrides.
+    - Audit same-component overrides during migration. Cover enlarged and fullscreen Dialogs with the appropriate
+      `sm:max-w-*` replacement, plus modified footers, popovers, menus, forms, and drawers. A successful Toast check
+      does
+      not establish that a whole application's overrides have migrated.
+    - Separately verify ready-built `styles.css` consumption. Compare existing JS/chunks/declarations/browser CSS when
+      changing packaging only; unexpected differences require explanation.
+    - Test Storybook build and browser tests after moving plugin ownership. Include a computed-style assertion in a
+      focused reproduction: a story can render and pass nonvisual assertions without its Tailwind CSS.
+    - When changing watch/build input behavior, verify that an imported CSS edit updates `dist/tailwind.css` through
+      Vite watch. Keep the separate CLI watcher contract intact.
+
+The original cause and acceptance boundary are recorded in the
+[consumer compilation decision](tailwind-consumer-compilation-decision.md), including why independently generated
+utility sets and responsive override migration require different diagnoses.
 
 - After changing Tailwind CSS entrypoints, mappings, or source detection, verify all CSS contracts directly:
     - Run `bun run build:css` and confirm `dist/styles.css` contains library foundation/component classes such as
@@ -153,9 +182,11 @@ References: [strict](https://www.typescriptlang.org/tsconfig/strict.html),
 
 - For Next/Turbopack consumer checks, install the published `@nodzimo/ui` package in the Next app. Use tarball testing
   only when validating changes before publication.
-- For Tailwind consumers, confirm application globals import `tailwindcss` before `@nodzimo/ui/theme.css`, while the
-  application root imports ready-built `@nodzimo/ui/styles.css` before its globals. Verify autocomplete and production
-  output with at least one NUI utility not used in UI-kit component source.
+- For compatible Tailwind consumers, confirm one global compiler input imports `tailwindcss` before
+  `@nodzimo/ui/tailwind.css`, without a separate package component `styles.css` or theme-only import. Verify
+  autocomplete
+  and production output with at least one NUI utility not used in package component source. For ready-built mode, check
+  its independent browser stylesheet contract instead of silently combining both modes.
 - When verifying the NUI link foundation, apply `nui-links` to the consumer root and cover a native link, a fragment
   link, a Next.js `Link`, an individual `nui-link`, a Button `link` variant, and a utility-class override.
 - If a client component fails in Next with compiler runtime errors, check whether `"use client";` is present in the

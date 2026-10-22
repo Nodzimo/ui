@@ -19,6 +19,7 @@ This reference is the compact working aid for `theme-token-adapter`. Do not dupl
 
 - Token contract: `docs/agent-operating-charter/theme-token-contract.md`
 - Tailwind entrypoints and source policy: `docs/agent-operating-charter/tailwind-and-styles.md`
+- Consumer delivery and override migration: `docs/agent-operating-charter/tailwind-consumer-compilation-decision.md`
 - Design doctrine routing: `docs/agent-operating-charter/design-system-doctrine.md`
 - Component styling: `docs/agent-operating-charter/component-styling.md`
 - Storybook theming and Docs surfaces: `docs/agent-operating-charter/storybook-theming-and-docs.md`

@@ -18,12 +18,13 @@
     - `@nodzimo/ui/client` for client-boundary exports.
 - The public CSS API is split by tool:
     - `@nodzimo/ui/styles.css` is compiled runtime CSS for browsers.
-    - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for browsers, used with `styles.css`.
+    - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for either component-style mode.
+    - `@nodzimo/ui/tailwind.css` is bundled compiler input for common Tailwind application/package compilation.
     - `@nodzimo/ui/theme.css` is uncompiled theme metadata for a consumer Tailwind compiler.
 - Consumers should import from public package entrypoints, not from `src` or deep internal paths.
 - `files` intentionally publishes runtime build output, the exact Tailwind compiler theme, and the AI-readable
   documentation corpus:
-    - `dist` contains the JS, declaration, CSS, and private chunk artifacts.
+    - `dist` contains the JS, declaration, browser CSS, bundled Tailwind input, and private chunk artifacts.
     - `src/theme.css` is the one intentionally published compiler-source file. Do not publish the rest of `src`.
     - `docs` contains versioned project doctrine and agent-operating documentation for local IDE and agent workflows.
     - `AGENTS.md` is the root entrypoint for the Agent Operating Charter.
@@ -36,16 +37,21 @@
     - `exports["./client"].types` points to `dist/client.d.ts`.
     - `exports["./styles.css"]` points to `dist/styles.css`.
     - `exports["./globals.css"]` points to `dist/globals.css`.
+    - `exports["./tailwind.css"]` points to `dist/tailwind.css`.
     - `exports["./theme.css"]` points to `src/theme.css` while exposing only the stable public alias.
 - Do not add documentation paths to `exports`. Markdown files are shipped as local package documentation, not as
   importable runtime API.
 - Public declaration files are bundled per public entrypoint. Keep `dist/ui.d.ts` for the root/RSC-safe entry
   and `dist/client.d.ts` for the client-boundary entry. Do not publish a mirrored `dist/src` declaration tree unless a
   real tooling need appears.
-- Consumers should import the library runtime stylesheet once at the app root, for example
-  `import '@nodzimo/ui/styles.css'`. Tailwind consumers should additionally import `@nodzimo/ui/theme.css` immediately
-  after `tailwindcss` in their global Tailwind input; see
-  [Tailwind And Styles](tailwind-and-styles.md#consumer-tailwind-theme).
+- Compatible Tailwind consumers import `tailwindcss` followed by `@nodzimo/ui/tailwind.css` in one global compiler
+  input,
+  omitting separate component `styles.css` and `theme.css` imports. Ready-built delivery uses
+  `import '@nodzimo/ui/styles.css'` instead. Optional `globals.css` can supplement either mode; it contains no component
+  utility set. See [Tailwind And Styles](tailwind-and-styles.md#consumer-tailwind-theme).
+- The new compiler input is one extra export and bundled artifact, not publication of `library.css`, extension sources,
+  the component source tree, or additional dependency requirements. See the
+  [consumer compilation decision](tailwind-consumer-compilation-decision.md).
 
 For source boundary rules, see [Core Vs Client](core-vs-client.md). For dependency and externalization rules, see
 [Dependency Concepts](dependency-concepts.md).

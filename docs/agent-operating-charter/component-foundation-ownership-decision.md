@@ -16,8 +16,10 @@ coverage alone does not establish the cause of an overlay stacking or sizing pro
 ### Contract
 
 NUI components must supply required component-owned styling through the package stylesheet and their own recipes.
-The consumer imports `@nodzimo/ui/styles.css`; component readiness must not require manually repeating foundation
-classes at each usage site. Keep the existing scoped foundations as optional conveniences for consumer-authored HTML.
+The consumer selects ready-built `@nodzimo/ui/styles.css` or common compilation through `@nodzimo/ui/tailwind.css`;
+component readiness must not require manually repeating foundation classes at each usage site. Keep the existing scoped
+foundations as optional conveniences for consumer-authored HTML. See the
+[consumer compilation decision](tailwind-consumer-compilation-decision.md).
 
 The separate `@nodzimo/ui/globals.css` import offers document-wide foundations for applications that choose them.
 It does not replace component-owned defaults. See the

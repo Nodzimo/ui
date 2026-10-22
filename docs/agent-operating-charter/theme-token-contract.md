@@ -24,7 +24,7 @@ For CSS entrypoint and source-detection rules, see [Tailwind And Styles](tailwin
 - Keep `@custom-variant dark (&:is(.dark *));` because components may use Tailwind `dark:` variants.
 - Dark mode overrides should redefine the same `--nui-*` raw variables under `.dark`; do not create separate
   `*-dark` token names.
-- The default `styles.css` supplies broad foundations through opt-in classes, not unscoped `body` or `*` rules:
+- Both component-style modes supply broad foundations through opt-in classes, not unscoped `body` or `*` rules:
     - `.nui-boundaries *` applies `border-nui-border` and `outline-nui-ring/50` to descendant element boundaries.
     - `.nui-surface` applies `bg-nui-background` and `text-nui-foreground` to the element it is placed on.
     - `.nui-interactive` restores pointer cursors for enabled `button` and `[role="button"]` descendants.
@@ -34,8 +34,8 @@ For CSS entrypoint and source-detection rules, see [Tailwind And Styles](tailwin
   `nui-links` at the app root. Consumers can also apply only the specific foundation classes they want or scope them to
   a subtree. Descendant scopes follow DOM ancestry, so a wrapper inside the application does not cover portals mounted
   outside it. `body` scopes cover ordinary portals under `body`.
-- Consumers can instead explicitly import `@nodzimo/ui/globals.css` alongside `styles.css` for document-wide foundation
-  rules. It uses the same runtime tokens and does not add a reset. See the
+- Consumers can instead explicitly import `@nodzimo/ui/globals.css` with the selected component-style mode for
+  document-wide foundation rules. It uses the same runtime tokens and does not add a reset. See the
   [global stylesheet decision](global-foundation-stylesheet-decision.md).
 - Keep `.nui-link` and `.nui-links :where(a:any-link)` in one grouped rule. The singular class and descendant scope are
   two applications of one visual contract, not separate style implementations.

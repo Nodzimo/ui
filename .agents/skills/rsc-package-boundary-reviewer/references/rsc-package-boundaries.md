@@ -9,6 +9,7 @@ model here; use `docs/agent-operating-charter` as the canonical source.
 - Public package shape: `docs/agent-operating-charter/public-package-shape.md`
 - Dependency and externalization policy: `docs/agent-operating-charter/dependency-concepts.md`
 - Vite and declaration build notes: `docs/agent-operating-charter/vite-build-notes.md`
+- CSS input/package boundaries: `docs/agent-operating-charter/tailwind-consumer-compilation-decision.md`
 - React Compiler boundary: `docs/agent-operating-charter/react-compiler-boundary.md`
 - Icon generation: `docs/agent-operating-charter/icon-generation.md`
 - Verification: `docs/agent-operating-charter/verification.md`

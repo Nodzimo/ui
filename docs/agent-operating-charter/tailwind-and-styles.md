@@ -2,17 +2,16 @@
 
 ### Tooling Role
 
-- Tailwind is build-time styling tooling. The library uses it to compile component CSS; Tailwind consumers use their own
-  compiler to turn the public NUI theme mappings into application utilities. Tailwind is not a runtime dependency of the
-  published React package.
-- Keep `tailwindcss`, `@tailwindcss/cli`, and `tw-animate-css` in `devDependencies`; consumers receive built CSS from
-  `dist/styles.css`.
-- Do not rely on consumer Tailwind scanning to style library components. A Next consumer may appear to pick up some
-  utility classes from the package, but that is incidental and not the package contract.
-- The published stylesheet contains the compiled classes used by Nodzimo UI components. Consumers do not need Tailwind
-  to generate those classes, and their application styling stack remains their own decision.
-- Tailwind consumers that want to author classes such as `bg-nui-card`, `ring-nui-ring`, or `gap-nui-md` must also
-  import the public `@nodzimo/ui/theme.css` compiler input. This is independent of the ready-built component stylesheet.
+- Tailwind is build-time styling tooling, not a runtime dependency of the published React package.
+- Keep `tailwindcss`, `@tailwindcss/cli`, and `tw-animate-css` in `devDependencies`. Package build either compiles their
+  CSS into ready-built browser styles or bundles compiler definitions into `dist/tailwind.css`.
+- Compatible Tailwind consumers use the public `@nodzimo/ui/tailwind.css` input for one common compilation of package
+  and application utilities. Its explicit source directive registers package JavaScript; incidental automatic
+  detection of dependencies is not the contract.
+- Consumers needing ready-built styles import `@nodzimo/ui/styles.css` without compiling library component classes.
+  Both delivery modes preserve styled components, semantic tokens, and optional foundations.
+- Use the [consumer compilation decision](tailwind-consumer-compilation-decision.md) for the confirmed utility-order
+  incident, accepted integration, build reasoning, rejected alternatives, and migration boundaries.
 
 ### Preflight Ownership
 
@@ -33,7 +32,7 @@
 - Storybook is a separate application and the visual reference environment for the kit. Its `.storybook/preview.css`
   intentionally imports full Tailwind, including Preflight, while the package artifact does not.
 
-The package entrypoint must express that boundary explicitly:
+The ready-built `src/styles.css` entrypoint expresses that boundary explicitly:
 
 ```text
 @layer theme, base, components, utilities;
@@ -72,50 +71,53 @@ For token naming and semantic roles, see [Theme Token Contract](theme-token-cont
 
 ### Consumer Tailwind Theme
 
-- `@nodzimo/ui/styles.css` and `@nodzimo/ui/theme.css` serve different tools:
-    - `styles.css` is compiled runtime CSS for browsers: component utilities, runtime `--nui-*` values, animations, and
-      opt-in foundation classes.
-    - `theme.css` is uncompiled Tailwind compiler input: `@theme inline` mappings and the class-based `dark` variant. It
-      intentionally contains no Tailwind import, Preflight, generated utility matrix, or runtime token values.
-- `@nodzimo/ui/globals.css` is an optional second browser stylesheet containing only document-wide foundation rules.
-  It supplements `styles.css` and does not replace the consumer compiler theme. See the
-  [global stylesheet decision](global-foundation-stylesheet-decision.md) for consumption modes and ownership.
-- Publish `src/theme.css` unchanged through the public `./theme.css` package export. This single source file is an
-  intentional exception to the `dist` runtime-artifact convention: compiling it would consume the `@theme` directives,
-  while copying it into `dist` would add a build step without changing the artifact.
-- Keep the package whitelist narrow: include exactly `src/theme.css`, not the whole `src` tree. Consumers must import
-  the public alias and must not deep-import `@nodzimo/ui/src/theme.css`.
-- In a Tailwind consumer, import the NUI compiler theme immediately after Tailwind in the application's global CSS:
+Choose one component-style delivery mode:
+
+| Public surface             | Purpose                                                                                                                                             |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `@nodzimo/ui/tailwind.css` | Bundled compiler input for compatible Tailwind applications: shared library CSS, mappings, extensions, animations, and package source registration. |
+| `@nodzimo/ui/styles.css`   | Ready-built component browser CSS with runtime tokens, animations, and opt-in foundations; no Tailwind compiler required.                           |
+| `@nodzimo/ui/theme.css`    | Retained theme-only compiler metadata: mappings and the class-based dark variant; no component styles or runtime palette.                           |
+| `@nodzimo/ui/globals.css`  | Optional compiled document-wide foundations, usable with either component-style mode.                                                               |
+
+For a Tailwind application, use one global input and keep the application's Tailwind integration enabled:
 
 ```text
 @import "tailwindcss";
-@import "@nodzimo/ui/theme.css";
+@import "@nodzimo/ui/tailwind.css";
 ```
 
-- Import ready-built `@nodzimo/ui/styles.css` once at the application root before the application global stylesheet so
-  application globals and overrides keep the final cascade position.
-- Non-Tailwind consumers import `@nodzimo/ui/styles.css` and optionally `@nodzimo/ui/globals.css`. They may use raw
-  `--nui-*` variables directly and should not load the compiler-only theme file in the browser.
-- Ready-built CSS-owned classes such as `nui-link` and `nui-links` also come from `@nodzimo/ui/styles.css`. They are not
-  token-derived Tailwind utilities and do not belong in the compiler-only `theme.css` contract.
-- Do not combine the two public files. A browser artifact and compiler input have different lifecycles: publishing both
-  raw would force consumers to compile library components, while compiling both would erase the mappings needed for
-  consumer-authored utilities.
-- The consumer compiler generates only utilities used by the consumer, including variants and opacity forms. Do not
-  safelist the combinatorial color/radius/spacing utility matrix in the library package.
+Remove the separate `styles.css` import and replace the old `theme.css` import. The new input includes the theme and
+shared library definitions. Loading ready-built component CSS as well would reintroduce independently ordered utility
+sets. Application CSS and token overrides follow the imports. The consumer owns Preflight.
 
-For the production failure, verified consumer behavior, external references, rejected alternatives, and accepted
-trade-offs, see [Tailwind Consumer Theme Integration Decision](tailwind-consumer-theme-integration-decision.md).
+For ready-built delivery, import `@nodzimo/ui/styles.css` once before application overrides and optionally add
+`@nodzimo/ui/globals.css`. Non-Tailwind consumers do not load compiler-only CSS. Existing Tailwind integrations using
+`styles.css` plus `theme.css` retain those exports, but must migrate to common compilation to remove the confirmed
+cross-build utility-order risk. Theme-only metadata cannot reconcile two completed utility sets.
+
+`theme.css` remains published unchanged from exactly `src/theme.css`; do not publish the broader source tree or add a
+copy job. The new `dist/tailwind.css` is a transformed bundle, so it has a different reason to live in `dist`.
+
+Both component-style modes supply plain foundation selectors such as `nui-link`; these do not belong in theme-only
+metadata. Foundations remain optional for application HTML and are not required around components or portals. See
+[Global Foundation Stylesheet Decision](global-foundation-stylesheet-decision.md).
+
+The consumer generates used NUI utilities on demand; do not safelist the token matrix. Compatibility and responsive
+override migration are defined in the
+[consumer compilation decision](tailwind-consumer-compilation-decision.md#consumer-connection). The earlier
+[theme integration decision](tailwind-consumer-theme-integration-decision.md) preserves why runtime values and compiler
+mappings remain separate concepts.
 
 ### CSS Entrypoints
 
 - Do not import `src/styles.css` from `src/index.ts` or `src/client.ts` just to pull CSS into the JS graph. The library
   has separate core and client JS entrypoints, and global styles should remain an explicit stylesheet import.
-- Do not add a CSS entry to Vite library entries for the current setup. CSS is generated directly with Tailwind CLI:
-  `src/globals.css -> dist/globals.css` and `src/styles.css -> dist/styles.css`.
-- Do not treat `@tailwindcss/vite`, if present, as the production CSS artifact pipeline; the publishable stylesheet is
-  still generated by `build:css`.
-- `build:css` should use `--minify` for the publishable CSS artifact. Use the CSS watch script for iterative rebuilds.
+- Vite's bundler inputs include `src/tailwind.css` alongside the two JavaScript entries. Keep only JS in `lib.entry`
+  for declaration generation. The root build bundles compiler CSS without the Tailwind plugin; Storybook and Vitest
+  keep explicit plugin instances where preview CSS must compile. See [Vite Build Notes](vite-build-notes.md).
+- Tailwind CLI still compiles `src/globals.css -> dist/globals.css` and `src/styles.css -> dist/styles.css`, with
+  `--minify`. Vite's `cssMinify: false` applies to the intermediate compiler input, not these browser artifacts.
 - Keep the stylesheet architecture split by role:
     - `src/theme.css` is the public Tailwind compiler contract: NUI theme mappings and the class-based `dark` variant.
       It is imported by `src/library.css` and published unchanged as `@nodzimo/ui/theme.css`.
@@ -124,6 +126,9 @@ trade-offs, see [Tailwind Consumer Theme Integration Decision](tailwind-consumer
       not import Tailwind itself.
     - `src/styles.css` is the publishable package stylesheet entrypoint. It imports Tailwind theme and utilities without
       Preflight, imports `./library.css`, scans `src`, and excludes colocated stories.
+    - `src/tailwind.css` is the additional consumer compiler entrypoint. It imports `./library.css`, registers built
+      package JavaScript, and repeats the small public utility safelist. Vite bundles it without resolving Tailwind
+      directives into browser CSS.
     - `src/globals.css` is the optional global entrypoint. It references Tailwind and the NUI compiler theme without
       including their CSS, and compiles its explicit base rules without component scanning. It must not be imported
       into `styles.css`, `library.css`, or JavaScript entrypoints.
@@ -141,13 +146,11 @@ trade-offs, see [Tailwind Consumer Theme Integration Decision](tailwind-consumer
 
 `tw-animate-css` supplies animation utilities such as `animate-in`, `animate-out`, `fade-in-*`, `zoom-in-*`, and
 `slide-in-*`. The vendored shadcn extensions supply shared state variants, orientation variants, and CSS-first
-utilities. Importing both through `library.css` makes them available to the publishable `dist/styles.css` and Storybook
-without duplicate entrypoint imports.
+utilities. Importing both through `library.css` makes them available to ready-built CSS, the bundled consumer compiler
+input, and Storybook without duplicate entrypoint imports. Neither source is separately exported to consumers.
 
-- Multiple Tailwind CSS imports here are compiler entrypoints for different artifacts, not duplicate runtime Tailwind
-  instances in one consumer bundle. The package build emits reset-free `dist/styles.css` and optional
-  `dist/globals.css`;
-  Storybook emits its own Preflight-backed iframe CSS under `storybook-static/assets`.
+- These inputs serve different artifacts and environments. A consumer chooses common compilation or ready-built
+  component CSS; it does not concatenate both component utility sets. Storybook continues to own its application CSS.
 
 The global entrypoint's layer order, reference imports, intentional recipe repetition, and one-command build/watch
 contract are defined in the [global stylesheet decision](global-foundation-stylesheet-decision.md).
@@ -158,9 +161,9 @@ and the update procedure, see
 
 ### Source Detection
 
-- Use Tailwind's documented multiple-stylesheet pattern for these entrypoints: disable automatic source detection with
-  `source(none)` and add explicit `@source` directives. This is the official Tailwind v4 mechanism for stylesheets that
-  must scan different source sets, not a local workaround.
+- The ready-built and Storybook Tailwind imports use `source(none)` with explicit scan roots. The consumer compiler
+  input does not import Tailwind itself; it adds `@source "../dist/**/*.js"` for the dependency classes that automatic
+  consumer detection normally ignores. Keep those source policies at their respective entrypoints.
 - `src/styles.css` should exclude Storybook story files from Tailwind v4 source detection with
   `@source not "./**/*.stories.*";` so story-only preview classes do not inflate `dist/styles.css`. Keep this exclusion
   in the package entrypoint, not in `src/library.css`, because Storybook needs Tailwind to see story-only preview
@@ -174,10 +177,10 @@ and the update procedure, see
   consumers but not used in package source must be safe-listed in `src/styles.css` with Tailwind's official
   `@source inline(...)` syntax. Example: define `@utility nui-animate-paused { animation-play-state: paused; }` in
   `src/library.css`, then safelist `@source inline("{hover:,active:,group-hover:,}nui-animate-paused");` in
-  `src/styles.css` so the base, hover, active, and group-hover forms ship in the built package CSS.
-- This safelist rule applies to custom package utilities that must exist in ready-built `styles.css`. Do not safelist
-  every token-derived Tailwind utility: `src/theme.css` teaches the consumer compiler to generate the exact
-  color/radius/spacing utilities and variants used by that application.
+  both `src/styles.css` and `src/tailwind.css` so the same public forms exist in either component-style mode. The
+  repetition preserves a public contract across alternative builds; it is not a duplicate runtime import.
+- Do not safelist every token-derived utility. The consumer compiler reads the shared mappings from its chosen NUI
+  compiler input and generates the application's exact color/radius/spacing classes and variants.
 - Plain selectors authored in `src/library.css` are emitted directly and do not need safelisting. The grouped
   `.nui-link, .nui-links :where(a:any-link)` rule is one such runtime CSS contract; it is not a Tailwind `@utility`.
 - Use relative CSS imports for local stylesheet entrypoints. `src/styles.css` should import `./library.css`, and

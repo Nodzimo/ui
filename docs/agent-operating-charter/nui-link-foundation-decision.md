@@ -127,15 +127,17 @@ stylesheet and do not require `@source inline(...)` safelisting.
 
 - `src/library.css` owns the recipe and foundation selector.
 - `src/styles.css` compiles them into published `dist/styles.css` without Preflight.
+- `src/tailwind.css` bundles the same recipe for the consumer's common compilation. The selectors remain absent from
+  theme-only metadata; see the [consumer compilation decision](tailwind-consumer-compilation-decision.md).
 - `src/globals.css` separately compiles the global recipe mirror into optional `dist/globals.css`, using references
   rather than including the main stylesheet again.
 - Storybook imports `src/library.css` and compiles the same source into its independent application stylesheet.
 - `src/theme.css` does not contain these selectors. It remains consumer compiler metadata for token-derived Tailwind
-  utilities, while `nui-link` and `nui-links` are ready-built runtime CSS classes.
+  utilities, while `nui-link` and `nui-links` are plain runtime CSS selectors supplied by either component-style mode.
 
-A Tailwind consumer does not regenerate the link recipe, so this decision does not introduce consumer/package CSS
-duplication. Runtime availability comes from `@nodzimo/ui/styles.css`; Tailwind-specific autocomplete for these two
-plain CSS classes is not part of the `@nodzimo/ui/theme.css` contract.
+Ready-built consumers receive the recipe through `styles.css`. Common-compilation consumers receive it through
+`tailwind.css` and omit the ready-built component stylesheet, so they do not deliberately load two copies of the recipe.
+Tailwind-specific autocomplete for these plain CSS classes is not part of the theme-only `theme.css` contract.
 
 ### Naming
 

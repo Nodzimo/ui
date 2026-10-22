@@ -19,14 +19,18 @@ existing opt-in contract for broad NUI foundation behavior.
 
 - The consumer owns the document-wide reset and imports it once through Tailwind Preflight or another chosen reset.
 - Published `@nodzimo/ui/styles.css` contains compiled NUI component styles, runtime tokens, animations, generated
-  utilities, and opt-in foundation classes, but no Preflight. Tailwind mappings are a separate compiler contract exposed
-  through `@nodzimo/ui/theme.css`.
+  utilities, and opt-in foundation classes, but no Preflight. The retained `theme.css` export contains mappings only;
+  the added `tailwind.css` input bundles those mappings and library definitions for common consumer compilation.
 - Nodzimo UI is primarily developed for and visually verified in current Tailwind applications. This is the intended
   baseline, not a requirement that consumers use Tailwind to compile package components.
 - A non-Tailwind consumer may import the same ready-built package stylesheet and choose another reset. Nodzimo UI does
   not guarantee normalization for a reset-free document, an arbitrary reset, or conflicting host global CSS.
 - Storybook remains a separate Tailwind application. Its preview stylesheet intentionally includes Preflight so it
   represents the primary consumer baseline without placing that reset in the published package artifact.
+
+The later [consumer compilation decision](tailwind-consumer-compilation-decision.md) adds a delivery mode without
+changing reset ownership. `tailwind.css` itself does not import Preflight; the application imports Tailwind once and
+compiles package/application utilities together. Utility-order collisions and duplicate resets are separate defects.
 
 The implementation uses Tailwind's explicit imports and omits only `tailwindcss/preflight.css`:
 

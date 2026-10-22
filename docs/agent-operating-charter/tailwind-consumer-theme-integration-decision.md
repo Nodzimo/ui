@@ -1,5 +1,14 @@
 ## Tailwind Consumer Theme Integration Decision
 
+### Current Status
+
+The runtime-token/compiler-mapping separation and public `theme.css` export remain in force. The independent utility
+delivery described below is historical: a later confirmed cascade failure superseded that trade-off with an additional
+common-compilation mode. Tailwind applications should now follow the
+[consumer compilation decision](tailwind-consumer-compilation-decision.md), using `tailwind.css` instead of separately
+loading ready-built component utilities and theme metadata. Retain this record for the original missing-mapping
+incident and the reason `theme.css` is still a separate public contract.
+
 ### Problem
 
 Nodzimo UI originally kept raw runtime tokens and Tailwind `@theme inline` mappings together in `src/library.css`.
@@ -58,23 +67,25 @@ The compiler input is intentionally published from `src` instead of being copied
 
 ### Consumer Contract
 
-Import ready-built component CSS once at the Next application root, before application globals:
+The earlier integration imported ready-built component CSS at the application root, before application globals:
 
 ```text
 import '@nodzimo/ui/styles.css'
 import './globals.css'
 ```
 
-Import Tailwind and then the NUI compiler theme at the top of the application global stylesheet:
+It imported Tailwind and then the NUI compiler theme in the application global stylesheet:
 
 ```text
 @import "tailwindcss";
 @import "@nodzimo/ui/theme.css";
 ```
 
-Application `@theme`, `@layer base`, and other global rules follow those imports. This order gives the consumer one
-consumer-owned Preflight, registers NUI mappings with the same Tailwind compilation, and leaves application overrides
-after the library runtime stylesheet.
+This registered the missing mappings and preserved one consumer-owned Preflight, but left package and application
+utilities independently ordered. Correct stylesheet order alone was insufficient to preserve their combined
+base/responsive precedence. Use the
+new [consumer connection](tailwind-consumer-compilation-decision.md#consumer-connection)
+for current Tailwind integrations.
 
 Non-Tailwind consumers import `@nodzimo/ui/styles.css` and optionally `@nodzimo/ui/globals.css`. They receive
 ready-built
@@ -99,12 +110,13 @@ knows the NUI theme namespace.
 
 ### What Each Artifact Contains
 
-| Surface                                     | Read by                    | Contains                                                                              | Does not contain                                                       |
-|---------------------------------------------|----------------------------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| `dist/styles.css`                           | Browser                    | Compiled component utilities, raw token values, animations, opt-in foundation classes | Preflight, every possible token utility                                |
-| `dist/globals.css`                          | Browser                    | Optional document-wide foundation rules referencing runtime NUI tokens                | Preflight, component CSS, runtime token definitions, compiler metadata |
-| `src/theme.css` via `@nodzimo/ui/theme.css` | Consumer Tailwind compiler | `@theme inline` mappings, class-based `dark` variant                                  | Tailwind import, Preflight, raw token values, generated utilities      |
-| Storybook iframe CSS                        | Storybook browser          | Story/component utilities, raw token values, Storybook-owned Preflight                | Consumer package runtime contract                                      |
+| Surface                                            | Read by                    | Contains                                                                                | Does not contain                                                       |
+|----------------------------------------------------|----------------------------|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| `dist/styles.css`                                  | Browser                    | Compiled component utilities, raw token values, animations, opt-in foundation classes   | Preflight, every possible token utility                                |
+| `dist/globals.css`                                 | Browser                    | Optional document-wide foundation rules referencing runtime NUI tokens                  | Preflight, component CSS, runtime token definitions, compiler metadata |
+| `dist/tailwind.css` via `@nodzimo/ui/tailwind.css` | Consumer Tailwind compiler | Bundled library definitions, theme, extensions, animations, package source registration | Preflight, an independently generated component utility set            |
+| `src/theme.css` via `@nodzimo/ui/theme.css`        | Consumer Tailwind compiler | `@theme inline` mappings, class-based `dark` variant                                    | Tailwind import, Preflight, raw token values, generated utilities      |
+| Storybook iframe CSS                               | Storybook browser          | Story/component utilities, raw token values, Storybook-owned Preflight                  | Consumer package runtime contract                                      |
 
 ### Alternatives Rejected
 
@@ -113,8 +125,10 @@ knows the NUI theme namespace.
   Tailwind compiler with unnecessary CSS growth.
 - **Ship only compiled `styles.css`.** Rejected because consumer Tailwind cannot derive utilities that were not already
   generated by the library build.
-- **Ship the entire library CSS as Tailwind source.** Rejected because consumers would have to compile package
-  components, scan dependency code, resolve library-only CSS sources, and remain coupled to the library build toolchain.
+- **Ship only a raw library CSS source graph.** Initially rejected because it required dependency scanning and private
+  CSS import resolution while removing ready-built consumption. The later decision adds an optional, self-contained
+  bundled input with explicit package source registration, retaining ready-built CSS and development-only animation
+  dependencies. The source-graph and mandatory-only variants remain rejected.
 - **Compile `theme.css`.** Rejected because compilation consumes the `@theme` metadata that gives the consumer its NUI
   utility namespace.
 - **Mix compiler directives into compiled `styles.css`.** Rejected because it combines browser output and compiler
@@ -126,16 +140,16 @@ knows the NUI theme namespace.
 - **Publish a standalone reset variant.** Rejected independently by the
   [Preflight ownership decision](tailwind-preflight-ownership-decision.md); the consumer owns global normalization.
 
-### Accepted Trade-Off
+### Superseded Utility-Overlap Trade-Off
 
-A consumer may generate a utility that also exists in ready-built component CSS, producing a small identical-rule
-overlap. Eliminating every overlap would require a separate Tailwind-native mode in which the consumer compiles all
-library component styles and omits `styles.css`. That would materially increase setup and version coupling, so the
-current minimal-integration contract accepts limited utility overlap while keeping component rendering independent of
-consumer source scanning.
+The earlier decision accepted limited package/application utility overlap as separate from duplicate Preflight. That
+distinction remains true, but the assumption that overlap was behaviorally harmless did not hold: a later application
+base utility could override an earlier package responsive utility at equal specificity. The Toast incident established
+that ordinary application authoring could trigger a real component sizing failure.
 
-This overlap is not equivalent to the former duplicated Preflight: it is local to utilities the application actually
-uses, does not introduce a second global reset, and does not change unscoped document elements.
+The added bundled input now makes common compilation practical without publishing the private source graph or changing
+runtime dependencies. Tailwind consumers omit `styles.css`; ready-built consumers keep it. Do not carry the old
+overlap acceptance forward as a reason to ignore matched CSS rules in a failing consumer.
 
 ### Reasoning Failures To Avoid
 
@@ -150,7 +164,7 @@ uses, does not introduce a second global reset, and does not change unscoped doc
 - Do not force compiler input into `dist` merely for path uniformity. Add a build/copy artifact only when a real
   transformation or packaging constraint requires it.
 - Establish which tool reads each file before combining or compiling it: browsers consume `styles.css`; consumer
-  Tailwind consumes `theme.css`.
+  Tailwind consumes the recommended `tailwind.css` input or the retained theme-only `theme.css` contract.
 
 ### Evidence
 

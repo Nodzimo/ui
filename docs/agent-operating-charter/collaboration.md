@@ -5,8 +5,9 @@
 - Keep explanations concise, practical, and human-readable.
 - When discussing architecture or config, explain what each setting is responsible for.
 - Do not invent compatibility requirements. If a setting is a fallback or legacy convenience, say that clearly.
-- Keep configs minimal: do not restate explicit defaults. A config option should appear only when it intentionally
-  changes default behavior or documents a project decision.
+- Keep configs minimal: omit explicit defaults and speculative options. Each explicit setting must intentionally
+  change default behavior for a concrete project requirement. Explain a relevant default in documentation instead of
+  restating it in configuration.
 - For questions, answer first and do not edit files unless asked.
 - For implementation requests, keep changes scoped and verify with the smallest relevant command.
 - For review and design feedback, be direct and rigorous: lead with concrete issues, explain the technical or UX reason

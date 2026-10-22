@@ -2,13 +2,13 @@
 
 ### Purpose And Consumption Modes
 
-NUI supports three complementary ways to consume its styling:
+NUI separates component-style delivery from two optional foundation scopes:
 
-| Mode                 | Consumer choice                         | Responsibility                                                                       |
-|----------------------|-----------------------------------------|--------------------------------------------------------------------------------------|
-| Ready components     | Import `@nodzimo/ui/styles.css`         | Components own required defaults and preserve contextual inheritance.                |
-| Scoped foundations   | Add selected `nui-*` foundation classes | Apply defaults to chosen elements or DOM subtrees, including consumer-authored HTML. |
-| Document foundations | Also import `@nodzimo/ui/globals.css`   | Apply the foundation rules across the document without ancestor classes.             |
+| Mode                 | Consumer choice                                       | Responsibility                                                                       |
+|----------------------|-------------------------------------------------------|--------------------------------------------------------------------------------------|
+| Ready components     | Select ready-built CSS or common Tailwind compilation | Components own required defaults and preserve contextual inheritance.                |
+| Scoped foundations   | Add selected `nui-*` foundation classes               | Apply defaults to chosen elements or DOM subtrees, including consumer-authored HTML. |
+| Document foundations | Also import `@nodzimo/ui/globals.css`                 | Apply the foundation rules across the document without ancestor classes.             |
 
 The global mode is an explicit application-wide choice, not a prerequisite for ready components or a repair for their
 missing defaults. A scope on an application wrapper cannot reach a portal mounted outside it; document selectors reach
@@ -22,8 +22,18 @@ import '@nodzimo/ui/globals.css'
 
 Import package runtime CSS before application-specific overrides. `styles.css` supplies runtime tokens, component CSS,
 animations, and scoped foundations. `globals.css` adds only the global rules and relies on those runtime tokens; it does
-not import the main stylesheet, supply another palette, or own Preflight. Tailwind consumers still import
-`@nodzimo/ui/theme.css` after Tailwind in their application CSS to generate their own token utilities.
+not import the main stylesheet, supply another palette, or own Preflight. The example above is ready-built delivery.
+For common Tailwind compilation, the application input can instead be:
+
+```text
+@import "tailwindcss";
+@import "@nodzimo/ui/tailwind.css";
+@import "@nodzimo/ui/globals.css";
+```
+
+The first two imports select common component-style compilation; the third remains an independent opt-in for document
+rules. Do not additionally load package `styles.css` or theme-only `theme.css` in this mode. Runtime tokens come from
+the bundled library definitions. See the [consumer compilation decision](tailwind-consumer-compilation-decision.md).
 The consumer-owned reset follows the [Preflight ownership decision](tailwind-preflight-ownership-decision.md).
 
 The name `globals.css` identifies document-wide effects and follows shadcn's familiar filename. The package-qualified
@@ -67,8 +77,8 @@ foundation precedence.
 
 ### Compilation And Distribution
 
-`src/styles.css` remains the component stylesheet entrypoint. `src/globals.css` is a second input to the same Tailwind
-CLI, compiled to `dist/globals.css` and exposed through `package.json#exports["./globals.css"]`.
+`src/styles.css` remains the ready-built component stylesheet entrypoint. `src/globals.css` is a second input to the
+same Tailwind CLI, compiled to `dist/globals.css` and exposed through `package.json#exports["./globals.css"]`.
 
 The global input references `tailwindcss` and `./theme.css` with `@reference`. The former makes standard theme
 definitions
@@ -84,9 +94,9 @@ not justified merely to remove this small source repetition. This is distinct fr
 twice. The scoped and global selectors can intentionally overlap when both modes are selected.
 
 `build:css` compiles globals first and components second, using `&&` so failure stops the build. One command produces
-the
-complete CSS supply; separate named commands, a new runner, and a second build tool are unnecessary. Vite still runs
-before CSS because its build clears `dist`. Neither runtime CSS entry is imported through a JavaScript entrypoint.
+both ready-built browser stylesheets; separate named commands, a new runner, and a second build tool are unnecessary.
+Vite emits the additional bundled compiler input during `build:js` and still runs before CLI CSS because it clears
+`dist`. Neither runtime CSS entry is imported through a JavaScript entrypoint.
 
 `build:css-watch` remains `bun run build:css --watch`. Bun appends the flag to the final CLI invocation: globals builds
 once, then the main stylesheet stays in watch mode. Changes to globals require restarting that command or rerunning

@@ -7,8 +7,11 @@
 - `src/styles.css` is the publishable stylesheet source for the UI kit and builds to reset-free `dist/styles.css`.
   Document-wide reset ownership remains with the consumer;
   see [Tailwind And Styles](tailwind-and-styles.md#preflight-ownership).
+- `src/tailwind.css` is the additional compiler-input entry, bundled by Vite to `dist/tailwind.css`. Its public export
+  enables common package/application Tailwind compilation; it is not imported by either React entrypoint.
 - `src/theme.css` is the shared Tailwind compiler contract. `src/library.css` imports it for library and Storybook
-  builds, and the package publishes it unchanged through `@nodzimo/ui/theme.css` for Tailwind consumers.
+  builds, and the package publishes it unchanged through the retained theme-only `@nodzimo/ui/theme.css` export. Common
+  compilation receives the same mappings within `tailwind.css`.
 
 ### Documentation
 

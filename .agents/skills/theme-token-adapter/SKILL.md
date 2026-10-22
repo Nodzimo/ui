@@ -22,6 +22,8 @@ Read only the files relevant to the touched surface:
   `docs/agent-operating-charter/theme-token-contract.md`
 - Tailwind CSS entrypoints, source detection, `tw-animate-css`, `@utility`, and safelisting:
   `docs/agent-operating-charter/tailwind-and-styles.md`
+- Common consumer compilation, artifact ownership, and responsive override migration when changing entrypoints:
+  `docs/agent-operating-charter/tailwind-consumer-compilation-decision.md`
 - Product/design doctrine for color values, button hierarchy, interaction legibility, and expressive color:
   `docs/agent-operating-charter/design-system-doctrine.md`
 - Component composition and public surface rules: `docs/agent-operating-charter/component-styling.md`
@@ -38,7 +40,7 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
 
 1. Identify the touched surface.
     - Component classes or CVA variants.
-    - `src/theme.css`, `src/library.css`, `src/styles.css`, or `.storybook/preview.css`.
+    - `src/theme.css`, `src/library.css`, `src/styles.css`, `src/tailwind.css`, or `.storybook/preview.css`.
     - Storybook preview/docs/theme styles.
     - Token values, token meanings, or public utility classes.
 
@@ -100,23 +102,26 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
     - Keep `nui-link` and the `nui-links` descendant scope in one grouped CSS rule. Button's `link` variant should
       reference `nui-link` instead of copying the shared rest, hover, and active styles.
     - Keep package source detection and story exclusions in `src/styles.css`.
+    - Keep consumer package-JavaScript registration in `src/tailwind.css`; native Vite bundling owns this input's
+      delivery. Do not publish the private CSS graph or add inlining scripts/dependency reclassification.
     - Keep Storybook source detection in `.storybook/preview.css`.
-    - Safelist promised public utility variants in `src/styles.css` with `@source inline(...)` when package source does
-      not otherwise emit them.
-    - Do not safelist the token utility matrix. Tailwind consumers import `@nodzimo/ui/theme.css` and generate their
-      used color, radius, spacing, and variant forms through their own compiler.
+    - Safelist promised public utility variants in both `src/styles.css` and `src/tailwind.css` with
+      `@source inline(...)` when package source does not otherwise emit them. These are alternative style modes.
+    - Do not safelist the token utility matrix. Common-compilation consumers import `@nodzimo/ui/tailwind.css` and
+      generate their used token utilities through their own compiler; theme-only metadata remains separately available.
 
 8. Check for unprefixed theme tokens and artifact regressions.
     - Search changed source for unprefixed shadcn semantic utilities and raw variables.
     - Search manually copied shadcn source for every unresolved `cn-*` registry marker and for physical slide directions
       under logical `inline-start`/`inline-end` variants.
-    - Run `bun run build:css` after token or stylesheet entrypoint changes.
+    - Run `bun run build:all` after shared CSS or entrypoint changes to rebuild both compiler input and browser CSS.
+      Use `build:css` alone only when the change is limited to a ready-built CLI input.
     - Run `bun run storybook:build` after Storybook CSS, preview, docs, or story-only utility changes.
     - Inspect `dist/styles.css` and Storybook iframe CSS for the expected package/story utility split when source
       detection changed.
-    - After changing public mappings or CSS exports, inspect `bun pm pack --dry-run` and compile an isolated consumer
-      Tailwind input through `@nodzimo/ui/theme.css` using representative classes not present in package component
-      source.
+    - After changing public mappings or CSS exports, inspect `bun pm pack --dry-run` and compile the packed
+      `@nodzimo/ui/tailwind.css` with representative component and consumer-only classes. Check theme-only generation
+      separately when changing `theme.css`; do not combine ready-built component CSS with the common compiler mode.
 
 ## Reporting
 

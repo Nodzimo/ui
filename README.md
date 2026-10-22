@@ -12,6 +12,8 @@ Ships with versioned offline documentation for local IDE and agent workflows.
 - License: [MIT](https://github.com/Nodzimo/ui/blob/HEAD/LICENSE)
 - [Design System Doctrine](https://github.com/Nodzimo/ui/blob/HEAD/docs/design-system-doctrine/README.md)
 - [Agent Operating Charter](https://github.com/Nodzimo/ui/blob/HEAD/AGENTS.md)
+- [Stylesheet Delivery And Tailwind Integration](docs/agent-operating-charter/tailwind-and-styles.md)
+- [Tailwind Consumer Compilation Decision](docs/agent-operating-charter/tailwind-consumer-compilation-decision.md)
 
 ### Community Standards
 
