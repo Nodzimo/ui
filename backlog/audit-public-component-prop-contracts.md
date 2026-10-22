@@ -2,7 +2,7 @@
 status: ready
 ---
 
-# Unify public component prop contracts and wrapper type extraction
+# Audit public component prop compatibility and type ownership
 
 ## Context
 
@@ -30,6 +30,15 @@ the upstream primitive, an existing NUI wrapper, a component-owned finite option
 styling API. The repository needs one explicit decision framework before more components are ported and more local
 exceptions become accidental conventions.
 
+The maintainer reported a consumer integration where an adapted component unexpectedly required a prop that was
+optional in the original shadcn wrapper. The reported regression occurred at the public API adaptation boundary and
+was discovered only when the packaged component was consumed. The specific component, prop, and introducing or fixing
+commit have not been recovered from versioned evidence. Preserve that uncertainty; do not substitute an unrelated
+variant refactor or claim the incident has been identified or repaired.
+
+This report makes compatibility the first audit pass. Check all public parts rather than waiting to rediscover the
+affected component in another consumer. Complete that pass before normalizing type ownership or declaration layout.
+
 This record is broader than, and must be coordinated with, `audit-finite-option-contracts.md`. That existing record
 defines how finite values, class maps, `as const`, `satisfies`, `Object.freeze`, and runtime option lists establish a
 source of truth. This record applies that decision to public props and wrapper boundaries, and additionally audits
@@ -45,6 +54,10 @@ Inventory every public component and part under `src/core` and `src/client`, inc
   label parts;
 - every local `index.ts`, aggregate barrel, and Storybook story that consumes a public prop type or runtime option list.
 
+Compare against the matching adopted shadcn wrapper at an identified revision and the relevant primitive/native types.
+The wrapper may intentionally expose less than its internal primitive. Review upstream updates separately; this audit
+must establish whether public API extraction changed the adopted contract, not silently adopt the latest recipe.
+
 For each component or part, record:
 
 1. the runtime owner of each prop and default;
@@ -59,7 +72,21 @@ For each component or part, record:
 7. whether a wrapper adds, narrows, defaults, or merely forwards props and therefore needs an explicit composed type;
 8. whether `ComponentProps<typeof NUIWrapper>` and the wrapper's named public type are equivalent, and which one better
    communicates the package contract;
-9. whether Storybook controls require runtime metadata that ordinary consumers also benefit from.
+9. whether Storybook controls require runtime metadata that ordinary consumers also benefit from;
+10. each upstream prop's required/optional status in the adopted wrapper, the NUI source type, and the emitted public
+    declaration, including whether omission, explicit `undefined`, and `null` are accepted and what defaults apply;
+11. required-prop combinations in generic, discriminated-union, controlled, and uncontrolled usage, so a prop required
+    in one branch is not incorrectly made mandatory or optional in every branch.
+
+An upstream optional prop must not become required merely because the wrapper exports a named type. An upstream
+required prop must not silently become optional either. A required property whose value includes `undefined` still
+requires the property to be supplied; it is not equivalent to an optional property. Inspect reconstructed fields,
+intersections, indexed-access types, `NonNullable`, and utility-type transformations for changes to that distinction.
+Runtime default values alone do not make a required TypeScript field optional.
+
+For every mismatch, identify the original declaration, local adaptation, and consumer-visible effect. Classify it as
+an accidental regression or a separately approved NUI contract difference. Preserve valid consumer overrides and
+intentional differences; do not mechanically add or remove `?` across the component tree.
 
 ## Decision questions
 
@@ -93,6 +120,13 @@ The audit must answer and document these questions with repository examples rath
 This record is complete when:
 
 - every public component and renderable compound part is inventoried and classified by prop ownership;
+- the compatibility inventory explicitly covers requiredness, omission, nullability, and defaults against pinned
+  source references, with no unexplained change introduced by public API extraction;
+- external TypeScript consumer cases import the built package and exercise omission of optional props, valid default
+  usage, required-prop failures, and relevant union/generic branches; compare source and emitted declarations rather
+  than relying on Storybook examples that happen to supply every prop;
+- accidental compatibility changes are corrected without weakening genuinely required upstream inputs; every retained
+  NUI difference is justified, approved, and documented;
 - the repository documents one decision matrix for primitive aliases, NUI aliases, native `ComponentProps`, explicit
   wrapper-owned fields, `VariantProps`, and CVA class-map-derived types;
 - `InputGroup`, `ButtonGroup`, `Button`, `Field`, `Separator`, `Select`, `Dropdown Menu`, and `Toast` are used as
@@ -115,9 +149,11 @@ change. Do not broaden a wrapper to every upstream prop merely for symmetry, and
 
 ## Next step
 
-Build an inventory table from the listed components and their local barrels. Compare each public type against the
-installed primitive declarations, the component implementation, Storybook usage, and the finite-option audit. Produce a
-focused decision matrix and correction list before editing component code.
+Build the compatibility inventory first, starting with the required/optional surface and defaults of every public
+part. Compare pinned wrapper sources, the relevant primitive declarations, NUI source types, and packed declarations.
+Report confirmed mismatches and the smallest corrective changes before editing component code. Record the reported
+incident's component and prop only if evidence identifies them. Then proceed to the type-ownership decision matrix,
+coordinating with the finite-option audit.
 
 ## References
 
