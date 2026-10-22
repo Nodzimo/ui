@@ -40,7 +40,7 @@ Storybook Docs turns Markdown headings into heading elements with an injected, h
 In the healthy state, Storybook's generated anchor rule keeps the link icon in the left gutter without moving the
 heading text:
 
-```css
+```text
 .css-1ofkq6d {
     float: left;
     line-height: inherit;
@@ -60,7 +60,7 @@ The local browser investigation confirmed this geometry:
 The dark Docs state still contained Storybook's anchor rule. The rule was not missing. It lost in the cascade because
 switching `storybook-dark-mode` caused Storybook's dark Docs typography styles to be injected later:
 
-```css
+```text
 .css-4kloxd :where(a:not(.sb-anchor, .sb-unstyled, .sb-unstyled a)) {
     margin: 0px;
     line-height: 24px;
@@ -104,7 +104,7 @@ waiting for a normal patch update was not an available fix at that point.
 
 Keep this rule in `.storybook/preview.css`:
 
-```css
+```text
 .sbdocs-content :is(h1, h2, h3, h4, h5, h6) > a[aria-hidden="true"][tabindex="-1"] {
     float: left;
     line-height: inherit;
