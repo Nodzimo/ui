@@ -197,8 +197,6 @@ The decision was verified against shadcn `4.16.0`, Tailwind CSS CLI `4.3.3`, and
   Preflight.
 - `bun pm pack --dry-run` includes `dist/styles.css` and `src/theme.css` but excludes
   `src/tailwind-extensions.css` and the rest of the private `src` tree.
-- TypeScript, Biome, dependency-cruiser, Vite library build, package CSS build, Storybook production build, built-JS
-  boundary scans, and package dry-run completed successfully.
 
 ### Update Procedure
 

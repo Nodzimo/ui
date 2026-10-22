@@ -21,6 +21,10 @@ compose or replace the rendering structure.
 The exported `toast` manager is the default manager passed by `Toaster`. Consumers can call `toast.add(...)` from event
 handlers or create a separate manager with `createToastManager` and pass it to `Toaster`.
 
+For the viewport's priority above modal surfaces, automatic portal placement, and the upstream evidence, see the
+[overlay layering decision](overlay-layering-decision.md). The ready composition needs no consumer-side portal or
+Toaster reordering to obtain that default placement.
+
 ### Public API Contract
 
 Every public NUI Toast part exposes a named props alias derived from the matching Base UI primitive:

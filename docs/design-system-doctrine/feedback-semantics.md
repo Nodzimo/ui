@@ -64,9 +64,6 @@ must be optional recovery or reversal, not the only way to understand a correcta
 An action Toast must remain visible, readable, keyboard accessible, and clickable above any surface that is currently
 open. A Toast shown while a Dialog is open belongs above the Dialog backdrop and must not be hidden by its blur layer.
 
-Nodzimo's current Toast viewport uses `z-60` for this reason. The value is an implementation detail of the current layer
-contract; the durable rule is that Toast feedback remains above modal backdrop treatment.
-
 ### Decision questions
 
 Before choosing a feedback surface, ask:

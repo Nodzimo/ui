@@ -58,6 +58,9 @@ See [NUI Link Foundation Decision](nui-link-foundation-decision.md) for the owne
 
 ### Public Surface
 
+For overlay priorities, viewport/positioner ownership, and preserving application-specific overrides, follow the
+[overlay layering decision](overlay-layering-decision.md).
+
 - Keep component public surfaces intentional. Do not export internal composition helpers merely because a copied source
   exports them; export subcomponents through a folder `index.ts` only when consumers should intentionally depend on
   them.

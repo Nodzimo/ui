@@ -75,9 +75,6 @@ The implementation was checked from the library side before publication:
   `nui-animate-paused` variants remained present.
 - Preflight signatures were absent from the rebuilt package stylesheet, and Storybook-only utilities remained absent.
 - The Storybook production build retained its own Preflight, NUI classes, and story-only utilities.
-- TypeScript, Vite library build, Tailwind CSS build, Biome, dependency-cruiser, package dry-run, and Storybook
-  production
-  build completed successfully.
 
 A consumer production build is still the final integration check after installing the released package. If the
 consumer imports one application-owned Tailwind Preflight and the package artifact contains none, the former duplicate

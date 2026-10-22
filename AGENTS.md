@@ -263,6 +263,12 @@ repeating the adaptation investigation.
 See
 [docs/agent-operating-charter/toast-component-adaptation-decision.md](docs/agent-operating-charter/toast-component-adaptation-decision.md).
 
+## Overlay Layering Decision
+
+Standard overlays retain their shared recipe level; global Toast feedback stays above modal surfaces. Portal placement,
+root isolation, upstream evidence, and application-owned priorities are explained in
+[docs/agent-operating-charter/overlay-layering-decision.md](docs/agent-operating-charter/overlay-layering-decision.md).
+
 ## Select API
 
 Select preserves the Base UI compound contract while exporting focused readonly option types for strict flat-option data

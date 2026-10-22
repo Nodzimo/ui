@@ -134,7 +134,6 @@ special positioning, not normal Docs link styling.
 
 After applying the workaround, the static Storybook build was checked in a browser:
 
-- `bun run storybook:build` completed successfully.
 - Serving `storybook-static` and opening `Design System/Doctrine/Core Position` showed the visible heading text stayed
   at `x=20` before and after toggling the manager/Docs theme.
 - The heading anchor stayed in the left gutter at `x=-4..20`, and its computed `margin-left` remained `-24px`.
