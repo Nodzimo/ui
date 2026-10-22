@@ -41,6 +41,9 @@ NUI follows the same separation of responsibilities. Its deliberate differences 
 an explicitly typed callback argument, and an adapter that always returns a callback. The
 [separate shadcn `cn` package migration](https://ui.shadcn.com/docs/changelog#september-2026---cn) changes the general
 class-merging engine; replacing the engine alone cannot restore callbacks lost in CVA or wrapper composition.
+Evaluating that package is tracked in
+the [class-merging engine backlog](../../backlog/evaluate-cn-class-merging-engine.md).
+The existing helpers remain the accepted implementation until that evaluation supports an explicit migration decision.
 
 ## Internal Helper Contract
 
