@@ -1,6 +1,6 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 function Tabs({
 	className,
@@ -9,9 +9,9 @@ function Tabs({
 }: TabsPrimitive.Root.Props) {
 	return (
 		<TabsPrimitive.Root
-			className={mcn(
-				'group/tabs flex gap-2 data-horizontal:flex-col',
+			className={ccn(
 				className,
+				'group/tabs flex gap-2 data-horizontal:flex-col',
 			)}
 			data-orientation={orientation}
 			data-slot={'tabs'}
@@ -49,7 +49,7 @@ function TabsList({
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
 	return (
 		<TabsPrimitive.List
-			className={mcn(tabsListVariants({ variant }), className)}
+			className={ccn(className, tabsListVariants({ variant }))}
 			data-slot={'tabs-list'}
 			data-variant={variant}
 			{...props}
@@ -60,7 +60,8 @@ function TabsList({
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 	return (
 		<TabsPrimitive.Tab
-			className={mcn(
+			className={ccn(
+				className,
 				'relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center',
 				'gap-1.5 px-1.5 py-0.5',
 				'whitespace-nowrap font-medium text-nui-foreground/60 text-sm',
@@ -83,7 +84,6 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 				'group-data-vertical/tabs:after:-inset-e-1 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:w-0.5',
 				'group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-				className,
 			)}
 			data-slot={'tabs-trigger'}
 			{...props}
@@ -94,7 +94,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
 	return (
 		<TabsPrimitive.Panel
-			className={mcn('flex-1 text-sm outline-none', className)}
+			className={ccn(className, 'flex-1 text-sm outline-none')}
 			data-slot={'tabs-content'}
 			{...props}
 		/>
