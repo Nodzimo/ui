@@ -1,7 +1,15 @@
 export {
+	TABS_LIST_VARIANTS,
+	TABS_ORIENTATIONS,
 	Tabs,
 	TabsContent,
+	type TabsContentProps,
 	TabsList,
+	type TabsListProps,
+	type TabsListVariant,
+	type TabsOrientation,
+	type TabsProps,
 	TabsTrigger,
+	type TabsTriggerProps,
 	tabsListVariants,
 } from './tabs'

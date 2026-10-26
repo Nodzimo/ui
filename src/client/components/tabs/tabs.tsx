@@ -2,11 +2,16 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { ccn, mcn } from '#lib'
 
-function Tabs({
-	className,
-	orientation = 'horizontal',
-	...props
-}: TabsPrimitive.Root.Props) {
+type TabsProps = TabsPrimitive.Root.Props
+
+type TabsOrientation = NonNullable<TabsProps['orientation']>
+
+const TABS_ORIENTATIONS = Object.freeze([
+	'horizontal',
+	'vertical',
+] as const satisfies readonly TabsOrientation[])
+
+function Tabs({ className, orientation = 'horizontal', ...props }: TabsProps) {
 	return (
 		<TabsPrimitive.Root
 			className={ccn(
@@ -42,11 +47,17 @@ const tabsListVariants = cva(
 	},
 )
 
-function TabsList({
-	className,
-	variant = 'default',
-	...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+type TabsListProps = TabsPrimitive.List.Props &
+	VariantProps<typeof tabsListVariants>
+
+type TabsListVariant = NonNullable<TabsListProps['variant']>
+
+const TABS_LIST_VARIANTS = Object.freeze([
+	'default',
+	'line',
+] as const satisfies readonly TabsListVariant[])
+
+function TabsList({ className, variant = 'default', ...props }: TabsListProps) {
 	return (
 		<TabsPrimitive.List
 			className={ccn(className, tabsListVariants({ variant }))}
@@ -57,7 +68,9 @@ function TabsList({
 	)
 }
 
-function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+type TabsTriggerProps = TabsPrimitive.Tab.Props
+
+function TabsTrigger({ className, ...props }: TabsTriggerProps) {
 	return (
 		<TabsPrimitive.Tab
 			className={ccn(
@@ -91,7 +104,9 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 	)
 }
 
-function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+type TabsContentProps = TabsPrimitive.Panel.Props
+
+function TabsContent({ className, ...props }: TabsContentProps) {
 	return (
 		<TabsPrimitive.Panel
 			className={ccn(className, 'flex-1 text-sm outline-none')}
@@ -101,4 +116,18 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
 	)
 }
 
-export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants }
+export {
+	TABS_LIST_VARIANTS,
+	TABS_ORIENTATIONS,
+	Tabs,
+	TabsContent,
+	type TabsContentProps,
+	TabsList,
+	type TabsListProps,
+	type TabsListVariant,
+	type TabsOrientation,
+	type TabsProps,
+	TabsTrigger,
+	type TabsTriggerProps,
+	tabsListVariants,
+}
