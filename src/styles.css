@@ -5,5 +5,6 @@
 @import "./library.css";
 
 @source "./**/*";
+@source not "./**/*.{md,mdx}";
 @source not "./**/*.stories.*";
 @source inline("{hover:,active:,group-hover:,}nui-animate-paused");
