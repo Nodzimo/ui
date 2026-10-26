@@ -11,7 +11,11 @@ const TABS_ORIENTATIONS = Object.freeze([
 	'vertical',
 ] as const satisfies readonly TabsOrientation[])
 
-function Tabs({ className, orientation = 'horizontal', ...props }: TabsProps) {
+function Tabs({
+	className,
+	orientation = 'horizontal',
+	...restProps
+}: TabsProps) {
 	return (
 		<TabsPrimitive.Root
 			className={ccn(
@@ -21,7 +25,7 @@ function Tabs({ className, orientation = 'horizontal', ...props }: TabsProps) {
 			data-orientation={orientation}
 			data-slot={'tabs'}
 			orientation={orientation}
-			{...props}
+			{...restProps}
 		/>
 	)
 }
@@ -57,20 +61,24 @@ const TABS_LIST_VARIANTS = Object.freeze([
 	'line',
 ] as const satisfies readonly TabsListVariant[])
 
-function TabsList({ className, variant = 'default', ...props }: TabsListProps) {
+function TabsList({
+	className,
+	variant = 'default',
+	...restProps
+}: TabsListProps) {
 	return (
 		<TabsPrimitive.List
 			className={ccn(className, tabsListVariants({ variant }))}
 			data-slot={'tabs-list'}
 			data-variant={variant}
-			{...props}
+			{...restProps}
 		/>
 	)
 }
 
 type TabsTriggerProps = TabsPrimitive.Tab.Props
 
-function TabsTrigger({ className, ...props }: TabsTriggerProps) {
+function TabsTrigger({ className, ...restProps }: TabsTriggerProps) {
 	return (
 		<TabsPrimitive.Tab
 			className={ccn(
@@ -99,19 +107,19 @@ function TabsTrigger({ className, ...props }: TabsTriggerProps) {
 				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 			)}
 			data-slot={'tabs-trigger'}
-			{...props}
+			{...restProps}
 		/>
 	)
 }
 
 type TabsContentProps = TabsPrimitive.Panel.Props
 
-function TabsContent({ className, ...props }: TabsContentProps) {
+function TabsContent({ className, ...restProps }: TabsContentProps) {
 	return (
 		<TabsPrimitive.Panel
 			className={ccn(className, 'flex-1 text-sm outline-none')}
 			data-slot={'tabs-content'}
-			{...props}
+			{...restProps}
 		/>
 	)
 }
