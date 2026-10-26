@@ -10,6 +10,9 @@ description: Write, review, or update focused Storybook CSF 3 stories for Nodzim
 Write component stories as executable UI-kit documentation. Treat this skill as the procedural checklist; the full
 Storybook source of truth lives in `docs/agent-operating-charter`.
 
+For prose usage guides in existing Autodocs, use `component-docs-writer`. A guide-only request does not authorize
+adding or rewriting executable stories.
+
 ## Required Reading
 
 Read only the files relevant to the touched surface:

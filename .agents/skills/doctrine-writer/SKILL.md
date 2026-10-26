@@ -9,6 +9,9 @@ description: Write, revise, reorganize, or review Nodzimo UI design-system doctr
 
 Maintain the Nodzimo UI doctrine as a product artifact, not a private note and not an API reference.
 
+For concise component usage guides or showcase explanations connected to existing Storybook Docs, use
+`component-docs-writer`. This skill owns the extended doctrine and its chapter mirrors.
+
 The doctrine should read like a practical design-system guide for people who need to make decisions: clear enough for a
 beginner, useful enough for a professional, and specific enough to prevent weak architecture or visual guesswork.
 

@@ -64,5 +64,5 @@
   stylesheet intentionally omits Preflight; see [Tailwind And Styles](tailwind-and-styles.md#preflight-ownership). Do
   not import built `dist/styles.css` in local Storybook; Storybook should exercise source CSS during development.
 - Do not import `src/styles.css` in Storybook preview. That file is the package CSS entrypoint and intentionally
-  excludes `*.stories.*` from Tailwind source detection. Importing it can make story-only utilities such as `gap-10`,
-  `items-end`, `min-h-screen`, or comparison-grid classes silently disappear from the Storybook canvas.
+  excludes `*.stories.*`, `.md`, and `.mdx` from Tailwind source detection. Importing it can make story-only utilities
+  such as `gap-10`, `items-end`, `min-h-screen`, or comparison-grid classes silently disappear from the Storybook canvas.

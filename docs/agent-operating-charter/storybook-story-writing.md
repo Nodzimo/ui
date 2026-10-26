@@ -1,5 +1,9 @@
 ## Storybook Story Writing
 
+For prose usage guides connected to existing Autodocs, follow
+[Component Documentation Decision](component-documentation-decision.md) and use `component-docs-writer`. Adding a
+guide does not require changing the executable examples described below.
+
 - Prefer colocated stories beside real components, for example `src/client/components/button/button.stories.tsx`.
 - In colocated stories, prefer importing the component from the local folder surface with `import { Button } from '.'`
   when `index.ts` exports the component. Implementation files inside the same folder should still use direct relative

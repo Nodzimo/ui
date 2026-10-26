@@ -50,7 +50,9 @@ See [docs/agent-operating-charter/code-style-conventions.md](docs/agent-operatin
 ## Skills
 
 Use the project-local skills for dependency review, token adaptation, compound component adaptation, Tailwind class
-formatting, style review, Storybook stories, design-system doctrine, and RSC/package-boundary work.
+formatting, style review, component usage documentation, Storybook stories, design-system doctrine, and
+RSC/package-boundary
+work.
 
 See [docs/agent-operating-charter/skills.md](docs/agent-operating-charter/skills.md).
 
@@ -309,6 +311,9 @@ Storybook is a real UI-kit consumer and documentation surface. Its focused story
 and workaround notes are routed through the Storybook agent index.
 
 See [docs/agent-operating-charter/storybook.md](docs/agent-operating-charter/storybook.md).
+
+Component usage guides keep existing Autodocs and follow
+[the component documentation decision](docs/agent-operating-charter/component-documentation-decision.md).
 
 ## Storybook Deployment
 

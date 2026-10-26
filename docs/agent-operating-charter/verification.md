@@ -83,6 +83,10 @@ References: [strict](https://www.typescriptlang.org/tsconfig/strict.html),
 
 ### CSS Artifacts
 
+- After changing documentation source filters, verify that classes appearing only in `.md` and `.mdx` do not enter
+  library CSS while Storybook retains its MDX pages and example styles. Use the isolated positive/negative checks in
+  [Component Documentation Decision](component-documentation-decision.md#verified-failure-and-prevention).
+
 - Validate both component-style modes after changing the shared CSS graph or its delivery. The compiler input is
   intentionally different from browser CSS:
     - `dist/tailwind.css` must be self-contained: no unresolved CSS imports or references requiring unpublished source

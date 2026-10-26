@@ -48,5 +48,10 @@ Use $document-work to document the work completed in this session.
   `code-style-reviewer` skill at `.agents/skills/code-style-reviewer`.
 - For writing, reviewing, or updating component stories, use the project-local `storybook-story-writer` skill at
   `.agents/skills/storybook-story-writer`.
+- For practical component usage guides and showcase explanations, use
+  [component-docs-writer](../../.agents/skills/component-docs-writer/SKILL.md). It owns the writing and review
+  procedure;
+  [Component Documentation Decision](component-documentation-decision.md) owns file placement, Autodocs integration,
+  and artifact isolation. This is separate from authoring executable stories or extended doctrine.
 - For writing, revising, reorganizing, or reviewing product-facing design-system doctrine and its Storybook MDX mirrors,
   use the project-local `doctrine-writer` skill at `.agents/skills/doctrine-writer`.

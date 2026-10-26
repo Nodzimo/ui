@@ -125,7 +125,7 @@ mappings remain separate concepts.
       classes, including the shared link recipe. It imports `./theme.css` and shared CSS-first utility sources, but does
       not import Tailwind itself.
     - `src/styles.css` is the publishable package stylesheet entrypoint. It imports Tailwind theme and utilities without
-      Preflight, imports `./library.css`, scans `src`, and excludes colocated stories.
+      Preflight, imports `./library.css`, scans `src`, and excludes colocated stories and Markdown/MDX documentation.
     - `src/tailwind.css` is the additional consumer compiler entrypoint. It imports `./library.css`, registers built
       package JavaScript, and repeats the small public utility safelist. Vite bundles it without resolving Tailwind
       directives into browser CSS.
@@ -168,6 +168,11 @@ and the update procedure, see
   `@source not "./**/*.stories.*";` so story-only preview classes do not inflate `dist/styles.css`. Keep this exclusion
   in the package entrypoint, not in `src/library.css`, because Storybook needs Tailwind to see story-only preview
   utilities such as layout gaps, grid helpers, and comparison-canvas classes.
+- The same package entrypoint excludes documentation with `@source not "./**/*.{md,mdx}";`. Code fences and MDX
+  examples can contain valid Tailwind candidates even when JavaScript does not import the documentation. Keep this
+  filter local to the package CSS build; Storybook must retain its own scan of documentation examples. See
+  [Component Documentation Decision](component-documentation-decision.md#css-source-isolation) for the reproduced
+  failure and the isolation checks.
 - The package CSS entrypoint should declare Tailwind's layer order, import `tailwindcss/theme.css`, import
   `tailwindcss/utilities.css` with `source(none)`, and import `./library.css` before `@source` directives. Do not
   restore the full `@import "tailwindcss"` or add `tailwindcss/preflight.css`; either would put the reset back into

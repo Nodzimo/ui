@@ -17,10 +17,11 @@ part of the published library JS entrypoints.
   and local Windows host notes.
 - [Storybook Story Writing](storybook-story-writing.md): colocated story conventions, story budgets, runtime controls,
   CVA/docgen limitations, and CSF guidance.
+- [Component Documentation Decision](component-documentation-decision.md): adjacent Markdown guides in existing
+  Autodocs, showcase prose, file naming, and Markdown/MDX artifact isolation with verification evidence.
 - [Calendar DayPicker Contract And Storybook Decision](calendar-day-picker-contract-decision.md): Calendar defaults,
   disabled semantics, locale mapping, and representative-control boundaries.
 - [Storybook Deployment](storybook-deployment.md): public static deployment through Coolify/Nixpacks.
 
-Use the `storybook-story-writer` skill for writing or updating component stories, and
-use [Verification](verification.md)
-for build/runtime checks.
+Use `component-docs-writer` for component usage guides and showcase explanations, `storybook-story-writer` for
+executable stories, and [Verification](verification.md) for build/runtime checks.
