@@ -26,9 +26,17 @@ class formatting, or Storybook implementation into this skill.
 
 ## Preconditions
 
-- Confirm source capture, mechanical cleanup, theme adaptation, and RTL/registry-marker passes are complete.
-- If they are not complete, stop this pass or route the missing work to `code-style-reviewer`,
-  `tailwind-class-formatter`, or `theme-token-adapter`.
+- Before public API work or decomposition, confirm prior passes against the affected files and applicable evidence:
+    - Check rest-prop naming and JSX literal containers against `code-style-conventions.md`; class grouping alone does
+      not establish mechanical cleanup.
+    - Check exposed string/function `className` through every wrapper against the functional className contract.
+    - Check component-owned border, outline, and focus defaults, supported render modes, and contextual inheritance
+      against `component-foundation-ownership-decision.md`; token prefixing alone does not establish self-contained
+      styles.
+    - Confirm source capture and theme/RTL/registry-marker work are complete. Biome or source TypeScript success does
+      not
+      establish the other prerequisites. Reuse earlier verification when it still applies to the current code.
+- Route missing work to the appropriate focused pass before proceeding; do not silently combine it with API changes.
 - Record the intended public surface before editing. Do not infer authorization for unrelated API redesign.
 
 ## Public API Workflow

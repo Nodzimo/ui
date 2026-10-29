@@ -47,7 +47,11 @@ present proposals or unresolved questions as accepted guidance.
 
 ### 2. Select Durable Knowledge
 
-Include information that helps a future reader use, maintain, verify, or change the project correctly:
+Before drafting each proposed addition, identify what a future maintainer would miss from discoverable code and existing
+documentation, and what maintenance decision that missing knowledge changes. If it only restates a standard procedure,
+lists the implementation, or reports successful completion, omit it. An empty useful delta is a valid result.
+
+Retain information that passes this test, such as:
 
 - the current behavior, constraints, ownership, and supported workflow;
 - why the accepted decision fits those constraints;
@@ -59,9 +63,6 @@ Exclude routine investigation logs, fruitless searches, conversational admonitio
 identities, machine-specific paths, and transient dependency reviews that produced no adopted decision. Retain dates,
 versions, timelines, or negative results only when they materially explain a decision, failure, compatibility boundary,
 or reproducible evidence. Use portable repository-relative paths and neutral examples.
-
-Do not create prose for information already adequately represented by discoverable code or existing documentation.
-An empty useful delta is a valid result; explain it briefly instead of inventing a document.
 
 ### 3. Update The Owning Documents
 
@@ -102,6 +103,9 @@ at handoff. Do not bury future work in permanent guidance or treat a final chat 
 
 Perform a separate review after writing:
 
+- **Necessity and fit:** read each added passage with its surrounding document. Remove routine work summaries,
+  repeated rules, and code inventories that do not explain a non-obvious contract, decision, or exception. Accurate
+  facts and working links do not establish that a passage belongs in permanent documentation.
 - **Work to docs:** revisit the session inventory. Every retained topic has an accurate, discoverable owner; every
   exclusion has a defensible reason; consequential remaining work has a resumable record or an explicit preservation
   gap.
