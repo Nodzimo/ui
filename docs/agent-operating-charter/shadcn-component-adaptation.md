@@ -78,6 +78,16 @@ final code is known. Small components may combine adjacent passes only when the 
 - Audit new runtime dependencies and core/client placement with `rsc-package-boundary-reviewer` when the port changes
   package or build boundaries.
 
+### Tabs Orientation Forwarding
+
+The [NUI Tabs wrapper](../../src/client/components/tabs/tabs.tsx) deliberately forwards `orientation={orientation}` to
+`TabsPrimitive.Root` as well as setting `data-orientation`. The copied shadcn wrapper removed the prop from the spread
+but only set the CSS attribute, leaving Base UI's keyboard navigation horizontal even for visually vertical tabs.
+[shadcn issue #10592](https://github.com/shadcn-ui/ui/issues/10592) and its
+[follow-up reproduction](https://github.com/shadcn-ui/ui/issues/10592#issuecomment-5376680971) document the defect.
+Preserve the prop forwarding when refreshing upstream source; verify `aria-orientation="vertical"` on the tablist and
+ArrowUp/ArrowDown focus movement, not just the layout.
+
 ### Theme And RTL Adaptation
 
 - Adapt semantic colors, radii, and intentional design-system spacing to NUI tokens.
