@@ -182,6 +182,16 @@ usage override. Do not assume identical defaults from identical-looking componen
   is the deliberate Storybook-inventory exception described in
   [Internal Package Imports](internal-package-imports.md); component stories should still consume icons through the
   aggregate `#core` surface.
+- In `.storybook/showcase/icons/icons.tsx`, create separate gallery functions for distinct demonstration purposes,
+  such as fill and rotation. Express variations of the same demonstrated property through options within that gallery.
+- Rotation direction follows this rule: keep clockwise and counterclockwise icons together in `SpinnableIcons`, with
+  one selection, alphabetical order, and pause interaction. Separate direction galleries would fragment the same
+  demonstration. Use `reverseSpin` for explicit exceptions such as `RotateCcwClockIcon`, whose arrow calls for
+  counterclockwise rotation; other icons retain the default direction.
+- The accepted tradeoff is listing a reverse-spinning icon both in `SPINNABLE_ICONS` and in the `reverseSpin` option.
+  This small maintenance cost preserves the existing component maps and shared renderer. Replacing every component
+  entry with a configuration object would add ceremony to the whole selection for a setting needed by only some
+  members. Keep direction as preview metadata, leaving generated SVG components independent of animation choices.
 - Keep flag previews in the gallery's shared square icon layout. A 4:3 flag remains centered and undistorted inside that
   box, while the common footprint aligns it consistently with square interface icons. Do not add flag-only dimensions
   merely to remove the expected vertical space.
