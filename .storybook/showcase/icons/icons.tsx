@@ -36,6 +36,11 @@ const {
 	BrushCleaningIcon,
 	BugIcon,
 	CircleQuestionMarkIcon,
+	LayoutGridIcon,
+	WrenchIcon,
+	PencilLineIcon,
+	SearchIcon,
+	RotateCcwClockIcon,
 	CircleDashedIcon,
 } = lucideIcons
 
@@ -47,11 +52,14 @@ const FILLABLE_ICONS = {
 	ChefHatIcon,
 	HeartIcon,
 	KeyRoundIcon,
+	LayoutGridIcon,
 	MonitorIcon,
 	MoonIcon,
 	PauseIcon,
+	PencilLineIcon,
 	PlayIcon,
 	ScanEyeIcon,
+	SearchIcon,
 	Settings2Icon,
 	SmartphoneIcon,
 	SquareIcon,
@@ -62,6 +70,7 @@ const FILLABLE_ICONS = {
 	SunIcon,
 	SunMediumIcon,
 	Trash2Icon,
+	WrenchIcon,
 } satisfies IconGroup
 
 const SPINNABLE_ICONS = {
@@ -71,6 +80,7 @@ const SPINNABLE_ICONS = {
 	LoaderCircleIcon,
 	LoaderIcon,
 	LoaderPinwheelIcon,
+	RotateCcwClockIcon,
 	SettingsIcon,
 	SunDimIcon,
 	SunIcon,
@@ -92,6 +102,7 @@ function getIconLabel(name: string) {
 
 type IconPreviewOptions = {
 	filled?: boolean
+	reverseSpin?: readonly IconComponent[]
 	spinning?: boolean
 }
 
@@ -103,7 +114,7 @@ type IconItemEntry = {
 
 function renderIconGallery(
 	iconGroup: IconGroup,
-	{ filled, spinning }: IconPreviewOptions = {},
+	{ filled, reverseSpin, spinning }: IconPreviewOptions = {},
 ) {
 	const iconEntries: IconItemEntry[] = Object.entries(iconGroup).map(
 		([name, Icon]): IconItemEntry => {
@@ -130,6 +141,7 @@ function renderIconGallery(
 							'fill-nui-primary text-nui-primary hover:fill-none active:fill-none',
 						spinning &&
 							'hover:nui-animate-paused active:nui-animate-paused animate-spin',
+						spinning && reverseSpin?.includes(Icon) && 'direction-reverse',
 					)}
 				/>
 			</IconItem>
@@ -153,5 +165,8 @@ export function FillableIcons() {
 }
 
 export function SpinnableIcons() {
-	return renderIconGallery(SPINNABLE_ICONS, { spinning: true })
+	return renderIconGallery(SPINNABLE_ICONS, {
+		reverseSpin: [RotateCcwClockIcon],
+		spinning: true,
+	})
 }
