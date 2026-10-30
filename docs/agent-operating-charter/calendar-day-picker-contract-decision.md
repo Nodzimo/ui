@@ -35,6 +35,20 @@ Do not create component constants for broad upstream passthrough values merely t
 `dir` is a global DOM property and `numerals` is an advanced DayPicker localization setting. Neither is an NUI-designed
 Calendar variant. Do not expose either as a normal control in the representative story.
 
+### Public Selection Types
+
+Consumers need the selected range type for state and form values, and mode-specific props for composed date pickers.
+The client entrypoint exports `CalendarDateRange` as the upstream `DateRange` under a Calendar-scoped name. It preserves
+open ranges; a selected range is not necessarily a completed application filter. Date normalization and filter
+conversion remain consumer responsibilities.
+
+`CalendarSingleProps`, `CalendarMultipleProps`, and `CalendarRangeProps` use `Extract` on `CalendarProps` by `mode`.
+Deriving them from the NUI contract preserves common DayPicker props, `buttonVariant`, and the upstream `required`
+branches with their corresponding `onSelect` signatures. Do not reconstruct those branches manually or flatten their
+relationships into independent optional properties.
+
+These are type-only conveniences over the existing component contract. They add no selection policy or runtime API.
+
 ### Defaults And Initial Story State Are Different Contracts
 
 `table.defaultValue` describes the real component or upstream API default. `meta.args` describes the useful initial

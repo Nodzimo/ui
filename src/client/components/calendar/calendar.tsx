@@ -1,5 +1,6 @@
 import { type ComponentProps, useEffect, useRef } from 'react'
 import {
+	type DateRange as CalendarDateRange,
 	type DayButton,
 	DayPicker,
 	getDefaultClassNames,
@@ -16,6 +17,12 @@ import { mcn } from '#lib'
 type CalendarProps = ComponentProps<typeof DayPicker> & {
 	buttonVariant?: ButtonProps['variant']
 }
+
+type CalendarSingleProps = Extract<CalendarProps, { mode: 'single' }>
+
+type CalendarMultipleProps = Extract<CalendarProps, { mode: 'multiple' }>
+
+type CalendarRangeProps = Extract<CalendarProps, { mode: 'range' }>
 
 type CalendarMode = NonNullable<CalendarProps['mode']>
 
@@ -281,9 +288,13 @@ export {
 	CALENDAR_NAV_LAYOUTS,
 	Calendar,
 	type CalendarCaptionLayout,
+	type CalendarDateRange,
 	CalendarDayButton,
 	type CalendarDayButtonProps,
 	type CalendarMode,
+	type CalendarMultipleProps,
 	type CalendarNavLayout,
 	type CalendarProps,
+	type CalendarRangeProps,
+	type CalendarSingleProps,
 }

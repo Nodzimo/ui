@@ -4,9 +4,13 @@ export {
 	CALENDAR_NAV_LAYOUTS,
 	Calendar,
 	type CalendarCaptionLayout,
+	type CalendarDateRange,
 	CalendarDayButton,
 	type CalendarDayButtonProps,
 	type CalendarMode,
+	type CalendarMultipleProps,
 	type CalendarNavLayout,
 	type CalendarProps,
+	type CalendarRangeProps,
+	type CalendarSingleProps,
 } from './calendar'
