@@ -10,6 +10,10 @@ Storybook was initialized in this repository on version `10.3.6`, before the ins
 AI/MCP setup flow. The MCP addon was already available as an optional manual integration, but it was not selected or
 added, and subsequent Storybook upgrades only updated the existing dependency set.
 
+Storybook 10.6 also exposes tools and workflow guidance through the project's `storybook:tools` and
+`storybook:skills` scripts. The local `tools docs list` command was verified without the MCP addon. Evaluate MCP's
+additional value over this CLI baseline, rather than treating MCP as a prerequisite for agent access.
+
 Current Storybook releases can expose component manifests, documentation, story-authoring guidance, previews, and
 focused component and accessibility tests to compatible agents through `@storybook/addon-mcp`. This may improve the
 existing agent-assisted component workflow, but the preview-stage API, local server connection, project instructions,

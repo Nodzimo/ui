@@ -1,7 +1,26 @@
 ## Storybook Docs Heading Anchor Incident
 
 This incident records the local Storybook Docs heading shift that appeared when switching the Storybook manager/Docs UI
-to dark mode. The active workaround is intentionally small and lives in `.storybook/preview.css`.
+to dark mode. The scoped CSS workaround was removed after verification on Storybook `10.6.5`. Keep the original
+diagnosis and recipe below as historical context; they are not instructions to restore the rule.
+
+### Resolution Verified On 10.6.5
+
+The current Docs heading contains a `span.sb-unstyled` wrapper and a nested, keyboard-focusable anchor labelled
+`Copy heading URL to address bar`. The former rule targets a direct child anchor with `aria-hidden="true"` and
+`tabindex="-1"`, so it matches no elements in the inspected page.
+
+On the full production build, `Design System/Doctrine/Core Position` retained the same text position (`x=40`) in
+light and dark manager/Docs themes with the old CSS rule disabled. The different coordinate from the historical
+measurements below reflects the current layout; the acceptance criterion is no movement between themes.
+After removing the rule from source and rebuilding, the same production page remained stable in both themes, and
+Button Docs and Spinner Docs opened without runtime errors.
+
+The rule and its IDE suppression have therefore been removed from `.storybook/preview.css`, without replacement.
+This establishes resolution in the tested `10.6.5` setup, not that `10.6.5` was necessarily the first fixed release
+or that a particular upstream PR fixed this exact cascade failure. The separate
+[MDX React proxy](storybook-mdx-react-proxy-incident.md) remains in place: it addresses production module loading,
+not heading geometry.
 
 ### Symptom
 
@@ -15,7 +34,7 @@ to dark mode. The active workaround is intentionally small and lives in `.storyb
   own heading-anchor design. The bug was not that the icon sits left of the text; the bug was that the text moved when
   the manager/Docs theme changed.
 
-### Confirmed Cause
+### Original Confirmed Cause
 
 The affected doctrine pages use MDX wrappers such as `.storybook/showcase/doctrine/core-position.mdx`:
 
@@ -28,7 +47,7 @@ import doctrine from '../../../docs/design-system-doctrine/core-position.md?raw'
 <Markdown>{doctrine}</Markdown>
 ```
 
-Storybook Docs turns Markdown headings into heading elements with an injected, hidden-from-accessibility anchor link:
+The affected Storybook version turned Markdown headings into heading elements with a hidden-from-accessibility anchor:
 
 ```html
 <h2 id="core-position" class="css-wzniqs">
@@ -100,9 +119,9 @@ waiting for a normal patch update was not an available fix at that point.
   it restores Storybook's own intended anchor geometry, affects only Storybook Docs, and avoids touching package
   component styles or published CSS.
 
-### Active Workaround
+### Former Workaround (Removed)
 
-Keep this rule in `.storybook/preview.css`:
+The removed rule in `.storybook/preview.css` was:
 
 ```text
 .sbdocs-content :is(h1, h2, h3, h4, h5, h6) > a[aria-hidden="true"][tabindex="-1"] {
@@ -115,22 +134,22 @@ Keep this rule in `.storybook/preview.css`:
 }
 ```
 
-The selector is intentionally constrained:
+The selector was intentionally constrained:
 
 - `.sbdocs-content` keeps the rule inside Storybook Docs content.
 - `:is(h1, h2, h3, h4, h5, h6) > a` targets heading anchors only.
 - `[aria-hidden="true"][tabindex="-1"]` matches Storybook's generated non-focusable heading anchors rather than normal
   authored Markdown links.
 
-The declarations intentionally mirror Storybook's healthy heading-anchor behavior instead of creating a new visual
-system. `margin-left: -24px` keeps the icon in the left gutter and prevents heading text movement. The inherited line
-height, inherited color, and removed text decoration prevent generic Docs link styles from making the service icon look
+The declarations mirrored Storybook's healthy heading-anchor behavior instead of creating a new visual system.
+`margin-left: -24px` kept the icon in the left gutter and prevented heading text movement. The inherited line height,
+inherited color, and removed text decoration prevented generic Docs link styles from making the service icon look
 or measure like an ordinary inline link.
 
 Do not broaden this workaround to all `.sbdocs-content a` links. The bug is the generated heading anchor losing its
 special positioning, not normal Docs link styling.
 
-### Verification
+### Original Verification
 
 After applying the workaround, the static Storybook build was checked in a browser:
 
@@ -139,5 +158,5 @@ After applying the workaround, the static Storybook build was checked in a brows
 - The heading anchor stayed in the left gutter at `x=-4..20`, and its computed `margin-left` remained `-24px`.
 
 For future Storybook, Docs, or theme-addon updates, re-check at least one raw-Markdown doctrine Docs page in both
-manager/Docs themes. If Storybook later fixes the cascade ordering or excludes generated heading anchors from generic
-link typography, remove this workaround after verifying the heading text no longer shifts without it.
+manager/Docs themes using the full static build. Keep the no-shift check; do not restore this historical selector
+without reproducing a regression and inspecting the current heading markup and cascade.
