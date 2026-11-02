@@ -5,6 +5,11 @@
 - The project intentionally shares selected WebStorm settings under `.idea`: dictionaries, inspection profiles,
   scopes, two project code-style files, and the Tailwind language-server exclusion. Keep sharing narrow; do not commit
   workspace state, shelves, local run history, or user-specific IDE files.
+- Keep `.idea/tailwindcss.xml` tracked: it owns class-table completion and the vendored stylesheet exclusion. Its
+  server override uses `$TAILWIND_LANGUAGE_SERVER$`; each developer defines the global package location in personal
+  IDE Path Variables. Do not commit physical paths or add a project language-server dependency for this workaround.
+  See the [Tailwind language-server decision and setup](webstorm-tailwind-language-server-decision.md) for the confirmed
+  false-conflict cause, alternatives, Windows instructions, verification, and return-to-Bundled criteria.
 
 ### Project Import Preferences
 

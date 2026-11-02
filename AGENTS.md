@@ -84,6 +84,9 @@ suppressions.
 
 See [docs/agent-operating-charter/webstorm-project-settings.md](docs/agent-operating-charter/webstorm-project-settings.md).
 
+Tailwind false-conflict diagnostics, global server installation, and the portable IDE path variable are documented in
+[the WebStorm Tailwind language-server decision](docs/agent-operating-charter/webstorm-tailwind-language-server-decision.md).
+
 ## Public Package Shape
 
 The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client JavaScript, ready-built runtime CSS,

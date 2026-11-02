@@ -202,6 +202,9 @@ For the link-specific research, selector/cascade rationale, rejected wrapper app
 
 ### Class Naming And WebStorm Autocomplete
 
+- For the external server and portable shared XML setup, follow the
+  [WebStorm Tailwind language-server decision](webstorm-tailwind-language-server-decision.md). The fixed server
+  preserves conflict diagnostics without rewriting valid variant classes or adding an editor-only project dependency.
 - Use `class`, `className`, `classNames`, `classes`, and `*_CLASSES` naming for values that contain Tailwind class
   strings, including string constants, arrays, and object tables such as CVA variant class maps. Reserve `style` and
   `styles` naming for inline style objects, `CSSProperties`, or other non-Tailwind style declarations.

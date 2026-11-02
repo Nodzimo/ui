@@ -14,6 +14,7 @@ Ships with versioned offline documentation for local IDE and agent workflows.
 - [Agent Operating Charter](https://github.com/Nodzimo/ui/blob/HEAD/AGENTS.md)
 - [Stylesheet Delivery And Tailwind Integration](docs/agent-operating-charter/tailwind-and-styles.md)
 - [Tailwind Consumer Compilation Decision](docs/agent-operating-charter/tailwind-consumer-compilation-decision.md)
+- [WebStorm Tailwind Language Server Setup And Decision](docs/agent-operating-charter/webstorm-tailwind-language-server-decision.md)
 
 ### Community Standards
 
