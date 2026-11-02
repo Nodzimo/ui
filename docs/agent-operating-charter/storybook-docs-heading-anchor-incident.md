@@ -19,8 +19,8 @@ Button Docs and Spinner Docs opened without runtime errors.
 The rule and its IDE suppression have therefore been removed from `.storybook/preview.css`, without replacement.
 This establishes resolution in the tested `10.6.5` setup, not that `10.6.5` was necessarily the first fixed release
 or that a particular upstream PR fixed this exact cascade failure. The separate
-[MDX React proxy](storybook-mdx-react-proxy-incident.md) remains in place: it addresses production module loading,
-not heading geometry.
+[MDX React proxy incident](storybook-mdx-react-proxy-incident.md) concerned production module loading rather than
+heading geometry; that workaround was subsequently removed after its own production verification.
 
 ### Symptom
 

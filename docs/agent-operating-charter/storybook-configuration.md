@@ -44,9 +44,9 @@
   theme context, Docs containers, preview decorators, and preview wrappers there so `preview.tsx` stays a readable
   configuration entrypoint. Do not name that directory `.storybook/preview`, because it collides with
   `.storybook/preview.tsx` and forces awkward trailing-slash imports.
-- Storybook-only Vite build workarounds belong under `.storybook/build-plugins`. Keep those separate from MDX content
-  directories: a name such as `.storybook/mdx` suggests documentation pages, while the current MDX React proxy is build
-  plumbing.
+- Keep Storybook-only Vite build workarounds separate from MDX content directories. The former
+  [MDX React proxy](storybook-mdx-react-proxy-incident.md) used `.storybook/build-plugins`; it has been removed after
+  production verification and is no longer part of the configuration.
 - Keep `.storybook/showcase/**/*.mdx` and `.storybook/showcase/**/*.stories.*` in Storybook's story globs when showcase
   content exists. `.storybook/preview.css` already scans `.storybook` through `@source "."`, so no separate Tailwind
   entrypoint or extra `@source` is needed for showcase files. `.storybook/tsconfig.json` should include `.storybook`
@@ -65,4 +65,5 @@
   not import built `dist/styles.css` in local Storybook; Storybook should exercise source CSS during development.
 - Do not import `src/styles.css` in Storybook preview. That file is the package CSS entrypoint and intentionally
   excludes `*.stories.*`, `.md`, and `.mdx` from Tailwind source detection. Importing it can make story-only utilities
-  such as `gap-10`, `items-end`, `min-h-screen`, or comparison-grid classes silently disappear from the Storybook canvas.
+  such as `gap-10`, `items-end`, `min-h-screen`, or comparison-grid classes silently disappear from the Storybook
+  canvas.

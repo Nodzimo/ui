@@ -8,7 +8,7 @@ part of the published library JS entrypoints.
 - [Storybook Theming And Docs](storybook-theming-and-docs.md): component theme toggles, foundation wrappers,
   manager/docs theming, MDX theme bridges, and Docs blocks.
 - [Storybook MDX React Proxy Incident](storybook-mdx-react-proxy-incident.md): the production-only Docs bundling failure
-  and the local Vite workaround.
+  and the former local Vite workaround, its implementation, and verified removal without claiming a first fixed release.
 - [Storybook Docs Heading Anchor Incident](storybook-docs-heading-anchor-incident.md): the dark-mode Docs heading shift
   caused by Storybook's generated heading-anchor styles losing in the cascade, the former CSS workaround, and its
   verified removal on Storybook 10.6.5.

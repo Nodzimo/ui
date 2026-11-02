@@ -19,8 +19,9 @@
   `storybook dev`, and `storybook build --test` may omit Docs output, so it is not a substitute for deployed-docs
   verification.
 - After changing `.storybook/preview.tsx`, `.storybook/preview-runtime`, `storybook-dark-mode`,
-  `.storybook/vite.config.ts`, or the MDX React proxy workaround, confirm the production static Storybook has:
-    - a separate `mdx-react-proxy-*.js` chunk or another verified fixed path for `MDXProvider`.
+  `.storybook/vite.config.ts`, or Storybook/Vite/Rolldown dependencies, confirm the production static Storybook has:
+    - a working dynamic import supplying `MDXProvider`; no proxy chunk is required after the
+      [MDX React proxy removal](storybook-mdx-react-proxy-incident.md).
     - working Button Docs and Spinner Docs pages with no React #130 runtime error.
     - working ordinary story pages, because Docs-only fixes should not break canvas stories.
 - After changing `.storybook/preview.css`, Storybook Docs theming, `storybook-dark-mode`, or
