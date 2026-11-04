@@ -16,19 +16,26 @@ control, or decorator.
 
 Keep the passes separate by default. Each pass should have one review question and a diff that answers it.
 
-| Pass                         | Question                                                                   | Primary skill                                     | Behavior change              |
-| ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------- |
-| 1. Source capture            | Is the upstream component present with its original contract?              | `nodzimo-ui-shadcn-adapter`                       | Upstream parity only         |
-| 2. Mechanical cleanup        | Is the copied source readable and convention-safe?                         | `code-style-reviewer`, `tailwind-class-formatter` | None                         |
-| 3. Theme adaptation          | Does styling use NUI tokens without redesigning the component?             | `theme-token-adapter`                             | Visual token mapping only    |
-| 4. RTL and generated markers | Are registry markers, logical layout, icons, and motion resolved?          | `theme-token-adapter`                             | Directional correctness only |
-| 5. Public API hardening      | Can real consumers use and inspect the intended compound contract?         | `compound-component-adapter`                      | Intentional API only         |
-| 6. Decomposition             | Are large semantic parts self-contained and easy to navigate?              | `compound-component-adapter`                      | None                         |
-| 7. Storybook                 | Does one representative consumer expose the important interactive surface? | `storybook-story-writer`                          | Story-only                   |
-| 8. Final verification        | Do types, lint, styles, exports, and the rendered story agree?             | Relevant focused skills                           | None                         |
+| Pass                         | Question                                                                   | Primary skill                                     | Behavior change               |
+| ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------- |
+| 1. Source capture            | Is the upstream component present with its original contract?              | `nodzimo-ui-shadcn-adapter`                       | Upstream parity only          |
+| 2. Mechanical cleanup        | Is the copied source readable and convention-safe?                         | `code-style-reviewer`, `tailwind-class-formatter` | None                          |
+| 3. Theme adaptation          | Does styling use NUI tokens without redesigning the component?             | `theme-token-adapter`                             | Visual token mapping only     |
+| 4. RTL and generated markers | Are registry markers, logical layout, icons, and motion resolved?          | `theme-token-adapter`                             | Directional correctness only  |
+| 5. Style self-sufficiency    | Do required styles work without optional NUI globals or foundation scopes? | `theme-token-adapter`                             | Required direct defaults only |
+| 6. Public API hardening      | Can real consumers use and inspect the intended compound contract?         | `compound-component-adapter`                      | Intentional API only          |
+| 7. Decomposition             | Are large semantic parts self-contained and easy to navigate?              | `compound-component-adapter`                      | None                          |
+| 8. Storybook                 | Does one representative consumer expose the important interactive surface? | `storybook-story-writer`                          | Story-only                    |
+| 9. Final verification        | Do types, lint, styles, exports, and the rendered story agree?             | Relevant focused skills                           | None                          |
 
 Do not collapse token changes, formatting, public API work, decomposition, and stories into one pass merely because the
 final code is known. Small components may combine adjacent passes only when the diff remains unambiguous.
+
+Every port plan must include style self-sufficiency, including simple wrappers. Before API work, report its
+conclusion with per-part reasons, grouping equivalent parts where useful: required defaults restored, or no changes
+needed. Use [Component Foundation Ownership Decision](component-foundation-ownership-decision.md) for the assessment.
+Token prefixing, a passing build, or an accepted commit does not establish this result. If the source assessment is
+missing or unresolved, complete it before API or Storybook work.
 
 ### Source Capture And Cleanup
 
@@ -333,8 +340,10 @@ callbacks or controlled-state plumbing merely because they appear in the full AP
 
 ### Completion Gate
 
-A complex port is ready only when one final audit confirms:
+A port is ready only when one final audit confirms:
 
+- the style self-sufficiency assessment is resolved, with required direct defaults and intentional inheritance
+  accounted for without optional globals or foundation scopes;
 - copied semantic utilities resolve through NUI tokens and no registry marker remains;
 - LTR and RTL layout, icon direction, popup motion, and Portal direction are intentional;
 - public parts derive from upstream contracts, meaningful finite values have runtime constants, and barrels expose only

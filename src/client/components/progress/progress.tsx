@@ -3,12 +3,7 @@ import { ccn } from '#lib'
 
 type ProgressProps = ProgressPrimitive.Root.Props
 
-function Progress({
-	className,
-	children,
-	value,
-	...restProps
-}: ProgressProps) {
+function Progress({ className, children, value, ...restProps }: ProgressProps) {
 	return (
 		<ProgressPrimitive.Root
 			className={ccn(className, 'flex flex-wrap gap-3')}

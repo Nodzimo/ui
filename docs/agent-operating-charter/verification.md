@@ -1,5 +1,12 @@
 ## Verification
 
+### Execution Scope
+
+Run focused lint, type, and build checks independently when relevant to the change. Browser automation (including
+browser MCP), long-running servers, and costly full-project or end-to-end consumer checks require explicit user
+authorization. Existing authorization for the same scope remains valid. Apply this rule to verification commands
+in skills as well; keep unrun checks pending and distinguish source conclusions from runtime/artifact evidence.
+
 ### Command Selection
 
 - Prefer `bun run project:audit` for the regular full check pass.

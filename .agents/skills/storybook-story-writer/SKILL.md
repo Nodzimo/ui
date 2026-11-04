@@ -42,6 +42,9 @@ Use `references/story-patterns.md` for compact story shape examples and control 
    - Read the component implementation, local `index.ts`, variant files, types, and existing stories.
    - Confirm whether the component is core or client, and keep stories colocated with the component folder.
    - Import from the local folder surface, such as `import {Button} from '.'`, when `index.ts` exports the component.
+   - For a component port, confirm the style self-sufficiency conclusion and its per-part reasons before writing
+     stories, including simple wrappers. Recover a missing or unresolved source assessment through
+     `theme-token-adapter`; do not hide missing component defaults with story-only foundation classes.
    - For compound components, confirm the public API and decomposition passes are complete before compensating in the
      story.
 

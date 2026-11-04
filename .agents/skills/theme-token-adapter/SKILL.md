@@ -11,7 +11,7 @@ description: Review, adapt, or validate Tailwind/React component styles against 
 Adapt component and stylesheet code to the NUI theme-token contract. Treat this skill as the procedural checklist; the
 architectural source of truth lives in `docs/agent-operating-charter`.
 
-For a full shadcn/Base UI component port, this skill owns only the theme and RTL passes. Read
+For a full shadcn/Base UI component port, this skill owns the theme, RTL, and style self-sufficiency passes. Read
 `docs/agent-operating-charter/shadcn-component-adaptation.md` and keep public API hardening, decomposition, and
 Storybook work in their later passes.
 
@@ -57,17 +57,6 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
      Read `docs/agent-operating-charter/icon-generation.md#spinner-accessibility-contract`: keep decorative icons
      hidden,
      but explicitly override hiding when the SVG itself supplies semantic status/image content. Preserve caller props.
-   - Compare the matching official component page's Manual source with its shared application CSS. Classify missing
-     styling as direct defaults, contextual inheritance, or transparent surfaces before adding a utility.
-   - Distinguish contextual anchor recipes from canonical `nui-links`. Restoring their missing outline color does not
-     authorize replacing their appearance or adding hyperlink scopes to arbitrary overlay content.
-   - For unstyled behavioral parts, inspect the primitive's default DOM element and the presentation owner under
-     `render`. Follow the foundation decision's replaceable default-element contract: native defaults only without
-     a replacement, resolve string/function `className` from the same state, and merge caller classes last. Verify
-     replacement and disabled overrides; do not disable styled Button/Badge recipes merely because they use `render`.
-   - Inspect officially supported focusable render modes, including browser/reset outlines retained by the recipe.
-     Trace their color with and without foundation scopes. Do not add a color when the outline is suppressed, and
-     do not infer an outline from a separate ring effect. Follow the foundation ownership decision and Badge example.
 
 3. Audit shadcn registry markers before treating copied classes as runtime styling.
    - Inventory every `cn-*` token in the copied source.
@@ -96,7 +85,23 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
    - For portaled overlays with logical slide utilities, verify the rendered popup receives the effective LTR/RTL
      direction. Forward `dir` through content/popup props only when Portal inheritance loses it; never hardcode RTL.
 
-7. Respect stylesheet artifact boundaries.
+7. Assess component style self-sufficiency for every port, including simple wrappers.
+   - Compare the matching official component page's Manual source with its shared application CSS. Classify missing
+     styling as direct defaults, contextual inheritance, or transparent surfaces before adding a utility.
+   - Distinguish contextual anchor recipes from canonical `nui-links`. Restoring their missing outline color does not
+     authorize replacing their appearance or adding hyperlink scopes to arbitrary overlay content.
+   - For unstyled behavioral parts, inspect the primitive's default DOM element and the presentation owner under
+     `render`. Follow the foundation decision's replaceable default-element contract: native defaults only without
+     a replacement, resolve string/function `className` from the same state, and merge caller classes last. Verify
+     replacement and disabled overrides; do not disable styled Button/Badge recipes merely because they use `render`.
+   - Inspect officially supported focusable render modes, including browser/reset outlines retained by the recipe.
+     Trace their color with and without foundation scopes. Do not add a color when the outline is suppressed, and
+     do not infer an outline from a separate ring effect. Follow the foundation ownership decision and Badge example.
+   - Finish with per-part reasons for required fixes or a no-change conclusion, grouping equivalent parts when
+     useful. A missing or unresolved source assessment prevents API/Storybook handoff; token replacement and
+     successful lint/build checks are not substitutes.
+
+8. Respect stylesheet artifact boundaries.
    - Keep public Tailwind mappings and the class-based dark variant in `src/theme.css`.
    - Keep raw runtime tokens, foundation classes, and shared CSS-first utility sources in `src/library.css`; import
      `./theme.css` there so library and Storybook builds use the public mapping source.
@@ -111,7 +116,7 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
    - Do not safelist the token utility matrix. Common-compilation consumers import `@nodzimo/ui/tailwind.css` and
      generate their used token utilities through their own compiler; theme-only metadata remains separately available.
 
-8. Check for unprefixed theme tokens and artifact regressions.
+9. Check for unprefixed theme tokens and artifact regressions.
    - Search changed source for unprefixed shadcn semantic utilities and raw variables.
    - Search manually copied shadcn source for every unresolved `cn-*` registry marker and for physical slide directions
      under logical `inline-start`/`inline-end` variants.
@@ -129,6 +134,8 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
 Report:
 
 - Which runtime tokens, Tailwind mappings, utilities, or CSS entrypoints changed.
+- For a port, the style self-sufficiency conclusion and per-part reasons, or that this assessment is still pending
+  before API/Storybook. A justified no-change result is valid; omitting the assessment is not.
 - Which doctrine or token contract files were used.
 - Which searches/builds were run or intentionally skipped.
 - Any new public token or utility that needs follow-up verification.

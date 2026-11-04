@@ -27,6 +27,8 @@ class formatting, or Storybook implementation into this skill.
 
 ## Preconditions
 
+- Before editing public API or module boundaries, identify the prior style self-sufficiency conclusion and its
+  per-part reasons. If missing or unresolved, complete that source assessment with `theme-token-adapter` first.
 - Before public API work or decomposition, confirm prior passes against the affected files and applicable evidence:
   - Check rest-prop naming and JSX literal containers against `code-style-conventions.md`; class grouping alone does
     not establish mechanical cleanup.
