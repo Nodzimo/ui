@@ -13,8 +13,10 @@
 
 - Keep the React lint domain enabled because this is a React UI kit. Do not add the Next domain here; Next-specific
   rules belong in Next applications.
-- Keep JavaScript formatter preferences explicit: single quotes, no unnecessary semicolons, single JSX quotes, and
-  as-needed arrow parentheses.
+- Keep JavaScript formatter preferences explicit: single quotes, no unnecessary semicolons, and single JSX quotes.
+  Arrow-function parameters always use parentheses through Biome's default; leave `arrowParentheses` omitted.
+- Markdown and YAML use Biome's default formatting in the regular check/fix workflow. Do not add redundant enable flags
+  or maintain a separate manual Markdown-formatting convention.
 - Keep the HTML formatter enabled only because Storybook head snippets are real project files. Biome's HTML formatter is
   experimental and does not currently expose an HTML attribute quote-style option, so double-quoted HTML attributes are
   acceptable even though JavaScript and JSX use single quotes.
@@ -41,10 +43,56 @@
 - Do not enable CSS class graph rules in this UI kit. `noUndeclaredClasses` and `noUnusedClasses` are useful in
   applications, but library CSS includes public classes and token hooks that may be consumed outside this repository.
 
+### Tailwind Recognition
+
+`tailwind.stylesheet` points to `./src/styles.css` so Tailwind rules can read the project's theme and utility definitions,
+including imported NUI tokens. Without it, custom utilities can be treated as unknown and sorted before recognized
+classes. The Tailwind 4-aware `useTailwindSortedClasses` replaces `useSortedClasses`; the older sort order is not the
+reference for current output.
+
+Keep `mcn` and `ccn` in `tailwind.mergeFunctions` alongside Biome's default function names. This list replaces the
+defaults rather than extending them, so listing the defaults here preserves their recognition. Leave unchanged
+`attributes` and `variantFunctions` defaults implicit. A configured stylesheet also enables Tailwind directive parsing;
+an explicit `css.parser.tailwindDirectives: true` is redundant.
+
+Use globs without `./` in `overrides.includes`, such as `src/client/**`, and `./` for the concrete stylesheet path. Both
+are relative paths; this convention follows the respective
+[Biome configuration examples](https://biomejs.dev/reference/configuration/#tailwind).
+
+### Strict Opt-In Rules
+
+The following nursery rules are explicitly enabled as errors. They are project choices, not implied by the recommended
+React rules. Keep each rule's native fix classification except the existing safe sorting policy.
+
+| Rule                                                                                                            | Purpose                                                             | Fix policy             |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------- |
+| [useTailwindSortedClasses](https://biomejs.dev/linter/rules/use-tailwind-sorted-classes/javascript/)            | Consistent utility order                                            | Project override: safe |
+| [useTailwindShorthandClasses](https://biomejs.dev/linter/rules/use-tailwind-shorthand-classes/javascript/)      | Replace equivalent pairs, such as `w-4 h-4`, with `size-4`          | Native unsafe          |
+| [noTailwindLegacyUtilities](https://biomejs.dev/linter/rules/no-tailwind-legacy-utilities/javascript/)          | Replace legacy utility names with current equivalents               | Native safe            |
+| [useTailwindStaticClassStrings](https://biomejs.dev/linter/rules/use-tailwind-static-class-strings/javascript/) | Reject interpolated utility fragments that Tailwind cannot discover | No fix                 |
+| [noInvalidPropertyInitValue](https://biomejs.dev/linter/rules/no-invalid-property-init-value/)                  | Check `@property` initial values against their declared syntax      | No fix                 |
+| [useReactCompiler](https://biomejs.dev/linter/rules/use-react-compiler/)                                        | Report React Compiler compatibility diagnostics                     | No fix                 |
+
+For example, an `@property` with `syntax: '<length>'` cannot have `initial-value: red`; `0px` is valid.
+
+Scope `useReactCompiler` to `src/client.ts` and `src/client/**`, matching the
+[React Compiler boundary](react-compiler-boundary.md). It runs the compiler in lint mode; it does not enable compilation
+or change Vite configuration. Core retains the normal React checks and its separate RSC boundary checks.
+
+`bun run check:fix` applies safe fixes; `bun run check:fix-unsafe` also applies unsafe fixes. An error level does not
+change fix safety or create a fix where none exists. Lint errors fail `check:lint` and `project:verify`; `build` does not
+run lint, and these settings alone do not install a commit hook.
+
+Do not enable `noTailwindRestyledComponents` globally: consumer appearance overrides are intentional in a UI kit. Likewise,
+undeclared custom-property checks must account for variables supplied by consumers and Base UI. Keep logical-property
+conversion scoped to deliberate RTL work; a global fix must not silently rewrite pinned vendor extensions. Framework
+rules for unused stacks, such as Svelte, do not belong here.
+
 ### Updates And Scope
 
 - After updating `@biomejs/biome`, run the local migration script `bun run biome:migrate` and review any
   `biome.json` changes before treating the dependency update as complete. Keep the `$schema` version aligned with the
   installed Biome version when the schema URL is versioned.
 - Do not add `files.includes` globs that duplicate `.gitignore` unless Biome needs a narrower project-specific scope.
-- Biome does not format Markdown in this setup. Format Markdown files manually or with the editor.
+- Review newly available rules and relevant existing opt-ins against real code; do not enable the entire nursery group.
+  Check formatter and class-fix diffs before acceptance, and retain the two-pass stability check described above.

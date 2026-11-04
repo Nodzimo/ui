@@ -10,7 +10,8 @@ description: Review available or already-installed package dependency updates. U
 
 Use this skill to turn dependency update noise into a short engineering decision report. Research what changed upstream,
 map the changes to the UI kit's actual usage and published package contract, and say whether the project should update,
-can commit an existing update, or needs action.
+can commit an existing update, or needs action. Evaluate the benefit of updating, including security, support, fixes,
+useful capabilities, and reduced maintenance; a newer version alone is not the justification.
 
 Do not edit project files unless the user explicitly asks for implementation. A review request should end with a report,
 not a patch.
@@ -106,6 +107,19 @@ Start by deciding which mode applies:
      configs, Biome config, Dependency Cruiser config, and Storybook/Vitest config files.
    - For package/build tooling updates, inspect the public package contract: `exports`, `files`, `peerDependencies`,
      Vite externals, declaration output, CSS build, and package tarball behavior.
+   - Search maintained documentation, code comments, and accepted backlog records for the dependency's names, related
+     APIs, and issue links. Read only matching records and their relevant owners, following `backlog/README.md` when
+     backlog work is involved. Identify workarounds, suppressions, pinned constraints, and deferred checks that the
+     update may resolve or invalidate; an empty current diff does not mean there are none.
+   - Recheck relevant upstream issues through their latest comments and linked fixes. Test suspected obsolete
+     workarounds with a focused before/after comparison when authorized. A successful test establishes the tested
+     configuration, not the first fixed release; name a fixing version only when evidence establishes it.
+
+   Assess useful adoption opportunities as well as compatibility. Compare new capabilities and relevant existing
+   opt-ins with current configuration and conventions; for linters, include newly added or promoted rules, defaults,
+   severity, and fix safety. Recommend only improvements with a concrete local benefit, naming their cost and scope.
+   Distinguish required migration from optional adoption and leave already-suitable defaults implicit. Do not enable
+   features or remove workarounds during a review-only request.
 
 4. Decide impact.
    - Mark each dependency as one of:
@@ -114,6 +128,8 @@ Start by deciding which mode applies:
      - `Action needed`: local code/config/package metadata should change.
      - `Blocked`: cannot decide without a failing check, missing source, or user choice.
    - Name the exact local files or commands involved.
+   - State which related workarounds and backlog items remain valid, can be retired, or need further verification.
+     During authorized implementation, reconcile their documentation and tracking records with the accepted result.
 
 5. Recommend verification.
    - Prefer the smallest relevant checks.
@@ -131,6 +147,7 @@ Update type: patch/minor/major
 Risk: Low/Medium/High
 Upstream changes: ...
 Local usage: ...
+Useful adoption / workaround status: ...
 Peer/package contract impact: ...
 Recommendation: Safe to update / update separately / wait / migration needed
 After-update checks: ...
@@ -145,6 +162,7 @@ Update type: patch
 Risk: Low
 Upstream changes: ...
 Local usage: ...
+Useful adoption / workaround status: ...
 Peer/package contract impact: ...
 Decision: Commit-ready / action needed / blocked
 Verification: ...

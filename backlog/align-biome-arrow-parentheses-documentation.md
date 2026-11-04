@@ -6,22 +6,24 @@
 
 ## Context
 
-Nodzimo UI and Nodzimo Web intentionally rely on Biome's default `arrowParentheses: "always"` behavior, so their
-`biome.json` files correctly omit the explicit default. Both Biome policy documents currently describe the convention as
-`as-needed arrow parentheses`, which contradicts the configured formatter behavior and the intended standard that
-arrow-function parameters always use parentheses.
+Nodzimo UI's Biome policy now correctly states that arrow-function parameters always use parentheses and that
+`arrowParentheses` stays omitted because `"always"` is the default. No formatter configuration change was needed.
+
+The accepted cross-repository task also covers Nodzimo Web, whose policy previously described the convention as
+`as-needed arrow parentheses`. That repository has not been rechecked or edited in this documentation pass; its part
+remains open.
 
 ## Outcome
 
-- The Nodzimo UI and Nodzimo Web Biome policies state that arrow-function parameters always use parentheses.
-- The policies explain that `arrowParentheses` remains omitted because `"always"` is the Biome default.
-- No project adds an explicit formatter option solely to restate that default.
-- No contradictory `as-needed arrow parentheses` guidance remains in either repository documentation.
+- The Nodzimo Web policy agrees with its actual configuration and states that parameters always use parentheses.
+- `arrowParentheses` remains omitted while `"always"` is the intended default.
+- No contradictory arrow-parentheses guidance remains in Nodzimo Web's maintained documentation.
 
 ## Next step
 
-Update the Biome policy sentence in both repositories, then search their maintained documentation for contradictory
-arrow-parentheses guidance.
+When work in Nodzimo Web is authorized, inspect its current configuration and policy, correct any remaining mismatch,
+and search that repository's maintained documentation for contradictory guidance. Delete this record once that remaining
+scope is complete.
 
 ## References
 

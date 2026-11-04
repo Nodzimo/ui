@@ -49,6 +49,28 @@ relationships into independent optional properties.
 
 These are type-only conveniences over the existing component contract. They add no selection policy or runtime API.
 
+### Stable Internal Component Identities
+
+Keep the default Chevron, Root, WeekNumber, and DayButton adapter as module-level components. Defining their component
+functions inside Calendar gives React new component types when those functions are recreated, which can remount the
+subtree and discard DOM state or focus. This is the reason for the extraction prompted by Biome's
+`noComponentHookFactories`, not a claim that normal rerenders are eliminated. See React's
+[static component guidance](https://react.dev/reference/eslint-plugin-react-hooks/lints/static-components).
+
+The private DayButton adapter reads `useDayPicker().dayPickerProps.locale` and forwards it to `CalendarDayButton`.
+DayPicker exposes the original props there, so the adapter replaces the previous locale closure without adding a second
+source of state. Keep the hook in this private adapter: the exported `CalendarDayButton` retains its explicit locale prop
+and can still render outside a DayPicker provider. Consumer `components` overrides remain last in the components map.
+
+The extraction preserved markup, props, and public types. Browser checks covered DOM and focus preservation on a parent
+rerender, locale changes, selection, RTL, component overrides, and standalone DayButton use. Package checks preserved
+the root/client boundary and declaration contract; root JavaScript and emitted declarations were unchanged. These are
+compatibility checks, not a measured rendering-speed improvement.
+
+The separate existing keyboard-focus defect remains tracked in the
+[Calendar day-button focus record](../../backlog/fix-calendar-day-button-keyboard-focus.md); stable component identities
+do not repair an unattached button ref.
+
 ### Defaults And Initial Story State Are Different Contracts
 
 `table.defaultValue` describes the real component or upstream API default. `meta.args` describes the useful initial
