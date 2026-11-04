@@ -1,5 +1,5 @@
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
-import { mcn } from '#lib'
+import { ccn } from '#lib'
 
 function Progress({
 	className,
@@ -9,7 +9,7 @@ function Progress({
 }: ProgressPrimitive.Root.Props) {
 	return (
 		<ProgressPrimitive.Root
-			className={mcn('flex flex-wrap gap-3', className)}
+			className={ccn(className, 'flex flex-wrap gap-3')}
 			data-slot={'progress'}
 			value={value}
 			{...restProps}
@@ -28,9 +28,9 @@ function ProgressTrack({
 }: ProgressPrimitive.Track.Props) {
 	return (
 		<ProgressPrimitive.Track
-			className={mcn(
-				'bg-muted relative flex h-1 w-full items-center overflow-x-hidden rounded-full',
+			className={ccn(
 				className,
+				'bg-muted relative flex h-1 w-full items-center overflow-x-hidden rounded-full',
 			)}
 			data-slot={'progress-track'}
 			{...restProps}
@@ -44,7 +44,7 @@ function ProgressIndicator({
 }: ProgressPrimitive.Indicator.Props) {
 	return (
 		<ProgressPrimitive.Indicator
-			className={mcn('bg-primary h-full transition-all', className)}
+			className={ccn(className, 'bg-primary h-full transition-all')}
 			data-slot={'progress-indicator'}
 			{...restProps}
 		/>
@@ -57,7 +57,7 @@ function ProgressLabel({
 }: ProgressPrimitive.Label.Props) {
 	return (
 		<ProgressPrimitive.Label
-			className={mcn('text-sm font-medium', className)}
+			className={ccn(className, 'text-sm font-medium')}
 			data-slot={'progress-label'}
 			{...restProps}
 		/>
@@ -70,9 +70,9 @@ function ProgressValue({
 }: ProgressPrimitive.Value.Props) {
 	return (
 		<ProgressPrimitive.Value
-			className={mcn(
-				'text-muted-foreground ml-auto text-sm tabular-nums',
+			className={ccn(
 				className,
+				'text-muted-foreground ml-auto text-sm tabular-nums',
 			)}
 			data-slot={'progress-value'}
 			{...restProps}
