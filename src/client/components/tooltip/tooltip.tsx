@@ -49,15 +49,15 @@ function TooltipContent({
 						className,
 						'z-50 inline-flex w-fit max-w-xs items-center',
 						'gap-1.5 px-3 py-1.5',
-						'text-background text-xs',
-						'rounded-md',
-						'bg-foreground origin-(--transform-origin)',
+						'text-xs text-nui-background',
+						'rounded-nui-md',
+						'origin-(--transform-origin) bg-nui-foreground',
 						'has-data-[slot=kbd]:pr-1.5',
 						'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
 						'data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95',
 						'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
 						'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
-						'**:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm',
+						'**:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-nui-sm',
 					)}
 					data-slot={'tooltip-content'}
 					{...restProps}
@@ -67,7 +67,7 @@ function TooltipContent({
 						className={mcn(
 							'z-50 size-2.5',
 							'rounded-xs',
-							'bg-foreground fill-foreground',
+							'bg-nui-foreground fill-nui-foreground',
 							'translate-y-[calc(-50%-2px)] rotate-45',
 							'data-[side=bottom]:top-1',
 							'data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2',
