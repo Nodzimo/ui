@@ -51,7 +51,7 @@ function ToastViewport({ className, ...restProps }: ToastViewportProps) {
 		<ToastPrimitive.Viewport
 			className={ccn(
 				className,
-				'pointer-events-none fixed inset-x-4 bottom-4 z-100 mx-auto w-auto max-w-sm outline-none sm:inset-e-4 sm:inset-s-auto sm:mx-0 sm:w-full',
+				'pointer-events-none fixed inset-x-4 bottom-4 z-100 mx-auto w-auto max-w-sm outline-none sm:inset-s-auto sm:inset-e-4 sm:mx-0 sm:w-full',
 			)}
 			data-slot={'toast-viewport'}
 			{...restProps}
@@ -64,12 +64,12 @@ function Toast({ className, ...restProps }: ToastProps) {
 		<ToastPrimitive.Root
 			className={ccn(
 				className,
-				'group/toast pointer-events-auto absolute inset-e-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom select-none rounded-nui-2xl border border-nui-border bg-nui-popover text-nui-popover-foreground shadow-lg outline-none will-change-transform focus-visible:border-nui-ring focus-visible:ring-[3px] focus-visible:ring-nui-ring/50',
+				'group/toast pointer-events-auto absolute inset-e-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-nui-2xl border border-nui-border bg-nui-popover text-nui-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:border-nui-ring focus-visible:ring-[3px] focus-visible:ring-nui-ring/50',
 				'[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',
-				'transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] h-(--height) [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
+				'h-(--height) transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
 				"after:absolute after:inset-s-0 after:top-full after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
-				'data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))] data-expanded:h-(--toast-height)',
-				'data-starting-style:transform-[translateY(150%)] data-limited:opacity-0',
+				'data-expanded:h-(--toast-height) data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]',
+				'data-limited:opacity-0 data-starting-style:transform-[translateY(150%)]',
 				'[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateY(150%)]',
 				'data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))]',
 				'data-ending-style:data-[swipe-direction=left]:transform-[translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]',
@@ -106,7 +106,7 @@ type ToastTitleProps = ToastPrimitive.Title.Props
 function ToastTitle({ className, ...restProps }: ToastTitleProps) {
 	return (
 		<ToastPrimitive.Title
-			className={ccn(className, 'font-medium text-sm')}
+			className={ccn(className, 'text-sm font-medium')}
 			data-slot={'toast-title'}
 			{...restProps}
 		/>
@@ -118,7 +118,7 @@ type ToastDescriptionProps = ToastPrimitive.Description.Props
 function ToastDescription({ className, ...restProps }: ToastDescriptionProps) {
 	return (
 		<ToastPrimitive.Description
-			className={ccn(className, 'text-nui-muted-foreground text-sm')}
+			className={ccn(className, 'text-sm text-nui-muted-foreground')}
 			data-slot={'toast-description'}
 			{...restProps}
 		/>
@@ -198,7 +198,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 	return (
 		<span
 			className={
-				"shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none"
+				"shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
 			}
 			data-slot={'toast-icon'}
 		>

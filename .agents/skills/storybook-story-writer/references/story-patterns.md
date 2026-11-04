@@ -43,37 +43,40 @@ Story-only args extend the real component props:
 
 ```ts
 type ButtonStoryArgs = ComponentProps<typeof Button> & {
-    Icon?: ButtonStoryIcon
+	Icon?: ButtonStoryIcon
 }
 ```
 
 Filter story-only args before rendering real component props:
 
 ```tsx
-render: ({Icon: _Icon, children: _children, ...restArgs}) => {
-    return <Button {...restArgs}>Ready</Button>
+render: ({ Icon: _Icon, children: _children, ...restArgs }) => {
+	return <Button {...restArgs}>Ready</Button>
 }
 ```
 
 Use component-owned constants for public finite values:
 
 ```ts
-import {STRING_UNION_SUMMARY, UNION_SEPARATOR} from '../../../storybook/constants'
-import {BUTTON_VARIANTS} from '.'
+import {
+	STRING_UNION_SUMMARY,
+	UNION_SEPARATOR,
+} from '../../../storybook/constants'
+import { BUTTON_VARIANTS } from '.'
 
 const meta = {
-    argTypes: {
-        variant: {
-            table: {
-                type: {
-                    summary: STRING_UNION_SUMMARY,
-                    detail: BUTTON_VARIANTS.join(UNION_SEPARATOR),
-                },
-            },
-            control: 'select',
-            options: BUTTON_VARIANTS,
-        },
-    },
+	argTypes: {
+		variant: {
+			table: {
+				type: {
+					summary: STRING_UNION_SUMMARY,
+					detail: BUTTON_VARIANTS.join(UNION_SEPARATOR),
+				},
+			},
+			control: 'select',
+			options: BUTTON_VARIANTS,
+		},
+	},
 }
 ```
 
@@ -81,33 +84,33 @@ For compound components, keep root props real and prefix only child-part story a
 
 ```ts
 type MenuStoryArgs = MenuProps & {
-    itemDisabled: MenuItemProps['disabled']
-    triggerDisabled: MenuTriggerProps['disabled']
+	itemDisabled: MenuItemProps['disabled']
+	triggerDisabled: MenuTriggerProps['disabled']
 }
 
 const meta = {
-    args: {
-        disabled: false,
-        itemDisabled: false,
-        triggerDisabled: false,
-    },
-    argTypes: {
-        disabled: {
-            control: 'boolean',
-            description: 'Disables the whole menu',
-            table: {defaultValue: {summary: 'false'}},
-        },
-        itemDisabled: {
-            control: 'boolean',
-            description: 'Applies to all items in this story',
-            table: {defaultValue: {summary: 'false'}},
-        },
-        triggerDisabled: {
-            control: 'boolean',
-            description: 'Disables only the trigger',
-            table: {defaultValue: {summary: 'false'}},
-        },
-    },
+	args: {
+		disabled: false,
+		itemDisabled: false,
+		triggerDisabled: false,
+	},
+	argTypes: {
+		disabled: {
+			control: 'boolean',
+			description: 'Disables the whole menu',
+			table: { defaultValue: { summary: 'false' } },
+		},
+		itemDisabled: {
+			control: 'boolean',
+			description: 'Applies to all items in this story',
+			table: { defaultValue: { summary: 'false' } },
+		},
+		triggerDisabled: {
+			control: 'boolean',
+			description: 'Disables only the trigger',
+			table: { defaultValue: { summary: 'false' } },
+		},
+	},
 }
 ```
 
@@ -124,12 +127,12 @@ For Base UI finite string unions, mirror runtime values and validate them agains
 type SelectContentSide = NonNullable<SelectPrimitive.Positioner.Props['side']>
 
 const SELECT_CONTENT_SIDES = Object.freeze([
-    'top',
-    'bottom',
-    'left',
-    'right',
-    'inline-end',
-    'inline-start',
+	'top',
+	'bottom',
+	'left',
+	'right',
+	'inline-end',
+	'inline-start',
 ] as const satisfies readonly SelectContentSide[])
 ```
 
@@ -137,35 +140,34 @@ Use serializable string options plus `mapping` for story-only icon controls:
 
 ```ts
 const BUTTON_STORY_ICONS = {
-    Heart,
-    Trash2,
-    X,
+	Heart,
+	Trash2,
+	X,
 } as const
 
 type ButtonStoryIconName = keyof typeof BUTTON_STORY_ICONS
 
 const BUTTON_STORY_ICON_OPTIONS = Object.keys(
-    BUTTON_STORY_ICONS,
+	BUTTON_STORY_ICONS,
 ) as ButtonStoryIconName[]
 
-type ButtonStoryIcon =
-    (typeof BUTTON_STORY_ICONS)[ButtonStoryIconName]
+type ButtonStoryIcon = (typeof BUTTON_STORY_ICONS)[ButtonStoryIconName]
 
 const meta = {
-    argTypes: {
-        Icon: {
-            description: 'Story-only icon picker (this is not a Button prop!)',
-            table: {
-                type: {
-                    summary: 'component union',
-                    detail: BUTTON_STORY_ICON_OPTIONS.join(UNION_SEPARATOR),
-                },
-            },
-            control: 'select',
-            options: BUTTON_STORY_ICON_OPTIONS,
-            mapping: BUTTON_STORY_ICONS,
-        },
-    },
+	argTypes: {
+		Icon: {
+			description: 'Story-only icon picker (this is not a Button prop!)',
+			table: {
+				type: {
+					summary: 'component union',
+					detail: BUTTON_STORY_ICON_OPTIONS.join(UNION_SEPARATOR),
+				},
+			},
+			control: 'select',
+			options: BUTTON_STORY_ICON_OPTIONS,
+			mapping: BUTTON_STORY_ICONS,
+		},
+	},
 }
 ```
 
@@ -174,23 +176,23 @@ const meta = {
 Spread shared args before pinned comparison props:
 
 ```tsx
-render: ({Icon: _Icon, ...restArgs}) => {
-    return (
-        <ButtonPreviewRow className={'items-center'}>
-            <Button {...restArgs} size={'xs'}/>
-            <Button {...restArgs} size={'sm'}/>
-            <Button {...restArgs} size={'default'}/>
-            <Button {...restArgs} size={'lg'}/>
-        </ButtonPreviewRow>
-    )
+render: ({ Icon: _Icon, ...restArgs }) => {
+	return (
+		<ButtonPreviewRow className={'items-center'}>
+			<Button {...restArgs} size={'xs'} />
+			<Button {...restArgs} size={'sm'} />
+			<Button {...restArgs} size={'default'} />
+			<Button {...restArgs} size={'lg'} />
+		</ButtonPreviewRow>
+	)
 }
 ```
 
 Keep story helper styling modest and token-aware:
 
 ```tsx
-function ButtonPreviewRow({className, ...restProps}: ComponentProps<'div'>) {
-    return <div className={mcn('flex gap-5', className)} {...restProps} />
+function ButtonPreviewRow({ className, ...restProps }: ComponentProps<'div'>) {
+	return <div className={mcn('flex gap-5', className)} {...restProps} />
 }
 ```
 

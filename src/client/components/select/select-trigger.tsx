@@ -22,7 +22,7 @@ function SelectTrigger({
 				className,
 				'flex w-fit items-center justify-between',
 				'gap-1.5 py-2 ps-2.5 pe-2',
-				'cursor-pointer select-none whitespace-nowrap text-sm',
+				'cursor-pointer text-sm whitespace-nowrap select-none',
 				'rounded-nui-lg border border-nui-input outline-none',
 				'bg-transparent transition-colors',
 				'focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50',
@@ -30,10 +30,10 @@ function SelectTrigger({
 				'aria-invalid:border-nui-destructive aria-invalid:ring-3 aria-invalid:ring-nui-destructive/20',
 				'data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-nui-md),10px)]',
 				'data-placeholder:text-nui-muted-foreground',
-				'dark:bg-nui-input/30 dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40 dark:hover:bg-nui-input/50',
+				'dark:bg-nui-input/30 dark:hover:bg-nui-input/50 dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40',
 				'*:data-[slot=select-value]:line-clamp-1',
 				'*:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
-				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 			)}
 			data-size={size}
 			data-slot={'select-trigger'}

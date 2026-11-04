@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Add the Drawer Storybook story and revisit its decomposition
 

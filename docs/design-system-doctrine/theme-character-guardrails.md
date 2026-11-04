@@ -90,4 +90,3 @@ When reviewing a component against this doctrine, ask:
 6. Does hover reveal interactivity without changing the component's semantic role?
 7. Does dark mode feel like Night Emerald, not merely inverted daylight?
 8. Did we solve the problem with existing semantic tokens before inventing a new one?
-

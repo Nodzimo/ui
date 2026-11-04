@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Reconcile contextual links with the canonical NUI hyperlink presentation
 

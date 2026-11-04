@@ -163,4 +163,3 @@ text color should be softened.
 
 Do not add `primary-hover`, `ghost-hover`, or `link-active` when a semantic color plus `20`, `50`, or `80` expresses the
 treatment.
-

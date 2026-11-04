@@ -45,7 +45,7 @@ function FieldError({
 
 	return (
 		<div
-			className={mcn('font-normal text-nui-destructive text-sm', className)}
+			className={mcn('text-sm font-normal text-nui-destructive', className)}
 			data-slot={'field-error'}
 			role={'alert'}
 			{...restProps}

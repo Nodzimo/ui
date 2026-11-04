@@ -1,4 +1,5 @@
 ---
+
 name: dependency-update-reviewer
 description: Review available or already-installed package dependency updates. Use when Codex is asked to run or interpret npm/Bun outdated results, decide whether packages should be updated, inspect package.json/lockfile update diffs, research official release notes, changelogs, GitHub PRs, migrations, or breaking changes, compare them to local React/Vite UI-kit usage, and report whether code/config/peer dependency changes or verification steps are needed.
 ---
@@ -43,82 +44,82 @@ Start by deciding which mode applies:
 ## Pre-Update Workflow
 
 1. Inspect working tree and available candidates.
-    - Run `git status --short`.
-    - For this project, run `bun run deps:outdated` or `bun outdated`.
-    - Treat outdated output as a candidate list, not as a lockfile truth. Confirm exact latest/current versions from npm
-      metadata or official release pages when risk matters.
+   - Run `git status --short`.
+   - For this project, run `bun run deps:outdated` or `bun outdated`.
+   - Treat outdated output as a candidate list, not as a lockfile truth. Confirm exact latest/current versions from npm
+     metadata or official release pages when risk matters.
 
 2. Select review scope.
-    - Include `dependencies`, `peerDependencies`, and `devDependencies`.
-    - Prioritize consumer-facing runtime dependencies, peer dependency ranges, Vite/Rolldown, TypeScript/declaration
-      generation, React Compiler, Tailwind CSS, Storybook, Vitest/Playwright, Biome, and dependency graph tooling.
-    - For large update sets, group low-risk patch updates and spend research time on high-risk packages first.
+   - Include `dependencies`, `peerDependencies`, and `devDependencies`.
+   - Prioritize consumer-facing runtime dependencies, peer dependency ranges, Vite/Rolldown, TypeScript/declaration
+     generation, React Compiler, Tailwind CSS, Storybook, Vitest/Playwright, Biome, and dependency graph tooling.
+   - For large update sets, group low-risk patch updates and spend research time on high-risk packages first.
 
 3. Research upstream and local usage using the shared research workflow below.
 
 4. Report an update plan.
-    - Say which packages are safe to update together.
-    - Say which packages should be updated separately.
-    - Say which packages should wait or need migration work first.
-    - Say whether a peer dependency range change is appropriate or whether only the local dev dependency should move.
-    - Recommend checks to run after the update.
+   - Say which packages are safe to update together.
+   - Say which packages should be updated separately.
+   - Say which packages should wait or need migration work first.
+   - Say whether a peer dependency range change is appropriate or whether only the local dev dependency should move.
+   - Recommend checks to run after the update.
 
 ## Post-Update Workflow
 
 1. Inspect exact local update scope.
-    - Run `git status --short`.
-    - Run `git diff -- package.json bun.lock package-lock.json pnpm-lock.yaml yarn.lock`.
-    - If useful, run `python .agents/skills/dependency-update-reviewer/scripts/changed_dependencies.py`.
-    - Identify each changed direct dependency, peer dependency, and version pair.
+   - Run `git status --short`.
+   - Run `git diff -- package.json bun.lock package-lock.json pnpm-lock.yaml yarn.lock`.
+   - If useful, run `python .agents/skills/dependency-update-reviewer/scripts/changed_dependencies.py`.
+   - Identify each changed direct dependency, peer dependency, and version pair.
 
 2. Research upstream and local usage using the shared research workflow below.
 
 3. Report commit readiness.
-    - Say whether the existing dependency diff is reasonable to commit.
-    - Name required local code/config/package contract changes, if any.
-    - Recommend checks to run before commit, publishing, or consumer testing.
-    - For Biome updates, verify whether `biome.json` changed with the dependency update. If it did not, run the local
-      migration script when available, or recommend `biome migrate --write` before treating the update as complete.
+   - Say whether the existing dependency diff is reasonable to commit.
+   - Name required local code/config/package contract changes, if any.
+   - Recommend checks to run before commit, publishing, or consumer testing.
+   - For Biome updates, verify whether `biome.json` changed with the dependency update. If it did not, run the local
+     migration script when available, or recommend `biome migrate --write` before treating the update as complete.
 
 ## Shared Research Workflow
 
 1. Classify each update.
-    - Use SemVer terms exactly: `major.minor.patch`.
-    - `major`: first number changed.
-    - `minor`: middle number changed.
-    - `patch`: last number changed.
-    - Treat `latest`, prereleases, canaries, date versions, `0.x` packages, and non-SemVer ranges as higher risk until
-      verified from official sources.
-    - For `peerDependencies`, classify both the installed dev version and the published consumer range.
+   - Use SemVer terms exactly: `major.minor.patch`.
+   - `major`: first number changed.
+   - `minor`: middle number changed.
+   - `patch`: last number changed.
+   - Treat `latest`, prereleases, canaries, date versions, `0.x` packages, and non-SemVer ranges as higher risk until
+     verified from official sources.
+   - For `peerDependencies`, classify both the installed dev version and the published consumer range.
 
 2. Research official upstream sources.
-    - Prefer the package's official GitHub releases, changelog, migration guide, docs, and linked PRs.
-    - Read `references/dependency-sources.md` for known official sources and project-specific review focus.
-    - If the reference has no entry or looks stale, verify via npm package metadata and official docs before using
-      search results.
-    - For current release notes, changelogs, dates, and PR contents, browse the web and cite sources in the answer.
+   - Prefer the package's official GitHub releases, changelog, migration guide, docs, and linked PRs.
+   - Read `references/dependency-sources.md` for known official sources and project-specific review focus.
+   - If the reference has no entry or looks stale, verify via npm package metadata and official docs before using
+     search results.
+   - For current release notes, changelogs, dates, and PR contents, browse the web and cite sources in the answer.
 
 3. Check local usage.
-    - Search with `rg` for imports, config keys, CLI usage, generated files, package exports, peer ranges, and
-      package-specific APIs.
-    - Check source and tooling surfaces: `src`, `.storybook`, `scripts`, `vite.config.ts`, `package.json`, TypeScript
-      configs, Biome config, Dependency Cruiser config, and Storybook/Vitest config files.
-    - For package/build tooling updates, inspect the public package contract: `exports`, `files`, `peerDependencies`,
-      Vite externals, declaration output, CSS build, and package tarball behavior.
+   - Search with `rg` for imports, config keys, CLI usage, generated files, package exports, peer ranges, and
+     package-specific APIs.
+   - Check source and tooling surfaces: `src`, `.storybook`, `scripts`, `vite.config.ts`, `package.json`, TypeScript
+     configs, Biome config, Dependency Cruiser config, and Storybook/Vitest config files.
+   - For package/build tooling updates, inspect the public package contract: `exports`, `files`, `peerDependencies`,
+     Vite externals, declaration output, CSS build, and package tarball behavior.
 
 4. Decide impact.
-    - Mark each dependency as one of:
-        - `No action`: upstream changes do not touch local usage or published contract.
-        - `Watch`: likely safe, but release notes mention nearby behavior or weakly-covered paths.
-        - `Action needed`: local code/config/package metadata should change.
-        - `Blocked`: cannot decide without a failing check, missing source, or user choice.
-    - Name the exact local files or commands involved.
+   - Mark each dependency as one of:
+     - `No action`: upstream changes do not touch local usage or published contract.
+     - `Watch`: likely safe, but release notes mention nearby behavior or weakly-covered paths.
+     - `Action needed`: local code/config/package metadata should change.
+     - `Blocked`: cannot decide without a failing check, missing source, or user choice.
+   - Name the exact local files or commands involved.
 
 5. Recommend verification.
-    - Prefer the smallest relevant checks.
-    - Common checks here are `bun run build:ts`, `bun run check:lint`, `bun run check:deps`, `bun run project:audit`,
-      `bun run build:all`, `bun run storybook:build`, and `bun run project:verify`.
-    - Recommend `bun run project:verify` before publishing, tarball consumer testing, or broad build/package updates.
+   - Prefer the smallest relevant checks.
+   - Common checks here are `bun run build:ts`, `bun run check:lint`, `bun run check:deps`, `bun run project:audit`,
+     `bun run build:all`, `bun run storybook:build`, and `bun run project:verify`.
+   - Recommend `bun run project:verify` before publishing, tarball consumer testing, or broad build/package updates.
 
 ## Report Format
 

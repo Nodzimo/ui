@@ -63,7 +63,7 @@ function AlertDialogFooter({
 		<div
 			className={mcn(
 				'-mx-4 -mb-4 flex flex-col-reverse gap-2 p-4',
-				'rounded-b-nui-xl border-nui-border border-t',
+				'rounded-b-nui-xl border-t border-nui-border',
 				'bg-nui-muted/50',
 				'group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2',
 				'sm:flex-row sm:justify-end',
@@ -101,7 +101,7 @@ function AlertDialogTitle({ className, ...restProps }: AlertDialogTitleProps) {
 		<AlertDialogPrimitive.Title
 			className={ccn(
 				className,
-				'font-medium font-nui-heading text-base',
+				'font-nui-heading text-base font-medium',
 				'sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2',
 			)}
 			data-slot={'alert-dialog-title'}
@@ -120,7 +120,7 @@ function AlertDialogDescription({
 		<AlertDialogPrimitive.Description
 			className={ccn(
 				className,
-				'text-balance text-nui-muted-foreground text-sm',
+				'text-sm text-balance text-nui-muted-foreground',
 				'md:text-pretty',
 				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:outline-nui-ring/50 *:[a]:hover:text-nui-foreground',
 			)}

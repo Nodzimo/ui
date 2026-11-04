@@ -250,4 +250,3 @@ than replacing only `primary`.
 
 The real theme also includes `card`, `popover`, `accent`, `ring`, `chart-*`, and `sidebar-*`. These must be adapted with
 the same doctrine, not left as unrelated defaults.
-

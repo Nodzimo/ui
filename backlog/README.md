@@ -45,8 +45,8 @@ Status is the only metadata required for every record:
 
 ```markdown
 ---
-status: ready
----
+
+## status: ready
 
 # Describe the desired outcome
 

@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Audit Biome rule adoption
 
@@ -37,4 +37,3 @@ against the repository. Start with `noInvalidPropertyInitValue` on `src/tailwind
 - [Biome policy](../docs/agent-operating-charter/biome-policy.md)
 - [React Compiler boundary](../docs/agent-operating-charter/react-compiler-boundary.md)
 - [Biome 2.5.8 release](https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.5.8)
-

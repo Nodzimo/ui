@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Evaluate Storybook MCP integration
 

@@ -152,7 +152,7 @@ cleanup. Use the full project procedure in
 `docs/agent-operating-charter/tailwind-shadcn-extensions-decision.md#registry-marker-transformation-pipeline`.
 
 | Marker family                                | NUI action                                                              |
-|----------------------------------------------|-------------------------------------------------------------------------|
+| -------------------------------------------- | ----------------------------------------------------------------------- |
 | `cn-rtl-flip`                                | Replace with `rtl:rotate-180` at an inline-directional icon usage site. |
 | `cn-font-heading`                            | Replace with `font-nui-heading`.                                        |
 | `cn-menu-target`, `cn-menu-translucent`      | Resolve only for the selected, tested menu configuration.               |

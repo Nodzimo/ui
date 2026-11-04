@@ -5,7 +5,7 @@
 NUI separates component-style delivery from two optional foundation scopes:
 
 | Mode                 | Consumer choice                                       | Responsibility                                                                       |
-|----------------------|-------------------------------------------------------|--------------------------------------------------------------------------------------|
+| -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Ready components     | Select ready-built CSS or common Tailwind compilation | Components own required defaults and preserve contextual inheritance.                |
 | Scoped foundations   | Add selected `nui-*` foundation classes               | Apply defaults to chosen elements or DOM subtrees, including consumer-authored HTML. |
 | Document foundations | Also import `@nodzimo/ui/globals.css`                 | Apply the foundation rules across the document without ancestor classes.             |

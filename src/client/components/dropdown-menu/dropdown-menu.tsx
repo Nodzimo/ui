@@ -60,7 +60,7 @@ function DropdownMenuLabel({
 		<MenuPrimitive.GroupLabel
 			className={ccn(
 				className,
-				'px-1.5 py-1 font-medium text-nui-muted-foreground text-xs data-inset:ps-7',
+				'px-1.5 py-1 text-xs font-medium text-nui-muted-foreground data-inset:ps-7',
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-label'}
@@ -93,7 +93,7 @@ function DropdownMenuShortcut({
 	return (
 		<span
 			className={mcn(
-				'ms-auto text-nui-muted-foreground text-xs tracking-widest group-focus/dropdown-menu-item:text-nui-accent-foreground',
+				'ms-auto text-xs tracking-widest text-nui-muted-foreground group-focus/dropdown-menu-item:text-nui-accent-foreground',
 				className,
 			)}
 			data-slot={'dropdown-menu-shortcut'}

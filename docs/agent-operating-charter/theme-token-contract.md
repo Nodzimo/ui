@@ -25,11 +25,11 @@ For CSS entrypoint and source-detection rules, see [Tailwind And Styles](tailwin
 - Dark mode overrides should redefine the same `--nui-*` raw variables under `.dark`; do not create separate
   `*-dark` token names.
 - Both component-style modes supply broad foundations through opt-in classes, not unscoped `body` or `*` rules:
-    - `.nui-boundaries *` applies `border-nui-border` and `outline-nui-ring/50` to descendant element boundaries.
-    - `.nui-surface` applies `bg-nui-background` and `text-nui-foreground` to the element it is placed on.
-    - `.nui-interactive` restores pointer cursors for enabled `button` and `[role="button"]` descendants.
-    - `.nui-links` applies the canonical NUI link recipe to descendant `a:any-link` elements.
-    - `.nui-link` applies the same recipe to one element, including Button's `link` variant.
+  - `.nui-boundaries *` applies `border-nui-border` and `outline-nui-ring/50` to descendant element boundaries.
+  - `.nui-surface` applies `bg-nui-background` and `text-nui-foreground` to the element it is placed on.
+  - `.nui-interactive` restores pointer cursors for enabled `button` and `[role="button"]` descendants.
+  - `.nui-links` applies the canonical NUI link recipe to descendant `a:any-link` elements.
+  - `.nui-link` applies the same recipe to one element, including Button's `link` variant.
 - Consumers that want the full NUI foundation can add `nui-boundaries`, `nui-surface`, `nui-interactive`, and
   `nui-links` at the app root. Consumers can also apply only the specific foundation classes they want or scope them to
   a subtree. Descendant scopes follow DOM ancestry, so a wrapper inside the application does not cover portals mounted
@@ -51,26 +51,26 @@ For the distinction between required component styles and intentional inheritanc
 ### Semantic Roles
 
 - Theme token meanings follow the shadcn semantic token convention:
-    - `background` / `foreground`: default app background and text, page shell, sections, and default text.
-    - `card` / `card-foreground`: elevated surfaces such as cards, dashboard panels, and settings panels.
-    - `popover` / `popover-foreground`: floating surfaces such as popovers, dropdown menus, context menus, and overlays.
-    - `primary` / `primary-foreground`: high-emphasis actions and brand surfaces such as default buttons, selected
-      states, badges, and active accents.
-    - `secondary` / `secondary-foreground`: lower-emphasis filled actions and supporting surfaces.
-    - `muted` / `muted-foreground`: subtle surfaces and lower-emphasis content such as descriptions, placeholders, empty
-      states, helper text, and subdued surfaces.
-    - `accent` / `accent-foreground`: interactive hover, focus, active, selected, and highlighted surfaces such as ghost
-      buttons, menu highlights, hovered rows, and selected items.
-    - `destructive`: destructive actions and error emphasis such as destructive buttons, invalid states, and destructive
-      menu items.
-    - `border`: default borders, separators, table dividers, card borders, menus, and layout dividers.
-    - `input`: form-control borders and input surface treatment for input, textarea, select, and outline-style controls.
-    - `ring`: focus rings and outlines for buttons, inputs, checkboxes, menus, and focusable controls.
-    - `chart-1` through `chart-5`: default chart palette.
-    - `sidebar` tokens: sidebar-specific surfaces, foregrounds, active/high-emphasis items, hover/selected states,
-      borders, and rings.
-    - `font-heading`: optional heading typography for component titles and other intentional heading roles.
-    - `radius`: the base corner-radius scale for cards, inputs, buttons, popovers, and derived `radius-nui-*` tokens.
+  - `background` / `foreground`: default app background and text, page shell, sections, and default text.
+  - `card` / `card-foreground`: elevated surfaces such as cards, dashboard panels, and settings panels.
+  - `popover` / `popover-foreground`: floating surfaces such as popovers, dropdown menus, context menus, and overlays.
+  - `primary` / `primary-foreground`: high-emphasis actions and brand surfaces such as default buttons, selected
+    states, badges, and active accents.
+  - `secondary` / `secondary-foreground`: lower-emphasis filled actions and supporting surfaces.
+  - `muted` / `muted-foreground`: subtle surfaces and lower-emphasis content such as descriptions, placeholders, empty
+    states, helper text, and subdued surfaces.
+  - `accent` / `accent-foreground`: interactive hover, focus, active, selected, and highlighted surfaces such as ghost
+    buttons, menu highlights, hovered rows, and selected items.
+  - `destructive`: destructive actions and error emphasis such as destructive buttons, invalid states, and destructive
+    menu items.
+  - `border`: default borders, separators, table dividers, card borders, menus, and layout dividers.
+  - `input`: form-control borders and input surface treatment for input, textarea, select, and outline-style controls.
+  - `ring`: focus rings and outlines for buttons, inputs, checkboxes, menus, and focusable controls.
+  - `chart-1` through `chart-5`: default chart palette.
+  - `sidebar` tokens: sidebar-specific surfaces, foregrounds, active/high-emphasis items, hover/selected states,
+    borders, and rings.
+  - `font-heading`: optional heading typography for component titles and other intentional heading roles.
+  - `radius`: the base corner-radius scale for cards, inputs, buttons, popovers, and derived `radius-nui-*` tokens.
 - The radius scale follows shadcn's model: `radius-nui-lg` is the base value from `--nui-radius`, smaller radii scale
   down from it, larger radii scale up from it, and changing `--nui-radius` updates the whole radius scale.
 

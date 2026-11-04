@@ -11,9 +11,9 @@
 ### Rest Naming
 
 - When destructuring an object and collecting the remaining properties, name the remainder by role:
-    - component props: `restProps`.
-    - function or story args: `restArgs`.
-    - route, query, or config params: `restParams`.
+  - component props: `restProps`.
+  - function or story args: `restArgs`.
+  - route, query, or config params: `restParams`.
 - Use `props`, `args`, or `params` only when the value is a whole input object, not a destructured remainder.
 
 ### Type And Interface

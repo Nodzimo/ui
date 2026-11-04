@@ -89,7 +89,7 @@ const meta = {
 						</DialogDescription>
 					</DialogHeader>
 					<div
-						className={'no-scrollbar -mx-4 max-h-[50vh] overflow-y-auto px-4'}
+						className={'-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4'}
 					>
 						{Array.from({ length: 10 }).map((_, index) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: Static story content never reorders

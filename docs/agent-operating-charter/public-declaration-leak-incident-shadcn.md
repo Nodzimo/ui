@@ -70,7 +70,7 @@ The controlled investigation emitted declarations and invoked the installed API 
 components and types were identical; only internal declaration import specifiers changed.
 
 | Observation                                  | Unconverted internal imports | Relative declaration references |
-|----------------------------------------------|------------------------------|---------------------------------|
+| -------------------------------------------- | ---------------------------- | ------------------------------- |
 | Project source files in declaration analysis | 10                           | 0                               |
 | Private duplicate ButtonProps                | Present                      | Absent                          |
 | Executable cva call                          | Present                      | Absent                          |

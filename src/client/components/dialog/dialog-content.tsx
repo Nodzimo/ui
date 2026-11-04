@@ -17,7 +17,7 @@ function DialogOverlay({ className, ...restProps }: DialogOverlayProps) {
 			className={ccn(
 				className,
 				'fixed inset-0 isolate z-50 bg-black/10 duration-100',
-				'data-open:fade-in-0 data-closed:fade-out-0 data-closed:animate-out data-open:animate-in',
+				'data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
 				'supports-backdrop-filter:backdrop-blur-xs',
 			)}
 			data-slot={'dialog-overlay'}
@@ -43,9 +43,9 @@ function DialogContent({
 				className={ccn(
 					className,
 					'fixed inset-s-1/2 top-1/2 z-50 grid w-full max-w-[calc(100%-2rem)]',
-					'-translate-x-1/2 -translate-y-1/2 gap-4 p-4',
-					'rounded-nui-xl bg-nui-popover text-nui-popover-foreground text-sm outline-none ring-1 ring-nui-foreground/10',
-					'data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:animate-out data-open:animate-in',
+					'-translate-1/2 gap-4 p-4',
+					'rounded-nui-xl bg-nui-popover text-sm text-nui-popover-foreground ring-1 ring-nui-foreground/10 outline-none',
+					'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
 					'duration-100 sm:max-w-sm',
 				)}
 				data-slot={'dialog-content'}

@@ -1,4 +1,5 @@
 ---
+
 name: tailwind-class-formatter
 description: Format long Tailwind class lists in Nodzimo UI React/TSX components into readable grouped chunks without changing visual behavior. Use when Codex is asked to clean up horizontal Tailwind className strings, split long mcn/cn/className/CVA class lists, make copied shadcn/Tailwind component styles readable, or apply the project's class grouping convention in a dedicated pass before or after token adaptation.
 ---

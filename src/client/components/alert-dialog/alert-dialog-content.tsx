@@ -22,7 +22,7 @@ function AlertDialogOverlay({
 				'fixed inset-0 isolate z-50',
 				'bg-black/10',
 				'data-open:fade-in-0 data-closed:fade-out-0',
-				'data-closed:animate-out data-open:animate-in',
+				'data-open:animate-in data-closed:animate-out',
 				'duration-100 supports-backdrop-filter:backdrop-blur-xs',
 			)}
 			data-slot={'alert-dialog-overlay'}
@@ -51,11 +51,11 @@ function AlertDialogContent({
 				className={ccn(
 					className,
 					'group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full',
-					'-translate-x-1/2 -translate-y-1/2 gap-4 p-4',
-					'rounded-nui-xl outline-none ring-1 ring-nui-foreground/10',
+					'-translate-1/2 gap-4 p-4',
+					'rounded-nui-xl ring-1 ring-nui-foreground/10 outline-none',
 					'bg-nui-popover text-nui-popover-foreground',
 					'data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95',
-					'data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in',
+					'data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-open:animate-in data-closed:animate-out',
 					'duration-100 data-[size=default]:sm:max-w-sm',
 				)}
 				data-size={size}

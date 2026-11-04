@@ -51,8 +51,15 @@ The affected Storybook version turned Markdown headings into heading elements wi
 
 ```html
 <h2 id="core-position" class="css-wzniqs">
-    <a aria-hidden="true" href="#core-position" tabindex="-1" target="_self" class="css-1ofkq6d">...</a>
-    Core Position
+	<a
+		aria-hidden="true"
+		href="#core-position"
+		tabindex="-1"
+		target="_self"
+		class="css-1ofkq6d"
+		>...</a
+	>
+	Core Position
 </h2>
 ```
 

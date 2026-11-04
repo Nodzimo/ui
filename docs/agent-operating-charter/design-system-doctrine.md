@@ -23,10 +23,10 @@ For token implementation rules, see [Theme Token Contract](theme-token-contract.
 ### Theme Direction
 
 - Treat light and dark themes as two intentional expressions of the same brand, not as a technical inversion:
-    - Light theme: `Living Emerald`, internally nicknamed `Liverald`, with natural, confident, trustworthy,
-      growth-oriented emerald energy.
-    - Dark theme: `Night Emerald`, internally nicknamed `Nimerald`, with neon emerald, Tokyo-night, electric, technical,
-      youthfully sharp energy.
+  - Light theme: `Living Emerald`, internally nicknamed `Liverald`, with natural, confident, trustworthy,
+    growth-oriented emerald energy.
+  - Dark theme: `Night Emerald`, internally nicknamed `Nimerald`, with neon emerald, Tokyo-night, electric, technical,
+    youthfully sharp energy.
 - Neutral base colors also follow this split: use an Olive-derived neutral base for light theme and a Stone-derived
   neutral base for dark theme. Olive supports the organic light direction; Stone avoids the heavy/military feel olive
   can take on in dark mode.
@@ -59,14 +59,14 @@ For token implementation rules, see [Theme Token Contract](theme-token-contract.
 ### Brand And Intensity
 
 - Current primary direction:
-    - Light primary: `Living Emerald`, internally nicknamed `Liverald`, `oklch(0.55 0.19 151)` with light foreground.
-    - Dark primary: `Night Emerald`, internally nicknamed `Nimerald`, `oklch(0.82 0.26 145)` with dark foreground.
+  - Light primary: `Living Emerald`, internally nicknamed `Liverald`, `oklch(0.55 0.19 151)` with light foreground.
+  - Dark primary: `Night Emerald`, internally nicknamed `Nimerald`, `oklch(0.82 0.26 145)` with dark foreground.
 - Use the paired brand line: `Living Emerald` is the brand in daylight; `Night Emerald` is the brand after dark. Design
   mantra: "In the day, it feels alive. At night, it glows."
 - Use the NUI intensity rhythm as a naming/review convention for recurring color and opacity modifiers:
-    - `subtle = 20`, written as Tailwind slash opacity such as `bg-nui-destructive/20`.
-    - `half = 50`, written as slash opacity such as `hover:bg-nui-input/50`.
-    - `strong = 80`, written as slash opacity such as `hover:bg-nui-primary/80`.
+  - `subtle = 20`, written as Tailwind slash opacity such as `bg-nui-destructive/20`.
+  - `half = 50`, written as slash opacity such as `hover:bg-nui-input/50`.
+  - `strong = 80`, written as slash opacity such as `hover:bg-nui-primary/80`.
 - Intensity rhythm names describe strength, not events. Do not introduce `hover`, `active`, or `pressed` tokens when a
   semantic color plus `/20`, `/50`, or `/80` expresses the treatment. Do not create CSS variables for these values
   unless Tailwind gains a clean named opacity API or repeated real usage proves a better implementation.
@@ -74,28 +74,28 @@ For token implementation rules, see [Theme Token Contract](theme-token-contract.
 ### Button Hierarchy
 
 - Button variants are semantic hierarchy, not random visual costumes:
-    - `primary`: brand speaks loudly; main action.
-    - `secondary`: brand speaks quietly; lower-emphasis filled action.
-    - `outline`: structural action; ordinary text, visible system border, subtle branded hover.
-    - `ghost`: quiet dense-UI action; ordinary text at rest, subtle hover surface.
-    - `link`: branded text signal; underlined by default.
-    - `destructive`: dangerous action; danger overrides brand.
+  - `primary`: brand speaks loudly; main action.
+  - `secondary`: brand speaks quietly; lower-emphasis filled action.
+  - `outline`: structural action; ordinary text, visible system border, subtle branded hover.
+  - `ghost`: quiet dense-UI action; ordinary text at rest, subtle hover surface.
+  - `link`: branded text signal; underlined by default.
+  - `destructive`: dangerous action; danger overrides brand.
 - Preserve the token action hierarchy:
-    - `primary` is the persistent main action surface.
-    - `secondary` is the persistent secondary action surface and should be a softened brand-derived action color.
-    - `accent` is the interaction feedback layer for hover, selected, highlighted, active local items, and may be shared
-      by `ghost:hover` and `outline:hover`.
-    - `ring` is a temporary focus signal and may be vivid/brand-derived because it appears only to communicate focus.
-    - `muted`, `border`, and `input` are passive/structural tokens, not brand action tokens.
+  - `primary` is the persistent main action surface.
+  - `secondary` is the persistent secondary action surface and should be a softened brand-derived action color.
+  - `accent` is the interaction feedback layer for hover, selected, highlighted, active local items, and may be shared
+    by `ghost:hover` and `outline:hover`.
+  - `ring` is a temporary focus signal and may be vivid/brand-derived because it appears only to communicate focus.
+  - `muted`, `border`, and `input` are passive/structural tokens, not brand action tokens.
 - Do not use `muted` as an interaction layer. If `ghost` or `outline` needs hover feedback, prefer `accent`; if a
   variant needs a persistent secondary action surface, use `secondary`.
 - Choose button variants by action mass:
-    - `primary` is the task's main commitment.
-    - `secondary` is an important action that participates in the current task and deserves a persistent filled surface.
-    - `outline` is an available structural/lower-commitment action that needs button shape but not filled-surface
-      weight.
-    - `ghost` is a local tool action that needs a hit area but no permanent form. Ask whether the action deserves
-      surface, shape, or only a quiet hit area.
+  - `primary` is the task's main commitment.
+  - `secondary` is an important action that participates in the current task and deserves a persistent filled surface.
+  - `outline` is an available structural/lower-commitment action that needs button shape but not filled-surface
+    weight.
+  - `ghost` is a local tool action that needs a hit area but no permanent form. Ask whether the action deserves
+    surface, shape, or only a quiet hit area.
 - Use these hierarchy review lines when judging button color and emphasis: if the user cannot tell where the action is,
   the design has failed; hierarchy is more important than love for the brand color.
 - Use `ghost` for dense local tools such as table row actions, card header controls, dialog/sheet close `X` buttons,

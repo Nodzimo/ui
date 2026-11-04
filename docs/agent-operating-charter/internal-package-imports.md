@@ -4,12 +4,12 @@
 
 - Use `package.json#imports` for internal source imports, not Vite-only `@/*` aliases.
 - Keep the internal import map aligned with the barrel architecture:
-    - `#lib` -> `src/lib/index.ts`
-    - `#lib/*` -> `src/lib/*/index.ts`
-    - `#core` -> `src/core/index.ts`
-    - `#core/*` -> `src/core/*/index.ts`
-    - `#client` -> `src/client/index.ts`
-    - `#client/*` -> `src/client/*/index.ts`
+  - `#lib` -> `src/lib/index.ts`
+  - `#lib/*` -> `src/lib/*/index.ts`
+  - `#core` -> `src/core/index.ts`
+  - `#core/*` -> `src/core/*/index.ts`
+  - `#client` -> `src/client/index.ts`
+  - `#client/*` -> `src/client/*/index.ts`
 
 ### Preferred Paths
 

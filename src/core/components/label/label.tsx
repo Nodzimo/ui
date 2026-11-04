@@ -8,7 +8,7 @@ function Label({ className, ...restProps }: LabelProps) {
 		// biome-ignore lint/a11y/noLabelWithoutControl: Consumers associate the reusable label through children or htmlFor
 		<label
 			className={mcn(
-				'flex select-none items-center gap-2 font-medium text-sm leading-none',
+				'flex items-center gap-2 text-sm leading-none font-medium select-none',
 				'group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50',
 				'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
 				'peer-data-disabled:cursor-not-allowed peer-data-disabled:opacity-50',

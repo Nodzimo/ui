@@ -111,7 +111,7 @@ knows the NUI theme namespace.
 ### What Each Artifact Contains
 
 | Surface                                            | Read by                    | Contains                                                                                | Does not contain                                                       |
-|----------------------------------------------------|----------------------------|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| -------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `dist/styles.css`                                  | Browser                    | Compiled component utilities, raw token values, animations, opt-in foundation classes   | Preflight, every possible token utility                                |
 | `dist/globals.css`                                 | Browser                    | Optional document-wide foundation rules referencing runtime NUI tokens                  | Preflight, component CSS, runtime token definitions, compiler metadata |
 | `dist/tailwind.css` via `@nodzimo/ui/tailwind.css` | Consumer Tailwind compiler | Bundled library definitions, theme, extensions, animations, package source registration | Preflight, an independently generated component utility set            |

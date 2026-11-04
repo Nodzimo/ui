@@ -16,11 +16,11 @@
 - The release workflow is `.github/workflows/release.yml`.
 - It runs only when a tag matching `v*.*.*` is pushed.
 - The workflow has two jobs:
-    - `publish-package` builds the package and publishes it to GitHub Packages with Bun.
-    - `create-release` creates the GitHub Release only after `publish-package` succeeds.
+  - `publish-package` builds the package and publishes it to GitHub Packages with Bun.
+  - `create-release` creates the GitHub Release only after `publish-package` succeeds.
 - Keep job permissions scoped to the job that needs them:
-    - `publish-package` needs `contents: read` and `packages: write`.
-    - `create-release` needs `contents: write`.
+  - `publish-package` needs `contents: read` and `packages: write`.
+  - `create-release` needs `contents: write`.
 - Do not install Node merely for publishing. The workflow is Bun-based and authenticates registry publishing with
   `NPM_CONFIG_TOKEN: ${{ secrets.GITHUB_TOKEN }}`.
 

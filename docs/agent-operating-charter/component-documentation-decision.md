@@ -30,11 +30,11 @@ Vite's `?raw` import returns the file contents as a string. Add that value to th
 
 ```ts
 const parameters = {
-    docs: {
-        description: {
-            component: documentation,
-        },
-    },
+	docs: {
+		description: {
+			component: documentation,
+		},
+	},
 }
 ```
 
@@ -58,7 +58,7 @@ MDX can also read Markdown content; choosing a presentation format does not requ
 ## Artifact Boundaries
 
 | Surface                               | Documentation behavior                                                                              |
-|---------------------------------------|-----------------------------------------------------------------------------------------------------|
+| ------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Library JavaScript and private chunks | No documentation import through runtime entrypoints or barrels                                      |
 | Public declarations                   | Stories are excluded by `unplugin-dts`; Markdown code fences are not TypeScript source              |
 | Published package                     | Colocated guides under `src` are outside the package whitelist; `docs` remains separately published |
@@ -95,7 +95,7 @@ scan does not exclude it from Storybook's MDX loader or Storybook's own Tailwind
 An isolated source copy reproduced the failure with documentation-only classes `p-[12345px]` and `hover:m-[23456px]`:
 
 | Check                                                         | Result                                                                                      |
-|---------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Markdown or MDX inside the package scan without its exclusion | Both classes were emitted into library CSS                                                  |
 | Same source with documentation excluded                       | Neither class was emitted; CSS was byte-identical to the build without the probe            |
 | Full static Storybook build with a test MDX page inside `src` | The page was indexed, its content was bundled, and both styles were generated for Storybook |

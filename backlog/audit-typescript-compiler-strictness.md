@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Complete the audit of TypeScript compiler safeguards
 

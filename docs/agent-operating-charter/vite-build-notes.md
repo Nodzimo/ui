@@ -1,8 +1,8 @@
 ## Vite Build Notes
 
 - Library mode declares two JavaScript entries through `libraryEntries`:
-    - `ui: 'src/index'`
-    - `client: 'src/client'`
+  - `ui: 'src/index'`
+  - `client: 'src/client'`
 - Only `formats: ['es']` is needed for the modern target.
 - Keep native-loaded config imports explicit and standards-compliant: import JSON with `with { type: 'json' }`, and
   include `.ts` on local TypeScript config imports. This applies to Vite and Storybook build infrastructure, not to
@@ -12,10 +12,10 @@
   transpilation. Keep this modern-only contract unless a real consumer needs a lower target.
 - Keep React package ids external because React is a peer dependency and the client output may import React Compiler
   runtime:
-    - `react`
-    - `react-dom`
-    - `react/jsx-runtime`
-    - `react/compiler-runtime`
+  - `react`
+  - `react-dom`
+  - `react/jsx-runtime`
+  - `react/compiler-runtime`
 - The rest of the runtime externalization contract is derived from `package.json` `dependencies + peerDependencies`. Do
   not replace that derived matcher with a handwritten complete package list. See
   [Dependency Concepts](dependency-concepts.md).
@@ -43,20 +43,23 @@
 
 ```ts
 import dts from 'unplugin-dts/vite'
-import packageJson from './package.json' with {type: 'json'}
+import packageJson from './package.json' with { type: 'json' }
 
 const declarationPaths = Object.fromEntries<string[]>(
-    Object.entries(packageJson.imports).map(([specifier, target]) => [specifier, [target]]),
+	Object.entries(packageJson.imports).map(([specifier, target]) => [
+		specifier,
+		[target],
+	]),
 )
 
 dts({
-    bundleTypes: true,
-    compilerOptions: {
-        paths: declarationPaths,
-        rootDir: 'src',
-    },
-    exclude: '**/*.stories.*',
-    tsconfigPath: 'tsconfig.app.json',
+	bundleTypes: true,
+	compilerOptions: {
+		paths: declarationPaths,
+		rootDir: 'src',
+	},
+	exclude: '**/*.stories.*',
+	tsconfigPath: 'tsconfig.app.json',
 })
 ```
 

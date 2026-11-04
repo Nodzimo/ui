@@ -1,4 +1,5 @@
 ---
+
 name: document-work
 description: Document completed session work and reconcile durable repository knowledge before handoff or clearing the chat. Use when asked to document the work done in a session or preserve its important decisions.
 ---

@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Migrate the dependency-cruiser configuration to TypeScript
 

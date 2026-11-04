@@ -28,7 +28,7 @@ function RadioGroupItem({ className, ...restProps }: RadioGroupItemProps) {
 				'disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50',
 				'aria-invalid:border-nui-destructive aria-invalid:ring-3 aria-invalid:ring-nui-destructive/20 aria-invalid:aria-checked:border-nui-primary',
 				'data-checked:border-nui-primary data-checked:bg-nui-primary data-checked:text-nui-primary-foreground',
-				'dark:bg-nui-input/30 dark:data-checked:bg-nui-primary dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40',
+				'dark:bg-nui-input/30 dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40 dark:data-checked:bg-nui-primary',
 			)}
 			data-slot={'radio-group-item'}
 			{...restProps}
@@ -39,7 +39,7 @@ function RadioGroupItem({ className, ...restProps }: RadioGroupItemProps) {
 			>
 				<span
 					className={
-						'absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nui-primary-foreground'
+						'absolute top-1/2 left-1/2 size-2 -translate-1/2 rounded-full bg-nui-primary-foreground'
 					}
 				/>
 			</RadioPrimitive.Indicator>

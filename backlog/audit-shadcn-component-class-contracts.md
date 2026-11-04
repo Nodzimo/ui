@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Audit adapted component class contracts against shadcn
 

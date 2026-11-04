@@ -15,13 +15,13 @@ function Card({ className, size = 'default', ...restProps }: CardProps) {
 			className={mcn(
 				'group/card flex flex-col overflow-hidden',
 				'gap-(--nui-card-spacing) py-(--nui-card-spacing)',
-				'text-nui-card-foreground text-sm',
+				'text-sm text-nui-card-foreground',
 				'rounded-nui-xl ring-1 ring-nui-foreground/10',
 				'bg-nui-card',
 				'[--nui-card-spacing:--spacing(4)]',
 				'has-[>img:first-child]:pt-0',
 				'has-data-[slot=card-footer]:pb-0',
-				'data-[size=sm]:has-data-[slot=card-footer]:pb-0 data-[size=sm]:[--nui-card-spacing:--spacing(3)]',
+				'data-[size=sm]:[--nui-card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0',
 				'*:[img:first-child]:rounded-t-nui-xl *:[img:last-child]:rounded-b-nui-xl',
 				className,
 			)}
@@ -57,7 +57,7 @@ function CardTitle({ className, ...restProps }: CardTitleProps) {
 	return (
 		<div
 			className={mcn(
-				'font-medium font-nui-heading text-base leading-snug group-data-[size=sm]/card:text-sm',
+				'font-nui-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm',
 				className,
 			)}
 			data-slot={'card-title'}
@@ -71,7 +71,7 @@ type CardDescriptionProps = ComponentProps<'div'>
 function CardDescription({ className, ...restProps }: CardDescriptionProps) {
 	return (
 		<div
-			className={mcn('text-nui-muted-foreground text-sm', className)}
+			className={mcn('text-sm text-nui-muted-foreground', className)}
 			data-slot={'card-description'}
 			{...restProps}
 		/>
@@ -111,7 +111,7 @@ function CardFooter({ className, ...restProps }: CardFooterProps) {
 	return (
 		<div
 			className={mcn(
-				'flex items-center rounded-b-nui-xl border-nui-border border-t bg-nui-muted/50 p-(--nui-card-spacing)',
+				'flex items-center rounded-b-nui-xl border-t border-nui-border bg-nui-muted/50 p-(--nui-card-spacing)',
 				className,
 			)}
 			data-slot={'card-footer'}

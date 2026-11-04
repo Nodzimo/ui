@@ -20,8 +20,8 @@ The client entrypoint exports the common flat shape as reusable consumer types:
 
 ```ts
 type SelectOption<Value> = Readonly<{
-    label: ReactNode
-    value: Value
+	label: ReactNode
+	value: Value
 }>
 
 type SelectOptions<Value> = readonly SelectOption<Value>[]
@@ -40,13 +40,13 @@ Use the same exported collection type for prepared data and receiving props:
 
 ```ts
 const localeOptions = routing.locales.map((locale) => ({
-    label: translateLocale(locale),
-    value: locale,
+	label: translateLocale(locale),
+	value: locale,
 })) satisfies SelectOptions<Locale>
 
 type LocaleSelectProps = {
-    items: SelectOptions<Locale>
-    value: Locale
+	items: SelectOptions<Locale>
+	value: Locale
 }
 ```
 

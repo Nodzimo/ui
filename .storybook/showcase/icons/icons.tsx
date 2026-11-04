@@ -140,7 +140,7 @@ function renderIconGallery(
 						filled &&
 							'fill-nui-primary text-nui-primary hover:fill-none active:fill-none',
 						spinning &&
-							'hover:nui-animate-paused active:nui-animate-paused animate-spin',
+							'animate-spin hover:nui-animate-paused active:nui-animate-paused',
 						spinning && reverseSpin?.includes(Icon) && 'direction-reverse',
 					)}
 				/>

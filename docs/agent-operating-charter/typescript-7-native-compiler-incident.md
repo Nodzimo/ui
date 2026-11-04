@@ -58,10 +58,10 @@ Microsoft's official transition workaround is to run TypeScript 7 side-by-side w
 
 ```json
 {
-  "devDependencies": {
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
-  }
+	"devDependencies": {
+		"@typescript/native": "npm:typescript@^7.0.2",
+		"typescript": "npm:@typescript/typescript6@^6.0.2"
+	}
 }
 ```
 

@@ -1,4 +1,5 @@
 ---
+
 name: code-style-reviewer
 description: Review and fix project code-style conventions that Biome, TypeScript, and existing focused skills do not fully enforce. Use when Codex is asked for a final project convention pass, cleanup after copied React/Tailwind code, consistency review, JSX literal normalization, rest-prop naming, type-vs-interface review, literal table typing, module constant naming, file extension/import/export style checks, or to orchestrate Tailwind class formatting with the tailwind-class-formatter skill.
 ---
@@ -78,9 +79,9 @@ Report these unless the correct change is obvious from local context:
    focused skills when needed.
 5. For type/interface and export-style questions, fix obvious mismatches and report ambiguous candidates.
 6. Run the smallest relevant verification:
-    - `bunx biome check <changed-files>` for style-only changes.
-    - `bun run build:ts` after TypeScript type-shape, extension, import, or exported-type changes.
-    - Tailwind class-token comparison when class-list formatting changed.
+   - `bunx biome check <changed-files>` for style-only changes.
+   - `bun run build:ts` after TypeScript type-shape, extension, import, or exported-type changes.
+   - Tailwind class-token comparison when class-list formatting changed.
 7. Summarize changed conventions and any review-only findings.
 
 ## Review Checklist

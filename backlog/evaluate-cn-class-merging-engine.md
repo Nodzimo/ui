@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Evaluate the cn package as the class-merging engine
 

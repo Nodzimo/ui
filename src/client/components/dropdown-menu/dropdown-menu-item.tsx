@@ -24,13 +24,13 @@ function DropdownMenuItem({
 		<MenuPrimitive.Item
 			className={ccn(
 				className,
-				'group/dropdown-menu-item relative flex cursor-default select-none items-center gap-1.5 rounded-nui-md px-1.5 py-1 text-sm outline-hidden',
+				'group/dropdown-menu-item relative flex cursor-default items-center gap-1.5 rounded-nui-md px-1.5 py-1 text-sm outline-hidden select-none',
 				'focus:bg-nui-accent focus:text-nui-accent-foreground',
 				'not-data-[variant=destructive]:focus:**:text-nui-accent-foreground',
-				'data-disabled:pointer-events-none data-inset:ps-7 data-[variant=destructive]:text-nui-destructive data-disabled:opacity-50',
+				'data-inset:ps-7 data-[variant=destructive]:text-nui-destructive data-disabled:pointer-events-none data-disabled:opacity-50',
 				'data-[variant=destructive]:focus:bg-nui-destructive/10 data-[variant=destructive]:focus:text-nui-destructive',
 				'dark:data-[variant=destructive]:focus:bg-nui-destructive/20',
-				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				'data-[variant=destructive]:*:[svg]:text-nui-destructive',
 			)}
 			data-inset={inset || undefined}
@@ -57,10 +57,10 @@ function DropdownMenuCheckboxItem({
 			checked={checked}
 			className={ccn(
 				className,
-				'relative flex cursor-default select-none items-center gap-1.5 rounded-nui-md py-1 ps-1.5 pe-8 text-sm outline-hidden',
+				'relative flex cursor-default items-center gap-1.5 rounded-nui-md py-1 ps-1.5 pe-8 text-sm outline-hidden select-none',
 				'focus:bg-nui-accent focus:text-nui-accent-foreground focus:**:text-nui-accent-foreground',
-				'data-disabled:pointer-events-none data-inset:ps-7 data-disabled:opacity-50',
-				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				'data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50',
+				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-checkbox-item'}
@@ -106,10 +106,10 @@ function DropdownMenuRadioItem({
 		<MenuPrimitive.RadioItem
 			className={ccn(
 				className,
-				'relative flex cursor-default select-none items-center gap-1.5 rounded-nui-md py-1 ps-1.5 pe-8 text-sm outline-hidden',
+				'relative flex cursor-default items-center gap-1.5 rounded-nui-md py-1 ps-1.5 pe-8 text-sm outline-hidden select-none',
 				'focus:bg-nui-accent focus:text-nui-accent-foreground focus:**:text-nui-accent-foreground',
-				'data-disabled:pointer-events-none data-inset:ps-7 data-disabled:opacity-50',
-				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				'data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50',
+				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 			)}
 			data-inset={inset || undefined}
 			data-slot={'dropdown-menu-radio-item'}

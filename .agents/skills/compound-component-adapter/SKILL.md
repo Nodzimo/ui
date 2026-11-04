@@ -1,4 +1,5 @@
 ---
+
 name: compound-component-adapter
 description: Harden and decompose Nodzimo UI compound React components while preserving their upstream Base UI contract. Use after source, formatting, token, and RTL passes when porting complex shadcn/Base UI components; exporting public part props and finite runtime option constants; normalizing wrapper-owned boolean data attributes; designing folder barrels; or splitting large component modules into self-contained semantic files without behavior changes, duplication, or avoidable sibling cross-imports.
 ---
@@ -27,15 +28,15 @@ class formatting, or Storybook implementation into this skill.
 ## Preconditions
 
 - Before public API work or decomposition, confirm prior passes against the affected files and applicable evidence:
-    - Check rest-prop naming and JSX literal containers against `code-style-conventions.md`; class grouping alone does
-      not establish mechanical cleanup.
-    - Check exposed string/function `className` through every wrapper against the functional className contract.
-    - Check component-owned border, outline, and focus defaults, supported render modes, and contextual inheritance
-      against `component-foundation-ownership-decision.md`; token prefixing alone does not establish self-contained
-      styles.
-    - Confirm source capture and theme/RTL/registry-marker work are complete. Biome or source TypeScript success does
-      not
-      establish the other prerequisites. Reuse earlier verification when it still applies to the current code.
+  - Check rest-prop naming and JSX literal containers against `code-style-conventions.md`; class grouping alone does
+    not establish mechanical cleanup.
+  - Check exposed string/function `className` through every wrapper against the functional className contract.
+  - Check component-owned border, outline, and focus defaults, supported render modes, and contextual inheritance
+    against `component-foundation-ownership-decision.md`; token prefixing alone does not establish self-contained
+    styles.
+  - Confirm source capture and theme/RTL/registry-marker work are complete. Biome or source TypeScript success does
+    not
+    establish the other prerequisites. Reuse earlier verification when it still applies to the current code.
 - Route missing work to the appropriate focused pass before proceeding; do not silently combine it with API changes.
 - Record the intended public surface before editing. Do not infer authorization for unrelated API redesign.
 
@@ -50,10 +51,10 @@ class formatting, or Storybook implementation into this skill.
    primitive.
 3. When the same prop name exists at several scopes, trace each owner and any upstream state propagation in the
    installed implementation. Do not infer equivalence from a simple closed demo.
-    - Preserve exposed string/function `className` through every wrapping layer. Use `ccn(className, ...base)` with
-      caller classes outside CVA, or retain an explicit state callback for wrapper-owned state/render policy. Verify
-      exact state types, callback execution, and final override priority; source typechecking alone misses dropped
-      callbacks. Do not expand string-only native APIs merely because their runtime uses a primitive.
+   - Preserve exposed string/function `className` through every wrapping layer. Use `ccn(className, ...base)` with
+     caller classes outside CVA, or retain an explicit state callback for wrapper-owned state/render policy. Verify
+     exact state types, callback execution, and final override priority; source typechecking alone misses dropped
+     callbacks. Do not expand string-only native APIs merely because their runtime uses a primitive.
 4. For compound parts created by NUI, derive props from upstream primitive namespaces. Compose only the extra contracts
    the wrapper really owns.
 5. Identify finite public values that consumers and Storybook need at runtime, including useful upstream-only candidates

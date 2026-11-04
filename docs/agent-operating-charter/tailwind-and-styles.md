@@ -74,7 +74,7 @@ For token naming and semantic roles, see [Theme Token Contract](theme-token-cont
 Choose one component-style delivery mode:
 
 | Public surface             | Purpose                                                                                                                                             |
-|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@nodzimo/ui/tailwind.css` | Bundled compiler input for compatible Tailwind applications: shared library CSS, mappings, extensions, animations, and package source registration. |
 | `@nodzimo/ui/styles.css`   | Ready-built component browser CSS with runtime tokens, animations, and opt-in foundations; no Tailwind compiler required.                           |
 | `@nodzimo/ui/theme.css`    | Retained theme-only compiler metadata: mappings and the class-based dark variant; no component styles or runtime palette.                           |
@@ -119,22 +119,22 @@ mappings remain separate concepts.
 - Tailwind CLI still compiles `src/globals.css -> dist/globals.css` and `src/styles.css -> dist/styles.css`, with
   `--minify`. Vite's `cssMinify: false` applies to the intermediate compiler input, not these browser artifacts.
 - Keep the stylesheet architecture split by role:
-    - `src/theme.css` is the public Tailwind compiler contract: NUI theme mappings and the class-based `dark` variant.
-      It is imported by `src/library.css` and published unchanged as `@nodzimo/ui/theme.css`.
-    - `src/library.css` is the shared library style contract: raw light/dark NUI values, CSS variables, and foundation
-      classes, including the shared link recipe. It imports `./theme.css` and shared CSS-first utility sources, but does
-      not import Tailwind itself.
-    - `src/styles.css` is the publishable package stylesheet entrypoint. It imports Tailwind theme and utilities without
-      Preflight, imports `./library.css`, scans `src`, and excludes colocated stories and Markdown/MDX documentation.
-    - `src/tailwind.css` is the additional consumer compiler entrypoint. It imports `./library.css`, registers built
-      package JavaScript, and repeats the small public utility safelist. Vite bundles it without resolving Tailwind
-      directives into browser CSS.
-    - `src/globals.css` is the optional global entrypoint. It references Tailwind and the NUI compiler theme without
-      including their CSS, and compiles its explicit base rules without component scanning. It must not be imported
-      into `styles.css`, `library.css`, or JavaScript entrypoints.
-    - `.storybook/preview.css` is the Storybook application stylesheet entrypoint. It imports full Tailwind with
-      `source(none)`, including Preflight, imports `../src/library.css`, and explicitly scans `src` plus `.storybook` so
-      story and preview utilities can be generated.
+  - `src/theme.css` is the public Tailwind compiler contract: NUI theme mappings and the class-based `dark` variant.
+    It is imported by `src/library.css` and published unchanged as `@nodzimo/ui/theme.css`.
+  - `src/library.css` is the shared library style contract: raw light/dark NUI values, CSS variables, and foundation
+    classes, including the shared link recipe. It imports `./theme.css` and shared CSS-first utility sources, but does
+    not import Tailwind itself.
+  - `src/styles.css` is the publishable package stylesheet entrypoint. It imports Tailwind theme and utilities without
+    Preflight, imports `./library.css`, scans `src`, and excludes colocated stories and Markdown/MDX documentation.
+  - `src/tailwind.css` is the additional consumer compiler entrypoint. It imports `./library.css`, registers built
+    package JavaScript, and repeats the small public utility safelist. Vite bundles it without resolving Tailwind
+    directives into browser CSS.
+  - `src/globals.css` is the optional global entrypoint. It references Tailwind and the NUI compiler theme without
+    including their CSS, and compiles its explicit base rules without component scanning. It must not be imported
+    into `styles.css`, `library.css`, or JavaScript entrypoints.
+  - `.storybook/preview.css` is the Storybook application stylesheet entrypoint. It imports full Tailwind with
+    `source(none)`, including Preflight, imports `../src/library.css`, and explicitly scans `src` plus `.storybook` so
+    story and preview utilities can be generated.
 - Keep the shared imports at the start of `src/library.css`, before local token, foundation, and utility declarations,
   in this order:
 
@@ -219,21 +219,21 @@ For the link-specific research, selector/cascade rationale, rejected wrapper app
 
 ```json
 {
-  "experimental": {
-    "classRegex": [
-      [
-        "(?:export\\s+)?(?:const|let|var)\\s+[\\w$]*(?:[Cc]lass(?:Name)?s?|[Cc]lasses|CLASSES|CLASS_NAME|CLASS_NAMES|CLASSNAME)[\\w$]*\\s*(?::[^=]+)?=\\s*([\\s\\S]*?)(?=\\n\\s*(?:export\\s+)?(?:const|let|var|function|type|interface|enum)\\b|$)",
-        "(?:^|[:,\\[?]\\s*)'([^']*)'(?!\\s*:)"
-      ],
-      [
-        "(?:export\\s+)?(?:const|let|var)\\s+[\\w$]*(?:[Cc]lass(?:Name)?s?|[Cc]lasses|CLASSES|CLASS_NAME|CLASS_NAMES|CLASSNAME)[\\w$]*\\s*(?::[^=]+)?=\\s*([\\s\\S]*?)(?=\\n\\s*(?:export\\s+)?(?:const|let|var|function|type|interface|enum)\\b|$)",
-        "(?:^|[:,\\[?]\\s*)\"([^\"]*)\"(?!\\s*:)"
-      ],
-      [
-        "(?:export\\s+)?(?:const|let|var)\\s+[\\w$]*(?:[Cc]lass(?:Name)?s?|[Cc]lasses|CLASSES|CLASS_NAME|CLASS_NAMES|CLASSNAME)[\\w$]*\\s*(?::[^=]+)?=\\s*([\\s\\S]*?)(?=\\n\\s*(?:export\\s+)?(?:const|let|var|function|type|interface|enum)\\b|$)",
-        "(?:^|[:,\\[?]\\s*)`([^`]*)`(?!\\s*:)"
-      ]
-    ]
-  }
+	"experimental": {
+		"classRegex": [
+			[
+				"(?:export\\s+)?(?:const|let|var)\\s+[\\w$]*(?:[Cc]lass(?:Name)?s?|[Cc]lasses|CLASSES|CLASS_NAME|CLASS_NAMES|CLASSNAME)[\\w$]*\\s*(?::[^=]+)?=\\s*([\\s\\S]*?)(?=\\n\\s*(?:export\\s+)?(?:const|let|var|function|type|interface|enum)\\b|$)",
+				"(?:^|[:,\\[?]\\s*)'([^']*)'(?!\\s*:)"
+			],
+			[
+				"(?:export\\s+)?(?:const|let|var)\\s+[\\w$]*(?:[Cc]lass(?:Name)?s?|[Cc]lasses|CLASSES|CLASS_NAME|CLASS_NAMES|CLASSNAME)[\\w$]*\\s*(?::[^=]+)?=\\s*([\\s\\S]*?)(?=\\n\\s*(?:export\\s+)?(?:const|let|var|function|type|interface|enum)\\b|$)",
+				"(?:^|[:,\\[?]\\s*)\"([^\"]*)\"(?!\\s*:)"
+			],
+			[
+				"(?:export\\s+)?(?:const|let|var)\\s+[\\w$]*(?:[Cc]lass(?:Name)?s?|[Cc]lasses|CLASSES|CLASS_NAME|CLASS_NAMES|CLASSNAME)[\\w$]*\\s*(?::[^=]+)?=\\s*([\\s\\S]*?)(?=\\n\\s*(?:export\\s+)?(?:const|let|var|function|type|interface|enum)\\b|$)",
+				"(?:^|[:,\\[?]\\s*)`([^`]*)`(?!\\s*:)"
+			]
+		]
+	}
 }
 ```

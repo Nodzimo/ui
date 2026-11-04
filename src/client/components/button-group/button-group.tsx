@@ -109,7 +109,7 @@ function ButtonGroupSeparator({
 				'relative self-stretch',
 				'bg-nui-input',
 				'data-horizontal:mx-px data-vertical:my-px',
-				'data-vertical:h-auto data-horizontal:w-auto',
+				'data-horizontal:w-auto data-vertical:h-auto',
 			)}
 			data-slot={'button-group-separator'}
 			orientation={orientation}

@@ -17,7 +17,7 @@ control, or decorator.
 Keep the passes separate by default. Each pass should have one review question and a diff that answers it.
 
 | Pass                         | Question                                                                   | Primary skill                                     | Behavior change              |
-|------------------------------|----------------------------------------------------------------------------|---------------------------------------------------|------------------------------|
+| ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------- |
 | 1. Source capture            | Is the upstream component present with its original contract?              | `nodzimo-ui-shadcn-adapter`                       | Upstream parity only         |
 | 2. Mechanical cleanup        | Is the copied source readable and convention-safe?                         | `code-style-reviewer`, `tailwind-class-formatter` | None                         |
 | 3. Theme adaptation          | Does styling use NUI tokens without redesigning the component?             | `theme-token-adapter`                             | Visual token mapping only    |
@@ -140,11 +140,11 @@ two contracts:
 
 ```ts
 const INPUT_SUPPORTED_TYPES = Object.freeze([
-    'text',
-    'email',
-    'tel',
-    'search',
-    'file',
+	'text',
+	'email',
+	'tel',
+	'search',
+	'file',
 ] as const satisfies readonly NonNullable<InputProps['type']>[])
 
 type InputSupportedType = (typeof INPUT_SUPPORTED_TYPES)[number]
@@ -171,7 +171,10 @@ type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props
 
 ```ts
 type DropdownMenuContentProps = MenuPrimitive.Popup.Props &
-    Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+	Pick<
+		MenuPrimitive.Positioner.Props,
+		'align' | 'alignOffset' | 'side' | 'sideOffset'
+	>
 ```
 
 - Export public part props when consumers can render that part directly.
@@ -202,7 +205,7 @@ states are separate contracts and must not be conflated.
 Base UI Menu deliberately owns `disabled` at several scopes:
 
 | Owner   | Contract                                  | Practical use                                                          |
-|---------|-------------------------------------------|------------------------------------------------------------------------|
+| ------- | ----------------------------------------- | ---------------------------------------------------------------------- |
 | Root    | The whole menu system ignores interaction | Disable a feature or controlled/open menu regardless of active trigger |
 | Trigger | Only that trigger ignores interaction     | Disable one trigger while another trigger for the same menu remains    |
 | Item    | Only that action ignores interaction      | Keep the menu usable while making one action unavailable               |

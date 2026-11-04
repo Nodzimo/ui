@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Review upstream recipe updates separately from foundation ownership
 

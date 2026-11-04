@@ -8,9 +8,9 @@
   by every generated SVG component: kebab-case filenames, automatic JSX runtime, TypeScript output, disabled SVGR
   Prettier, and the project template.
 - Keep focused profiles under `config/svgr` instead of duplicating the shared config:
-    - `icons.cjs` adds `icon: true` and writes interface icons to `src/core/icons/generated`.
-    - `flags.cjs` leaves SVGR's default `icon: false` implicit and writes flag icons to
-      `src/core/icons/generated/flags`.
+  - `icons.cjs` adds `icon: true` and writes interface icons to `src/core/icons/generated`.
+  - `flags.cjs` leaves SVGR's default `icon: false` implicit and writes flag icons to
+    `src/core/icons/generated/flags`.
 - Keep the shared config and its profiles as `.cjs` while they compose plain objects with `module.exports` and
   synchronous relative `require`. The package is ESM through `"type": "module"`, so `.cjs` is the explicit CommonJS
   boundary rather than an SVGR requirement. Keep the full `.cjs` extension in
@@ -111,12 +111,12 @@ maintained definitions without introducing runtime wrappers or dependencies. See
 - Keep brand or multicolor SVG colors intact when those colors are part of the asset. Use `currentColor` for themeable
   monochrome icons.
 - Keep raw 4:3 flag icons under `assets/flags`. Normalize a newly copied source before generation:
-    - preserve `viewBox`, `xmlns`, geometry, transforms, paint, and referenced `defs`;
-    - preserve IDs that are targets of `href`, clipping, markers, gradients, or other internal references;
-    - replace legacy `xlink:href` with `href`, then remove the unused `xmlns:xlink` declaration;
-    - remove editor/export metadata, root IDs, unused classes, `version`, and `xml:space` when no text-whitespace
-      semantics require it;
-    - add `aria-hidden="true"` because the flag is decorative beside a visible language or country label.
+  - preserve `viewBox`, `xmlns`, geometry, transforms, paint, and referenced `defs`;
+  - preserve IDs that are targets of `href`, clipping, markers, gradients, or other internal references;
+  - replace legacy `xlink:href` with `href`, then remove the unused `xmlns:xlink` declaration;
+  - remove editor/export metadata, root IDs, unused classes, `version`, and `xml:space` when no text-whitespace
+    semantics require it;
+  - add `aria-hidden="true"` because the flag is decorative beside a visible language or country label.
 - Do not flatten `defs`, delete referenced IDs, rewrite paths, recolor flags, or otherwise simplify geometry by hand.
   Cleanup removes obsolete metadata and syntax without changing the rendered flag. SVGR may prefix retained IDs in the
   generated component to prevent document collisions.

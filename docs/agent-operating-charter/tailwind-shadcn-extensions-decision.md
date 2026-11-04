@@ -34,7 +34,7 @@ ported NUI source is a defect until it has been classified; it is never evidence
 new runtime rule.
 
 | Registry marker                                                                                                                      | Upstream transform result                                                        | NUI porting action                                                                    |
-|--------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | `cn-rtl-flip`                                                                                                                        | `rtl:rotate-180`                                                                 | Replace at an inline-directional icon usage site.                                     |
 | `cn-font-heading`                                                                                                                    | `font-heading` only when the target supports `--font-heading`; otherwise removed | Replace with `font-nui-heading` under NUI's optional heading-font contract.           |
 | `cn-menu-target`                                                                                                                     | Removed, or `dark` for the CLI's inverted menu modes                             | Resolve only while porting the affected menu configuration; do not define CSS for it. |
@@ -81,7 +81,7 @@ import or own a vendored snapshot.
 The shared variants normalize state conventions used by both shadcn primitive families:
 
 | Variant           | Selector contract                                                                     |
-|-------------------|---------------------------------------------------------------------------------------|
+| ----------------- | ------------------------------------------------------------------------------------- |
 | `data-open`       | Radix-style `[data-state="open"]` or truthy/present Base UI `[data-open]`             |
 | `data-closed`     | Radix-style `[data-state="closed"]` or truthy/present Base UI `[data-closed]`         |
 | `data-checked`    | Radix-style `[data-state="checked"]` or truthy/present Base UI `[data-checked]`       |

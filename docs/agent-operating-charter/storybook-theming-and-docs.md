@@ -39,19 +39,19 @@
   `'light' | 'dark'`; use `getPreferredColorScheme()` when the branded manager theme should follow the user's system
   preference at load time. Use `storybook-dark-mode` for the live manager light/dark toggle.
 - Keep the two Storybook theme addons separated by responsibility:
-    - `storybook-dark-mode` owns Storybook chrome and Docs UI theme.
-    - `@storybook/addon-themes` owns component-preview theme, NUI token values, story canvases, and design-system MDX
-      token documentation.
-      Do not enable `storybook-dark-mode` `stylePreview` for this project. It can make one toolbar button appear to
-      theme
-      everything, but it gives `storybook-dark-mode` a second ownership role over the preview iframe and can conflict
-      with
-      `@storybook/addon-themes`, including manager runtime failures such as
-      `Failed to execute 'add'/'remove' on 'DOMTokenList': The token provided must not be empty` when an empty class
-      token
-      is supplied. This project intentionally keeps two controls because they describe two different surfaces: the tool
-      UI
-      and the product/component theme inside the tool.
+  - `storybook-dark-mode` owns Storybook chrome and Docs UI theme.
+  - `@storybook/addon-themes` owns component-preview theme, NUI token values, story canvases, and design-system MDX
+    token documentation.
+    Do not enable `storybook-dark-mode` `stylePreview` for this project. It can make one toolbar button appear to
+    theme
+    everything, but it gives `storybook-dark-mode` a second ownership role over the preview iframe and can conflict
+    with
+    `@storybook/addon-themes`, including manager runtime failures such as
+    `Failed to execute 'add'/'remove' on 'DOMTokenList': The token provided must not be empty` when an empty class
+    token
+    is supplied. This project intentionally keeps two controls because they describe two different surfaces: the tool
+    UI
+    and the product/component theme inside the tool.
 - Storybook Docs theming is a third surface, separate from both manager UI and component canvas theming. Do not pin
   `parameters.docs.theme = themes.normal` once `storybook-dark-mode` is enabled; that leaves Docs white while the
   manager is dark. Instead, keep a typed custom Docs container in `.storybook/preview-runtime`: import `DocsContainer`

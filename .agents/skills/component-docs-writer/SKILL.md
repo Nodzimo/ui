@@ -1,4 +1,5 @@
 ---
+
 name: component-docs-writer
 description: Write or review concise component usage guides and showcase explanations for Storybook. Use for choosing variants, explaining semantic props, comparing similar components, and connecting adjacent Markdown to existing Autodocs. Use storybook-story-writer for executable story changes and doctrine-writer for extended design doctrine.
 ---

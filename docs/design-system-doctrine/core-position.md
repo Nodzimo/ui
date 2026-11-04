@@ -153,4 +153,3 @@ The rule:
 ```text
 Do not pay design complexity unless it buys quality, clarity, or accessibility.
 ```
-

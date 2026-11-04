@@ -14,9 +14,9 @@ model here; use `docs/agent-operating-charter` as the canonical source.
 - Icon generation: `docs/agent-operating-charter/icon-generation.md`
 - Verification: `docs/agent-operating-charter/verification.md`
 - Historical incidents:
-    - `docs/agent-operating-charter/rsc-boundary-incident-lucide-spinner.md`
-    - `docs/agent-operating-charter/client-bundle-incident-base-ui-select.md`
-    - `docs/agent-operating-charter/public-declaration-leak-incident-shadcn.md`
+  - `docs/agent-operating-charter/rsc-boundary-incident-lucide-spinner.md`
+  - `docs/agent-operating-charter/client-bundle-incident-base-ui-select.md`
+  - `docs/agent-operating-charter/public-declaration-leak-incident-shadcn.md`
 
 ## Core Change Checklist
 

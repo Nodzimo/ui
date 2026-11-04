@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Expand Slider Storybook coverage
 

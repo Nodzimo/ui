@@ -70,7 +70,7 @@ const BUTTON_SIZES = Object.freeze(
 const buttonVariants = cva(
 	[
 		'group/button inline-flex shrink-0 items-center justify-center',
-		'cursor-pointer select-none whitespace-nowrap text-sm font-medium',
+		'cursor-pointer text-sm font-medium whitespace-nowrap select-none',
 		'rounded-nui-lg border border-transparent outline-none',
 		'bg-clip-padding transition-all',
 		'focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50',
@@ -78,7 +78,7 @@ const buttonVariants = cva(
 		'disabled:pointer-events-none disabled:opacity-50',
 		'aria-invalid:border-nui-destructive aria-invalid:ring-3 aria-invalid:ring-nui-destructive/20',
 		'dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40',
-		"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 	],
 	{
 		defaultVariants: {

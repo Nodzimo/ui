@@ -44,7 +44,7 @@ function SelectLabel({ className, ...restProps }: SelectLabelProps) {
 		<SelectPrimitive.GroupLabel
 			className={ccn(
 				className,
-				'px-1.5 py-1 text-nui-muted-foreground text-xs',
+				'px-1.5 py-1 text-xs text-nui-muted-foreground',
 			)}
 			data-slot={'select-label'}
 			{...restProps}

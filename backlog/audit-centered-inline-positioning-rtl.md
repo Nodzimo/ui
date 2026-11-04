@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Establish the RTL rule for centered inline positioning
 

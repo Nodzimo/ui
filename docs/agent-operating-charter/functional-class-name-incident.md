@@ -50,7 +50,7 @@ The existing helpers remain the accepted implementation until that evaluation su
 Both helpers are internal exports from `#lib`, not new public package entrypoints:
 
 | Helper                    | Input                                                                   | Result                     | Use                                                                                |
-|---------------------------|-------------------------------------------------------------------------|----------------------------|------------------------------------------------------------------------------------|
+| ------------------------- | ----------------------------------------------------------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
 | `mcn(...inputs)`          | Ready `ClassValue` values                                               | Always a string            | Native JSX, static class recipes, resolved classes inside explicit state callbacks |
 | `ccn(className, ...base)` | Optional caller string/state callback, then optional ready base classes | Always `(state) => string` | Wrappers whose existing props support state-based `className`                      |
 
@@ -80,7 +80,7 @@ native Trigger/Close defaults described in the
 Those parts resolve the caller with the same state and use `mcn` for the resulting values. `ccn` does not decide
 presentation ownership under `render`, change disabled behavior, or replace an already correct explicit callback.
 
-The name *compose* describes constructing a deferred class computation; *merge* describes combining ready classes.
+The name _compose_ describes constructing a deferred class computation; _merge_ describes combining ready classes.
 The adapter needs no Base UI import and can serve another component with the same state-callback contract. Naming it
 after the operation preserves that boundary without coupling it to a dependency's name.
 
@@ -101,26 +101,30 @@ Its runtime instead returned a function. The second case can be reproduced with 
 component's prop declarations:
 
 ```ts
-import {type ClassValue, clsx} from 'clsx'
-import {twMerge} from 'tailwind-merge'
+import { type ClassValue, clsx } from 'clsx'
+import { twMerge } from 'tailwind-merge'
 
-type MergeResult<Value> = Value extends (state: infer State) => string | undefined
-    ? (state: State) => string
-    : string
+type MergeResult<Value> = Value extends (
+	state: infer State,
+) => string | undefined
+	? (state: State) => string
+	: string
 
-function candidate<Value extends ClassValue>(...values: [...ClassValue[], Value]): MergeResult<Value>
+function candidate<Value extends ClassValue>(
+	...values: [...ClassValue[], Value]
+): MergeResult<Value>
 function candidate(...values: ClassValue[]): string
 function candidate(...values: ClassValue[]) {
-    const last = values.pop()
-    if (typeof last === 'function') {
-        return (state: unknown) => twMerge(clsx(values, last(state)))
-    }
-    return twMerge(clsx(values, last))
+	const last = values.pop()
+	if (typeof last === 'function') {
+		return (state: unknown) => twMerge(clsx(values, last(state)))
+	}
+	return twMerge(clsx(values, last))
 }
 
 const values: ClassValue[] = [
-    'flex',
-    (state: { disabled: boolean }) => state.disabled ? 'px-8' : 'px-4',
+	'flex',
+	(state: { disabled: boolean }) => (state.disabled ? 'px-8' : 'px-4'),
 ]
 
 const result: string = candidate(...values)

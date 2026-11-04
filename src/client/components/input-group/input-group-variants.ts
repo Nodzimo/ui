@@ -18,7 +18,7 @@ const INPUT_GROUP_ADDON_ALIGNS = Object.freeze(
 )
 
 const inputGroupAddonVariants = cva(
-	"flex h-auto cursor-text items-center justify-center gap-2 border-nui-border py-1.5 text-nui-muted-foreground text-sm font-medium select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--nui-radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
+	"flex h-auto cursor-text items-center justify-center gap-2 border-nui-border py-1.5 text-sm font-medium text-nui-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--nui-radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
 	{
 		defaultVariants: {
 			align: 'inline-start',

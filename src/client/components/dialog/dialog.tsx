@@ -85,7 +85,7 @@ function DialogFooter({
 		<div
 			className={mcn(
 				'-mx-4 -mb-4 flex flex-col-reverse gap-2 p-4',
-				'rounded-b-nui-xl border-nui-border border-t bg-nui-muted/50',
+				'rounded-b-nui-xl border-t border-nui-border bg-nui-muted/50',
 				'sm:flex-row sm:justify-end',
 				className,
 			)}
@@ -109,7 +109,7 @@ function DialogTitle({ className, ...restProps }: DialogTitleProps) {
 		<DialogPrimitive.Title
 			className={ccn(
 				className,
-				'font-medium font-nui-heading text-base leading-none',
+				'font-nui-heading text-base leading-none font-medium',
 			)}
 			data-slot={'dialog-title'}
 			{...restProps}
@@ -127,7 +127,7 @@ function DialogDescription({
 		<DialogPrimitive.Description
 			className={ccn(
 				className,
-				'text-nui-muted-foreground text-sm',
+				'text-sm text-nui-muted-foreground',
 				'*:[a]:underline *:[a]:underline-offset-3 *:[a]:outline-nui-ring/50 *:[a]:hover:text-nui-foreground',
 			)}
 			data-slot={'dialog-description'}

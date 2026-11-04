@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Decide FieldGroup data-slot override compatibility
 
@@ -10,7 +10,7 @@ status: ready
 its public native-div prop contract:
 
 ```tsx
-<div {...restProps} data-slot={'field-group'}/>
+;<div {...restProps} data-slot={'field-group'} />
 ```
 
 The class recipe nevertheless retains `data-[slot=checkbox-group]:gap-3`. With the current implementation, the

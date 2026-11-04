@@ -9,7 +9,7 @@ function Kbd({ className, ...restProps }: KbdProps) {
 			className={mcn(
 				'pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center',
 				'gap-1 px-1',
-				'select-none font-medium font-sans text-nui-muted-foreground text-xs',
+				'font-sans text-xs font-medium text-nui-muted-foreground select-none',
 				'rounded-nui-sm bg-nui-muted',
 				'in-data-[slot=tooltip-content]:bg-nui-background/20 in-data-[slot=tooltip-content]:text-nui-background',
 				'dark:in-data-[slot=tooltip-content]:bg-nui-background/10',

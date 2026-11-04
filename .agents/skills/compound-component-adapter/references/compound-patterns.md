@@ -8,7 +8,10 @@ Use `Select` and `Dropdown Menu` as quality references, not copy templates.
 type PartProps = Primitive.Part.Props
 
 type ContentProps = Primitive.Popup.Props &
-    Pick<Primitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+	Pick<
+		Primitive.Positioner.Props,
+		'align' | 'alignOffset' | 'side' | 'sideOffset'
+	>
 ```
 
 Preserve the primitive contract. Add only wrapper-owned props.
@@ -32,12 +35,12 @@ propagation and check official multiple-trigger or controlled examples before hi
 type ContentSide = NonNullable<Primitive.Positioner.Props['side']>
 
 const CONTENT_SIDES = Object.freeze([
-    'top',
-    'bottom',
-    'left',
-    'right',
-    'inline-end',
-    'inline-start',
+	'top',
+	'bottom',
+	'left',
+	'right',
+	'inline-end',
+	'inline-start',
 ] as const satisfies readonly ContentSide[])
 ```
 

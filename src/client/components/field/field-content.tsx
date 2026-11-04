@@ -44,7 +44,7 @@ function FieldTitle({ className, ...restProps }: FieldTitleProps) {
 	return (
 		<div
 			className={mcn(
-				'flex w-fit items-center gap-2 font-medium text-sm',
+				'flex w-fit items-center gap-2 text-sm font-medium',
 				'group-data-[disabled=true]/field:opacity-50',
 				className,
 			)}
@@ -60,11 +60,11 @@ function FieldDescription({ className, ...restProps }: FieldDescriptionProps) {
 	return (
 		<p
 			className={mcn(
-				'text-start font-normal text-nui-muted-foreground text-sm leading-normal',
+				'text-start text-sm leading-normal font-normal text-nui-muted-foreground',
 				'group-has-data-horizontal/field:text-balance',
 				'[[data-variant=legend]+&]:-mt-1.5',
-				'nth-last-2:-mt-1 last:mt-0',
-				'[&>a:hover]:text-nui-primary [&>a]:underline [&>a]:underline-offset-4 [&>a]:outline-nui-ring/50',
+				'last:mt-0 nth-last-2:-mt-1',
+				'[&>a]:underline [&>a]:underline-offset-4 [&>a]:outline-nui-ring/50 [&>a:hover]:text-nui-primary',
 				className,
 			)}
 			data-slot={'field-description'}

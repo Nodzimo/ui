@@ -657,4 +657,3 @@ Ghost: action stays quiet until touched.
 Link: brand speaks as text.
 Destructive: danger overrides brand.
 ```
-

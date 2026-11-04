@@ -20,10 +20,10 @@ function Switch({ className, size = 'default', ...restProps }: SwitchProps) {
 				'after:absolute after:-inset-x-3 after:-inset-y-2',
 				'focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50',
 				'aria-invalid:border-nui-destructive aria-invalid:ring-3 aria-invalid:ring-nui-destructive/20',
-				'data-[size=default]:h-[18.4px] data-[size=sm]:h-3.5 data-[size=default]:w-8 data-[size=sm]:w-6',
+				'data-[size=default]:h-[18.4px] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6',
 				'data-checked:bg-nui-primary data-unchecked:bg-nui-input',
 				'data-disabled:cursor-not-allowed data-disabled:opacity-50',
-				'dark:data-unchecked:bg-nui-input/80 dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40',
+				'dark:aria-invalid:border-nui-destructive/50 dark:aria-invalid:ring-nui-destructive/40 dark:data-unchecked:bg-nui-input/80',
 			)}
 			data-size={size}
 			data-slot={'switch'}

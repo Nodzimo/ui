@@ -18,7 +18,7 @@ function InputGroup({ className, ...restProps }: InputGroupProps) {
 		<div
 			className={mcn(
 				'group/input-group relative flex h-8 w-full min-w-0 items-center',
-				'rounded-nui-lg border border-nui-input outline-none transition-colors',
+				'rounded-nui-lg border border-nui-input transition-colors outline-none',
 				'in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0',
 				'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-start]]:h-auto has-[>textarea]:h-auto',
 				'has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col',
@@ -26,7 +26,7 @@ function InputGroup({ className, ...restProps }: InputGroupProps) {
 				'has-[[data-slot][aria-invalid=true]]:border-nui-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-nui-destructive/20',
 				'has-disabled:bg-nui-input/50 has-disabled:opacity-50',
 				'dark:bg-nui-input/30 dark:has-disabled:bg-nui-input/80 dark:has-[[data-slot][aria-invalid=true]]:ring-nui-destructive/40',
-				'has-[>[data-align=inline-start]]:[&>input]:ps-1.5 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3',
+				'has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5',
 				className,
 			)}
 			data-slot={'input-group'}
@@ -94,8 +94,8 @@ function InputGroupText({ className, ...restProps }: InputGroupTextProps) {
 	return (
 		<span
 			className={mcn(
-				'flex items-center gap-2 text-nui-muted-foreground text-sm',
-				"[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
+				'flex items-center gap-2 text-sm text-nui-muted-foreground',
+				"[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			{...restProps}

@@ -85,7 +85,7 @@ It does not disable month navigation. `disableNavigation` is the separate upstre
 caption dropdowns. A consumer that needs a visually and behaviorally inert standalone calendar uses both:
 
 ```tsx
-<Calendar disabled disableNavigation/>
+;<Calendar disabled disableNavigation />
 ```
 
 This is different from a composed date-picker form control. shadcn builds that control from a trigger, popover, and

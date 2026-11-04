@@ -1,4 +1,5 @@
 ---
+
 name: storybook-story-writer
 description: Write, review, or update focused Storybook CSF 3 stories for Nodzimo UI React components. Use when Codex is asked to add stories for a new component, improve existing component stories, align stories with the repository's Storybook conventions, add meaningful controls for CVA-backed variants, or validate Storybook story architecture in this UI kit.
 ---
@@ -38,60 +39,60 @@ Use `references/story-patterns.md` for compact story shape examples and control 
 ## Workflow
 
 1. Inspect the component surface.
-    - Read the component implementation, local `index.ts`, variant files, types, and existing stories.
-    - Confirm whether the component is core or client, and keep stories colocated with the component folder.
-    - Import from the local folder surface, such as `import {Button} from '.'`, when `index.ts` exports the component.
-    - For compound components, confirm the public API and decomposition passes are complete before compensating in the
-      story.
+   - Read the component implementation, local `index.ts`, variant files, types, and existing stories.
+   - Confirm whether the component is core or client, and keep stories colocated with the component folder.
+   - Import from the local folder surface, such as `import {Button} from '.'`, when `index.ts` exports the component.
+   - For compound components, confirm the public API and decomposition passes are complete before compensating in the
+     story.
 
 2. Classify the story-worthy API.
-    - Identify owned semantic variants, sizes, states, interaction modes, and official composition patterns.
-    - Ignore differences that only demonstrate arbitrary `className`, native props, wrapper layout, or Tailwind
-      mutation.
-    - Apply the documented composition-only exception for primitives such as Skeleton whose official usage surface is a
-      set of meaningfully different loading layouts.
-    - Write a short plan where each story answers a concrete interface question.
+   - Identify owned semantic variants, sizes, states, interaction modes, and official composition patterns.
+   - Ignore differences that only demonstrate arbitrary `className`, native props, wrapper layout, or Tailwind
+     mutation.
+   - Apply the documented composition-only exception for primitives such as Skeleton whose official usage surface is a
+     set of meaningfully different loading layouts.
+   - Write a short plan where each story answers a concrete interface question.
 
 3. Build focused CSF 3 stories.
-    - Define `meta` with `satisfies Meta<typeof Component>` for simple stories.
-    - For story-only args, extend `ComponentProps<typeof Component>` and filter those args before rendering real
-      component props.
-    - Put shared baseline args in `meta.args`; override only story-specific args.
-    - Use human-readable multiword title segments such as `Dropdown Menu`.
-    - Write semantic stories first, then important states, usage compositions, and comparison stories only for owned
-      scales or documented patterns.
+   - Define `meta` with `satisfies Meta<typeof Component>` for simple stories.
+   - For story-only args, extend `ComponentProps<typeof Component>` and filter those args before rendering real
+     component props.
+   - Put shared baseline args in `meta.args`; override only story-specific args.
+   - Use human-readable multiword title segments such as `Dropdown Menu`.
+   - Write semantic stories first, then important states, usage compositions, and comparison stories only for owned
+     scales or documented patterns.
 
 4. Make controls explicit when runtime metadata is needed.
-    - Use component-owned runtime constants for public finite values instead of private story option arrays.
-    - Add `argTypes.options`, `table.type`, and `table.defaultValue` for meaningful CVA, Base UI, or compound-part
-      controls that docgen cannot infer reliably.
-    - Put shared Storybook table labels and separators in `src/storybook/constants.ts`.
-    - Mark story-only controls clearly and keep their options serializable.
-    - Keep root props under their real names and prefix child-part controls by owner.
-    - Trace same-named root and part states to their upstream owners before deciding whether each scope deserves a
-      control.
-    - When one story control fans out to several parts, say `in this story` so the description does not misrepresent the
-      real prop contract.
-    - Treat `table.defaultValue` as the API default and `meta.args` as the initial demo state; verify both
-      independently.
-    - For native passthrough controls, follow the Input reference rules in `storybook-story-writing.md`.
+   - Use component-owned runtime constants for public finite values instead of private story option arrays.
+   - Add `argTypes.options`, `table.type`, and `table.defaultValue` for meaningful CVA, Base UI, or compound-part
+     controls that docgen cannot infer reliably.
+   - Put shared Storybook table labels and separators in `src/storybook/constants.ts`.
+   - Mark story-only controls clearly and keep their options serializable.
+   - Keep root props under their real names and prefix child-part controls by owner.
+   - Trace same-named root and part states to their upstream owners before deciding whether each scope deserves a
+     control.
+   - When one story control fans out to several parts, say `in this story` so the description does not misrepresent the
+     real prop contract.
+   - Treat `table.defaultValue` as the API default and `meta.args` as the initial demo state; verify both
+     independently.
+   - For native passthrough controls, follow the Input reference rules in `storybook-story-writing.md`.
 
 5. Keep story-only code inside Storybook boundaries.
-    - Follow `docs/agent-operating-charter/internal-package-imports.md` for supporting icons. Colocated consumer stories
-      such as Button and Select use `#core` when they intentionally exercise the root public barrel; runtime component
-      implementations use the focused `#core/icons` path to avoid aggregate cycles. Do not add third-party icon packages
-      only for stories.
-    - Story-only imports may use Storybook utilities such as `storybook/test`; dependency graph rules should exclude
-      `*.stories.*` from production dependency checks.
-    - Do not use stories as proof that a core runtime component is RSC-safe.
+   - Follow `docs/agent-operating-charter/internal-package-imports.md` for supporting icons. Colocated consumer stories
+     such as Button and Select use `#core` when they intentionally exercise the root public barrel; runtime component
+     implementations use the focused `#core/icons` path to avoid aggregate cycles. Do not add third-party icon packages
+     only for stories.
+   - Story-only imports may use Storybook utilities such as `storybook/test`; dependency graph rules should exclude
+     `*.stories.*` from production dependency checks.
+   - Do not use stories as proof that a core runtime component is RSC-safe.
 
 6. Verify the smallest relevant surface.
-    - Usually run `bun run build:ts` and `bun run check:lint` for story files.
-    - Run `bun run storybook:build` after Storybook layout, preview, Docs, CSS source, addon, or MDX/showcase changes.
-    - For preview, Docs, Vite plugin, or theme-addon changes, serve the static build with `bun run storybook:preview`
-      and check at least one ordinary story plus one Docs page.
-    - When Tailwind source detection changes, inspect both `dist/styles.css` and Storybook iframe CSS for the expected
-      package/story utility split.
+   - Usually run `bun run build:ts` and `bun run check:lint` for story files.
+   - Run `bun run storybook:build` after Storybook layout, preview, Docs, CSS source, addon, or MDX/showcase changes.
+   - For preview, Docs, Vite plugin, or theme-addon changes, serve the static build with `bun run storybook:preview`
+     and check at least one ordinary story plus one Docs page.
+   - When Tailwind source detection changes, inspect both `dist/styles.css` and Storybook iframe CSS for the expected
+     package/story utility split.
 
 ## Review Standard
 

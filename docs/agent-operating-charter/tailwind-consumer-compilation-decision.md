@@ -174,7 +174,7 @@ from a React entry. CSS consequently stays opt-in for package consumers, and the
 Both explicit settings change the defaults of this library build:
 
 | Setting              | Reason                                                                                                                                                                                                              |
-|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cssCodeSplit: true` | Library mode defaults to `false`. Vite rejects a CSS file in the bundler input map with splitting disabled. Enable it to emit the independent compiler-input asset.                                                 |
 | `cssMinify: false`   | The artifact contains Tailwind compiler instructions. Preserve them before consumer compilation; let the consumer optimize the final browser CSS. This does not change the CLI's `--minify` for ready-built styles. |
 
@@ -197,7 +197,7 @@ check exposed the missing CSS; merely rendering a story successfully did not est
 The final ownership is:
 
 | Surface                              | Tailwind responsibility                                                                 |
-|--------------------------------------|-----------------------------------------------------------------------------------------|
+| ------------------------------------ | --------------------------------------------------------------------------------------- |
 | Root `vite.config.ts`                | No Tailwind plugin. Bundle JS, declarations, and the uncompiled CSS input through Vite. |
 | `vitest.config.ts` Storybook project | Explicit `tailwindcss()` compiles preview CSS for browser tests.                        |
 | `.storybook/vite.config.ts`          | Its existing plugin compiles Storybook development and production preview CSS.          |
@@ -235,7 +235,7 @@ because library Header/Footer parts now own their required defaults, or reintrod
 ### Alternatives Considered
 
 | Alternative                                                                  | Why It Was Not Selected                                                                                                                                                                               |
-|------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Repair only Toast with width/importance/specificity changes                  | Can hide one failure while retaining independent utility ordering across all other components. The source recipe was not the causal defect.                                                           |
 | Reorder two completed stylesheets or rename their layers                     | Changes which whole utility set wins, without reconstructing one shared base/responsive/state order. Equal-layer ordering was already sufficient to reproduce the defect.                             |
 | Prefix every structural utility in component source                          | Requires source-wide changes and continuing prefix discipline in new components, adapters, and class composition. It violates the accepted ordinary-Tailwind authoring requirement.                   |

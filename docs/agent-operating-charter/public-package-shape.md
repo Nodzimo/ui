@@ -14,31 +14,31 @@
 ### Public Entrypoints
 
 - The public JavaScript API is split into two entrypoints:
-    - `@nodzimo/ui` for core/RSC-safe exports.
-    - `@nodzimo/ui/client` for client-boundary exports.
+  - `@nodzimo/ui` for core/RSC-safe exports.
+  - `@nodzimo/ui/client` for client-boundary exports.
 - The public CSS API is split by tool:
-    - `@nodzimo/ui/styles.css` is compiled runtime CSS for browsers.
-    - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for either component-style mode.
-    - `@nodzimo/ui/tailwind.css` is bundled compiler input for common Tailwind application/package compilation.
-    - `@nodzimo/ui/theme.css` is uncompiled theme metadata for a consumer Tailwind compiler.
+  - `@nodzimo/ui/styles.css` is compiled runtime CSS for browsers.
+  - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for either component-style mode.
+  - `@nodzimo/ui/tailwind.css` is bundled compiler input for common Tailwind application/package compilation.
+  - `@nodzimo/ui/theme.css` is uncompiled theme metadata for a consumer Tailwind compiler.
 - Consumers should import from public package entrypoints, not from `src` or deep internal paths.
 - `files` intentionally publishes runtime build output, the exact Tailwind compiler theme, and the AI-readable
   documentation corpus:
-    - `dist` contains the JS, declaration, browser CSS, bundled Tailwind input, and private chunk artifacts.
-    - `src/theme.css` is the one intentionally published compiler-source file. Do not publish the rest of `src`.
-    - `docs` contains versioned project doctrine and agent-operating documentation for local IDE and agent workflows.
-    - `AGENTS.md` is the root entrypoint for the Agent Operating Charter.
+  - `dist` contains the JS, declaration, browser CSS, bundled Tailwind input, and private chunk artifacts.
+  - `src/theme.css` is the one intentionally published compiler-source file. Do not publish the rest of `src`.
+  - `docs` contains versioned project doctrine and agent-operating documentation for local IDE and agent workflows.
+  - `AGENTS.md` is the root entrypoint for the Agent Operating Charter.
 - `README.md`, `LICENSE`, and `package.json` are included by package tooling automatically. Do not add duplicate
   entries for them unless a concrete pack inspection proves a tooling change.
 - The package export map is intentionally minimal:
-    - `exports["."].import` points to `dist/ui.js`.
-    - `exports["."].types` points to `dist/ui.d.ts`.
-    - `exports["./client"].import` points to `dist/client.js`.
-    - `exports["./client"].types` points to `dist/client.d.ts`.
-    - `exports["./styles.css"]` points to `dist/styles.css`.
-    - `exports["./globals.css"]` points to `dist/globals.css`.
-    - `exports["./tailwind.css"]` points to `dist/tailwind.css`.
-    - `exports["./theme.css"]` points to `src/theme.css` while exposing only the stable public alias.
+  - `exports["."].import` points to `dist/ui.js`.
+  - `exports["."].types` points to `dist/ui.d.ts`.
+  - `exports["./client"].import` points to `dist/client.js`.
+  - `exports["./client"].types` points to `dist/client.d.ts`.
+  - `exports["./styles.css"]` points to `dist/styles.css`.
+  - `exports["./globals.css"]` points to `dist/globals.css`.
+  - `exports["./tailwind.css"]` points to `dist/tailwind.css`.
+  - `exports["./theme.css"]` points to `src/theme.css` while exposing only the stable public alias.
 - Do not add documentation paths to `exports`. Markdown files are shipped as local package documentation, not as
   importable runtime API.
 - Public declaration files are bundled per public entrypoint. Keep `dist/ui.d.ts` for the root/RSC-safe entry

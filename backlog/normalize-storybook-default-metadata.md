@@ -1,6 +1,6 @@
 ---
-status: ready
----
+
+## status: ready
 
 # Normalize repeated Storybook default metadata
 

@@ -21,7 +21,7 @@ to copy later upstream changes without running the normal staged adaptation work
 `Label`, `Field`, and `FieldSet` own different layers:
 
 | Part       | Responsibility                                                                  | Does not do                                      |
-|------------|---------------------------------------------------------------------------------|--------------------------------------------------|
+| ---------- | ------------------------------------------------------------------------------- | ------------------------------------------------ |
 | `Label`    | Names one form control through the native `htmlFor` and control `id` contract   | Layout descriptions, errors, or field state      |
 | `Field`    | Composes one control with its label, description, error, orientation, and state | Store values, run validation, or submit a form   |
 | `FieldSet` | Semantically groups related controls with a `FieldLegend`                       | Replace the wrapper around each individual field |
@@ -119,10 +119,10 @@ The accepted public state markers are:
 
 ```ts
 type FieldProps = ComponentProps<'div'> &
-    VariantProps<typeof fieldVariants> & {
-    'data-disabled'?: boolean
-    'data-invalid'?: boolean
-}
+	VariantProps<typeof fieldVariants> & {
+		'data-disabled'?: boolean
+		'data-invalid'?: boolean
+	}
 ```
 
 This explicit addition closes a TypeScript contract gap. JSX permits hyphenated custom attributes, but
