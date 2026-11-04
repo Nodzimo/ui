@@ -72,7 +72,7 @@ function ProgressValue({
 		<ProgressPrimitive.Value
 			className={ccn(
 				className,
-				'ml-auto text-sm text-nui-muted-foreground tabular-nums',
+				'ms-auto text-sm text-nui-muted-foreground tabular-nums',
 			)}
 			data-slot={'progress-value'}
 			{...restProps}
