@@ -1,10 +1,14 @@
 import { type ComponentProps, useEffect, useRef } from 'react'
 import {
 	type DateRange as CalendarDateRange,
+	type ChevronProps,
 	type DayButton,
 	DayPicker,
 	getDefaultClassNames,
 	type Locale,
+	type RootProps,
+	useDayPicker,
+	type WeekNumberProps,
 } from 'react-day-picker'
 import {
 	Button,
@@ -165,58 +169,10 @@ function Calendar({
 				...classNames,
 			}}
 			components={{
-				Chevron: ({ className, orientation, ...restProps }) => {
-					if (orientation === 'left') {
-						return (
-							<ChevronLeftIcon
-								className={mcn('size-4 rtl:rotate-180', className)}
-								{...restProps}
-							/>
-						)
-					}
-
-					if (orientation === 'right') {
-						return (
-							<ChevronRightIcon
-								className={mcn('size-4 rtl:rotate-180', className)}
-								{...restProps}
-							/>
-						)
-					}
-
-					return (
-						<ChevronDownIcon
-							className={mcn('size-4', className)}
-							{...restProps}
-						/>
-					)
-				},
-				DayButton: ({ ...props }) => (
-					<CalendarDayButton locale={locale} {...props} />
-				),
-				Root: ({ className, rootRef, ...restProps }) => {
-					return (
-						<div
-							className={mcn(className)}
-							data-slot={'calendar'}
-							ref={rootRef}
-							{...restProps}
-						/>
-					)
-				},
-				WeekNumber: ({ children, ...restProps }) => {
-					return (
-						<td {...restProps}>
-							<div
-								className={
-									'flex size-(--cell-size) items-center justify-center text-center'
-								}
-							>
-								{children}
-							</div>
-						</td>
-					)
-				},
+				Chevron: CalendarChevron,
+				DayButton: CalendarDayButtonWithLocale,
+				Root: CalendarRoot,
+				WeekNumber: CalendarWeekNumber,
 				...components,
 			}}
 			formatters={{
@@ -228,6 +184,63 @@ function Calendar({
 			showOutsideDays={showOutsideDays}
 			{...restProps}
 		/>
+	)
+}
+
+function CalendarChevron({
+	className,
+	orientation,
+	...restProps
+}: ChevronProps) {
+	if (orientation === 'left') {
+		return (
+			<ChevronLeftIcon
+				className={mcn('size-4 rtl:rotate-180', className)}
+				{...restProps}
+			/>
+		)
+	}
+
+	if (orientation === 'right') {
+		return (
+			<ChevronRightIcon
+				className={mcn('size-4 rtl:rotate-180', className)}
+				{...restProps}
+			/>
+		)
+	}
+
+	return <ChevronDownIcon className={mcn('size-4', className)} {...restProps} />
+}
+
+function CalendarDayButtonWithLocale(props: ComponentProps<typeof DayButton>) {
+	const { dayPickerProps } = useDayPicker()
+
+	return <CalendarDayButton locale={dayPickerProps.locale} {...props} />
+}
+
+function CalendarRoot({ className, rootRef, ...restProps }: RootProps) {
+	return (
+		<div
+			className={mcn(className)}
+			data-slot={'calendar'}
+			ref={rootRef}
+			{...restProps}
+		/>
+	)
+}
+
+function CalendarWeekNumber({ children, ...restProps }: WeekNumberProps) {
+	return (
+		<td {...restProps}>
+			<div
+				className={
+					'flex size-(--cell-size) items-center justify-center text-center'
+				}
+			>
+				{children}
+			</div>
+		</td>
 	)
 }
 
