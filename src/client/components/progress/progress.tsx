@@ -1,12 +1,14 @@
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import { ccn } from '#lib'
 
+type ProgressProps = ProgressPrimitive.Root.Props
+
 function Progress({
 	className,
 	children,
 	value,
 	...restProps
-}: ProgressPrimitive.Root.Props) {
+}: ProgressProps) {
 	return (
 		<ProgressPrimitive.Root
 			className={ccn(className, 'flex flex-wrap gap-3')}
@@ -22,10 +24,9 @@ function Progress({
 	)
 }
 
-function ProgressTrack({
-	className,
-	...restProps
-}: ProgressPrimitive.Track.Props) {
+type ProgressTrackProps = ProgressPrimitive.Track.Props
+
+function ProgressTrack({ className, ...restProps }: ProgressTrackProps) {
 	return (
 		<ProgressPrimitive.Track
 			className={ccn(
@@ -38,10 +39,12 @@ function ProgressTrack({
 	)
 }
 
+type ProgressIndicatorProps = ProgressPrimitive.Indicator.Props
+
 function ProgressIndicator({
 	className,
 	...restProps
-}: ProgressPrimitive.Indicator.Props) {
+}: ProgressIndicatorProps) {
 	return (
 		<ProgressPrimitive.Indicator
 			className={ccn(className, 'h-full bg-nui-primary transition-all')}
@@ -51,10 +54,9 @@ function ProgressIndicator({
 	)
 }
 
-function ProgressLabel({
-	className,
-	...restProps
-}: ProgressPrimitive.Label.Props) {
+type ProgressLabelProps = ProgressPrimitive.Label.Props
+
+function ProgressLabel({ className, ...restProps }: ProgressLabelProps) {
 	return (
 		<ProgressPrimitive.Label
 			className={ccn(className, 'text-sm font-medium')}
@@ -64,10 +66,9 @@ function ProgressLabel({
 	)
 }
 
-function ProgressValue({
-	className,
-	...restProps
-}: ProgressPrimitive.Value.Props) {
+type ProgressValueProps = ProgressPrimitive.Value.Props
+
+function ProgressValue({ className, ...restProps }: ProgressValueProps) {
 	return (
 		<ProgressPrimitive.Value
 			className={ccn(
@@ -83,7 +84,12 @@ function ProgressValue({
 export {
 	Progress,
 	ProgressIndicator,
+	type ProgressIndicatorProps,
 	ProgressLabel,
+	type ProgressLabelProps,
+	type ProgressProps,
 	ProgressTrack,
+	type ProgressTrackProps,
 	ProgressValue,
+	type ProgressValueProps,
 }
