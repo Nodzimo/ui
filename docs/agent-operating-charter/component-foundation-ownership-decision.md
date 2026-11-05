@@ -194,6 +194,23 @@ overlay content is a separate presentation decision. Do not silently add `nui-li
 recipe while correcting a missing border/outline color. See the
 [NUI link decision](nui-link-foundation-decision.md) for the canonical appearance and scope semantics.
 
+### Tooltip And Sheet Styling Contracts
+
+TooltipTrigger follows the replaceable default-element contract, but Tooltip's `disabled` suppresses tooltip behavior;
+it does not disable the underlying button. Its native fallback therefore supplies the pointer cursor without a
+`state.disabled` test. SheetTrigger and SheetClose use Dialog's actual disabled button state and supply the pointer
+cursor only while enabled. All three supply native outline color only without `render`; replacements own presentation.
+
+TooltipContent and SheetContent retain a browser outline on their focusable popup elements, so each owns
+`outline-nui-ring/50`. This supplies color, not an additional focus ring. Tooltip owns its popup and arrow colors.
+SheetContent also owns `border-nui-border`: its side-specific selectors draw border widths and must not depend on an
+optional ancestor boundary scope for color. Their foreground and surface utilities already supply those defaults.
+
+Sheet's `left` and `right` sides remain physical placements, including motion and the border facing the page. Only
+the built-in close button follows inline end. Tooltip preserves the distinction between physical `left`/`right` and
+logical `inline-start`/`inline-end` for placement, arrow positioning, and motion. RTL adaptation must not reverse a
+consumer's explicitly physical side.
+
 ### Badge Browser Outline Contract
 
 shadcn documents rendering Badge as an anchor through `render`. Badge's recipe draws a focus ring but does not suppress
@@ -219,6 +236,10 @@ its browser outline), and why Card's ordinary non-focusable `div` parts receive 
 
 ### Sources
 
+- [shadcn Base UI Tooltip](https://ui.shadcn.com/docs/components/base/tooltip) and
+  [Base UI Tooltip](https://base-ui.com/react/components/tooltip): popup recipe and trigger-disabled semantics.
+- [shadcn Base UI Sheet](https://ui.shadcn.com/docs/components/base/sheet) and
+  [Base UI Dialog](https://base-ui.com/react/components/dialog): physical panel sides and native button state.
 - [shadcn Base UI Button](https://ui.shadcn.com/docs/components/base/button): Manual source and the Cursor section.
 - [shadcn Base UI Card](https://ui.shadcn.com/docs/components/base/card): Manual source, Footer border, and Header's
   conditional padding.

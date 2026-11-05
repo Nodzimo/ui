@@ -56,6 +56,17 @@ For generation details, see [Icon Generation](icon-generation.md).
 
 For import path rules, see [Internal Package Imports](internal-package-imports.md).
 
+### Hooks
+
+- Reusable public hooks belong in `src/client/hooks/<hook-name>/<hook-name>.ts`, with a focused folder `index.ts`.
+  Re-export them through `src/client/hooks/index.ts` and `src/client/index.ts` to the existing client entrypoint.
+- Component-specific hooks stay in their owner's folder; expose them through that folder only when the consumer API
+  needs them. Do not move component context hooks into the shared hooks surface merely because their names start with
+  `use`.
+- Export the deliberate consumer contract, not subscription helpers or implementation state. The first public hook's
+  constants, browser subscription, and SSR behavior are explained in the
+  [useIsMobile decision](use-is-mobile-contract-decision.md).
+
 ### Components And Barrels
 
 - Keep public exports flowing through barrels, but keep the public surface intentional.

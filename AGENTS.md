@@ -115,6 +115,9 @@ React Compiler output.
 
 See [docs/agent-operating-charter/core-vs-client.md](docs/agent-operating-charter/core-vs-client.md).
 
+The first public hook's API, media-query boundary, and SSR behavior are recorded in
+[the useIsMobile decision](docs/agent-operating-charter/use-is-mobile-contract-decision.md).
+
 ## RSC Boundary Incident: Lucide Spinner
 
 The Lucide Spinner incident records why core must avoid third-party icon/runtime code that can leak RSC-incompatible
