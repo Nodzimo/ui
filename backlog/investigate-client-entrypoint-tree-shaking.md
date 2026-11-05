@@ -9,13 +9,11 @@
 A Vite 8.3.5 SPA with React 19.2.8 and Base UI 1.7.0, built from a fresh package tarball, retained code attributed to 78
 Base UI modules when importing only `useIsMobile`, `MOBILE_BREAKPOINT`, and `MOBILE_MEDIA_QUERY`. Importing the existing
 `SHEET_CONTENT_SIDES` instead retained the same Base UI module set. A core-only `Card` consumer retained none.
-This is an observed client-entrypoint
-efficiency problem, not evidence that the new hook introduced Base UI dependencies.
+This is an observed client-entrypoint efficiency problem, not evidence that the new hook introduced Base UI dependencies.
 
-The package's own JS keeps runtime dependencies external; its root graph passed the client-leak audit and imported
-under `react-server`. Those boundary checks do not establish consumer tree-shaking efficiency. The exact retention
-cause remains unresolved; do not treat the two-entrypoint architecture or missing `sideEffects` metadata as a proven
-cause, or apply blanket metadata that could discard required initialization.
+The package's own JS keeps runtime dependencies external. That boundary does not establish consumer tree-shaking
+efficiency. The exact retention cause remains unresolved. Neither the two-entrypoint architecture nor missing
+`sideEffects` metadata is a proven cause; do not apply blanket metadata that could discard required initialization.
 
 ## Outcome
 

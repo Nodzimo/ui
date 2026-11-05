@@ -99,11 +99,8 @@ An isolated source copy reproduced the failure with documentation-only classes `
 | Markdown or MDX inside the package scan without its exclusion | Both classes were emitted into library CSS                                                  |
 | Same source with documentation excluded                       | Neither class was emitted; CSS was byte-identical to the build without the probe            |
 | Full static Storybook build with a test MDX page inside `src` | The page was indexed, its content was bundled, and both styles were generated for Storybook |
-| Existing Storybook entries                                    | Preserved                                                                                   |
 
-The actual failure was CSS pollution, not execution of code fences or declaration generation from prose. Library
-builds, strict public declaration checks, dependency checks, package inspection, and static Storybook builds also
-passed.
+The actual failure was CSS pollution, not execution of code fences or declaration generation from prose.
 The inspected library artifacts contained no documentation text or story imports; the colocated guide was absent from
 the package archive.
 

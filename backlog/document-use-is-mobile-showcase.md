@@ -6,8 +6,8 @@
 
 ## Context
 
-The public hook and its two constants are implemented and package-checked. Storybook needs a discoverable usage page
-following the existing Direction provider MDX showcase.
+The public hook and its two constants have no Storybook usage page. Use the existing Direction provider MDX showcase
+as the reference for placement and presentation.
 
 ## Outcome
 

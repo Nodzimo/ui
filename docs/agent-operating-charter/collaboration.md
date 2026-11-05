@@ -49,9 +49,12 @@ For story-specific controls guidance, see [Storybook Story Writing](storybook-st
 
 ### Markdown Documentation
 
-- Preserve durable contracts, confirmed causes, decisions, necessary alternatives, and meaningful verification
-  evidence. Do not record fruitless searches, routine investigation chronology, personal details, named private
-  consumers, machine-specific paths, or transient dependency reviews without an adopted decision.
+- Preserve the reasoning behind consequential decisions: constraints, considered alternatives, why the selected
+  approach fits, and when its assumptions cease to hold. Retain experimental evidence only when it explains that
+  reasoning or establishes a cause or compatibility limit. Routine successful checks belong in the work report;
+  unresolved work belongs in the backlog. Do not record fruitless searches, routine investigation chronology,
+  personal details, named private consumers, machine-specific paths, or transient dependency reviews without an adopted
+  decision.
 - Keep versioned provenance or incident timelines only when they are necessary to reproduce a failure, identify
   vendored source, or explain the accepted decision. Routine work history belongs in Git, not permanent guidance.
 - Keep technical decisions in their owning document and agent conduct rules in the operating charter. Do not add

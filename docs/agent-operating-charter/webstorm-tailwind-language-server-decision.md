@@ -134,8 +134,7 @@ returned no errors or warnings in the four components listed above. A separate L
 that false warnings disappeared while genuine conflicting colors were still reported. The project manifest and
 lockfile contained no language-server dependency, and the shared XML contained no personal paths.
 
-Package/CSS and static Storybook builds also passed during the Tailwind update. Editor diagnostics and compiler
-verification remain separate: future compiler updates still require
+Editor diagnostics and compiler verification remain separate: future compiler updates still require
 the [CSS artifact checks](verification.md#css-artifacts).
 
 To update the global server deliberately:

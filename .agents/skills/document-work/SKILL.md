@@ -8,11 +8,11 @@ description: Document completed session work and reconcile durable repository kn
 
 ## Outcome
 
-Preserve the useful results of the requested session in repository documentation so a new reader can understand the
-current contract, its reasons, supporting evidence, and remaining work without the conversation. Complete the writing
+Preserve the reasoning needed to revisit the session's consequential decisions without repeating the investigation:
+the constraints, alternatives, chosen approach, and evidence that explains the choice. Complete the writing
 and the coverage review in one invocation; do not wait for a separate request to check for omissions.
 
-The primary output is durable project knowledge for future agents and maintainers. Follow local language and editorial
+The primary output is durable project knowledge. Follow local language and editorial
 policy. Separate end-user guides, translations, and release notes remain separate tasks unless explicitly requested.
 
 This skill is portable. Discover the current repository's instructions, documentation owners, language, naming, and
@@ -38,7 +38,7 @@ session. Inspect the current changes and the implemented state; use targeted his
 work when needed.
 
 Build a temporary coverage inventory of meaningful topics: implemented behavior and public contracts, accepted
-decisions and their reasons, confirmed incident causes, consequential alternatives, verification evidence, and open
+decisions and their reasons, confirmed incident causes, consequential alternatives, decision-relevant evidence, and open
 questions. For each topic, track its evidence, owning document, and disposition: update, create, already covered,
 exclude, or unresolved. Keep this working inventory out of permanent documentation unless it is itself useful there.
 
@@ -48,9 +48,9 @@ present proposals or unresolved questions as accepted guidance.
 
 ### 2. Select Durable Knowledge
 
-Before drafting each proposed addition, identify what a future maintainer would miss from discoverable code and existing
-documentation, and what maintenance decision that missing knowledge changes. If it only restates a standard procedure,
-lists the implementation, or reports successful completion, omit it. An empty useful delta is a valid result.
+Before drafting each proposed addition, identify which decision, constraint, or rejected alternative would otherwise
+need to be reconstructed from the conversation. If the passage only restates discoverable code, a standard procedure,
+or successful completion, omit it. An empty useful delta is a valid result.
 
 Retain information that passes this test, such as:
 
@@ -58,7 +58,16 @@ Retain information that passes this test, such as:
 - why the accepted decision fits those constraints;
 - confirmed causes and prevention mechanisms for meaningful incidents;
 - rejected alternatives when their tradeoffs prevent repeating a plausible mistake;
-- reproducible checks, meaningful results, limitations, and relevant primary sources.
+- experiments or source evidence that explain a choice, establish a cause, or bound a consequential claim.
+
+Apply this admission test to every proposed test result: what did it establish, and which decision or limitation does
+that finding explain? Keep only the evidence needed for that connection. Ordinary lint, typecheck, build, and package
+success belongs in the completion report, not a permanent verification section. Preserve diagnostic experiments even
+when they passed if the result distinguishes alternatives or explains a required safeguard.
+
+- Exclude: "Typecheck, build, and package checks passed." This reports execution, without explaining a decision.
+- Retain: "Source types passed while emitted declarations failed; generated declarations therefore need their own
+  consumer check." The comparison explains why a source-only gate is insufficient.
 
 Exclude routine investigation logs, fruitless searches, conversational admonitions, personal details, private consumer
 identities, machine-specific paths, and transient dependency reviews that produced no adopted decision. Retain dates,
@@ -104,9 +113,10 @@ at handoff. Do not bury future work in permanent guidance or treat a final chat 
 
 Perform a separate review after writing:
 
-- **Necessity and fit:** read each added passage with its surrounding document. Remove routine work summaries,
-  repeated rules, and code inventories that do not explain a non-obvious contract, decision, or exception. Accurate
-  facts and working links do not establish that a passage belongs in permanent documentation.
+- **Necessity and fit:** apply the admission test from step 2 to every added passage, including evidence sections.
+  Would deleting it remove an explanation of a decision, constraint, cause, or necessary alternative, or only proof
+  that work was performed? Remove the latter. Check the actual prose rather than treating valid links, accurate facts,
+  or a completed checklist as evidence of editorial quality.
 - **Work to docs:** revisit the session inventory. Every retained topic has an accurate, discoverable owner; every
   exclusion has a defensible reason; consequential remaining work has a resumable record or an explicit preservation
   gap.
@@ -132,6 +142,8 @@ Report briefly:
 - what knowledge was preserved and where;
 - what consistency and navigation checks were performed;
 - where remaining work is recorded, and any preservation gap or unresolved decision.
+
+Keep ordinary command outcomes in this report; do not copy them into the permanent documents as a completion record.
 
 When requested, propose a commit message for the actual changes using local conventions. Do not create a commit.
 
