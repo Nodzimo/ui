@@ -1,26 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const MOBILE_BREAKPOINT = 768
+const MOBILE_QUERY = `(width < ${MOBILE_BREAKPOINT}px)`
 
-export function useIsMobile() {
-	const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined)
+function subscribe(onStoreChange: () => void) {
+	const mediaQueryList = window.matchMedia(MOBILE_QUERY)
 
-	useEffect(() => {
-		const mediaQueryList = window.matchMedia(
-			`(max-width: ${MOBILE_BREAKPOINT - 1}px)`,
-		)
+	mediaQueryList.addEventListener('change', onStoreChange)
 
-		const onChange = () => {
-			setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-		}
+	return () => {
+		mediaQueryList.removeEventListener('change', onStoreChange)
+	}
+}
 
-		mediaQueryList.addEventListener('change', onChange)
+function getSnapshot(): boolean {
+	return window.matchMedia(MOBILE_QUERY).matches
+}
 
-		// biome-ignore lint/nursery/useReactCompiler: preserve upstream initialization until subscription adaptation
-		setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+function getServerSnapshot(): boolean {
+	return false
+}
 
-		return () => mediaQueryList.removeEventListener('change', onChange)
-	}, [])
-
-	return !!isMobile
+export function useIsMobile(): boolean {
+	return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
