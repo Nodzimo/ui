@@ -58,8 +58,8 @@ function SheetContent({
 					className,
 					'fixed z-50 flex flex-col',
 					'gap-4',
-					'text-popover-foreground text-sm',
-					'bg-popover bg-clip-padding shadow-lg',
+					'text-sm text-nui-popover-foreground',
+					'bg-nui-popover bg-clip-padding shadow-lg',
 					'transition duration-200 ease-in-out',
 					'data-ending-style:opacity-0 data-starting-style:opacity-0',
 					'data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t',
@@ -122,7 +122,7 @@ function SheetTitle({ className, ...restProps }: SheetPrimitive.Title.Props) {
 		<SheetPrimitive.Title
 			className={ccn(
 				className,
-				'cn-font-heading text-foreground text-base font-medium',
+				'font-nui-heading text-base font-medium text-nui-foreground',
 			)}
 			data-slot={'sheet-title'}
 			{...restProps}
@@ -136,7 +136,7 @@ function SheetDescription({
 }: SheetPrimitive.Description.Props) {
 	return (
 		<SheetPrimitive.Description
-			className={ccn(className, 'text-muted-foreground text-sm')}
+			className={ccn(className, 'text-sm text-nui-muted-foreground')}
 			data-slot={'sheet-description'}
 			{...restProps}
 		/>
