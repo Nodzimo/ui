@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react'
 
 const MOBILE_BREAKPOINT = 768
-const MOBILE_QUERY = `(width < ${MOBILE_BREAKPOINT}px)`
+const MOBILE_MEDIA_QUERY = `(width < ${MOBILE_BREAKPOINT}px)`
 
 function subscribe(onStoreChange: () => void) {
-	const mediaQueryList = window.matchMedia(MOBILE_QUERY)
+	const mediaQueryList = window.matchMedia(MOBILE_MEDIA_QUERY)
 
 	mediaQueryList.addEventListener('change', onStoreChange)
 
@@ -14,13 +14,15 @@ function subscribe(onStoreChange: () => void) {
 }
 
 function getSnapshot(): boolean {
-	return window.matchMedia(MOBILE_QUERY).matches
+	return window.matchMedia(MOBILE_MEDIA_QUERY).matches
 }
 
 function getServerSnapshot(): boolean {
 	return false
 }
 
-export function useIsMobile(): boolean {
+function useIsMobile(): boolean {
 	return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
+
+export { MOBILE_BREAKPOINT, MOBILE_MEDIA_QUERY, useIsMobile }
