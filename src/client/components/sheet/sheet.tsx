@@ -4,15 +4,23 @@ import { Button } from '#client/components/button'
 import { XIcon } from '#core/icons'
 import { ccn, mcn } from '#lib'
 
-function Sheet({ ...props }: SheetPrimitive.Root.Props) {
+type SheetProps = SheetPrimitive.Root.Props
+
+type SheetModal = NonNullable<SheetProps['modal']>
+
+const SHEET_MODAL_MODES = Object.freeze([
+	true,
+	false,
+	'trap-focus',
+] as const satisfies readonly SheetModal[])
+
+function Sheet({ ...props }: SheetProps) {
 	return <SheetPrimitive.Root data-slot={'sheet'} {...props} />
 }
 
-function SheetTrigger({
-	className,
-	render,
-	...restProps
-}: SheetPrimitive.Trigger.Props) {
+type SheetTriggerProps = SheetPrimitive.Trigger.Props
+
+function SheetTrigger({ className, render, ...restProps }: SheetTriggerProps) {
 	return (
 		<SheetPrimitive.Trigger
 			className={(state) =>
@@ -29,11 +37,9 @@ function SheetTrigger({
 	)
 }
 
-function SheetClose({
-	className,
-	render,
-	...restProps
-}: SheetPrimitive.Close.Props) {
+type SheetCloseProps = SheetPrimitive.Close.Props
+
+function SheetClose({ className, render, ...restProps }: SheetCloseProps) {
 	return (
 		<SheetPrimitive.Close
 			className={(state) =>
@@ -74,16 +80,27 @@ function SheetOverlay({
 	)
 }
 
+const SHEET_CONTENT_SIDES = Object.freeze([
+	'top',
+	'right',
+	'bottom',
+	'left',
+] as const)
+
+type SheetContentSide = (typeof SHEET_CONTENT_SIDES)[number]
+
+type SheetContentProps = SheetPrimitive.Popup.Props & {
+	side?: SheetContentSide
+	showCloseButton?: boolean
+}
+
 function SheetContent({
 	className,
 	children,
 	side = 'right',
 	showCloseButton = true,
 	...restProps
-}: SheetPrimitive.Popup.Props & {
-	side?: 'top' | 'right' | 'bottom' | 'left'
-	showCloseButton?: boolean
-}) {
+}: SheetContentProps) {
 	return (
 		<SheetPortal>
 			<SheetOverlay />
@@ -132,7 +149,9 @@ function SheetContent({
 	)
 }
 
-function SheetHeader({ className, ...restProps }: ComponentProps<'div'>) {
+type SheetHeaderProps = ComponentProps<'div'>
+
+function SheetHeader({ className, ...restProps }: SheetHeaderProps) {
 	return (
 		<div
 			className={mcn('flex flex-col gap-0.5 p-4', className)}
@@ -142,7 +161,9 @@ function SheetHeader({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
-function SheetFooter({ className, ...restProps }: ComponentProps<'div'>) {
+type SheetFooterProps = ComponentProps<'div'>
+
+function SheetFooter({ className, ...restProps }: SheetFooterProps) {
 	return (
 		<div
 			className={mcn('mt-auto flex flex-col gap-2 p-4', className)}
@@ -152,7 +173,9 @@ function SheetFooter({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
-function SheetTitle({ className, ...restProps }: SheetPrimitive.Title.Props) {
+type SheetTitleProps = SheetPrimitive.Title.Props
+
+function SheetTitle({ className, ...restProps }: SheetTitleProps) {
 	return (
 		<SheetPrimitive.Title
 			className={ccn(
@@ -165,10 +188,9 @@ function SheetTitle({ className, ...restProps }: SheetPrimitive.Title.Props) {
 	)
 }
 
-function SheetDescription({
-	className,
-	...restProps
-}: SheetPrimitive.Description.Props) {
+type SheetDescriptionProps = SheetPrimitive.Description.Props
+
+function SheetDescription({ className, ...restProps }: SheetDescriptionProps) {
 	return (
 		<SheetPrimitive.Description
 			className={ccn(className, 'text-sm text-nui-muted-foreground')}
@@ -179,12 +201,24 @@ function SheetDescription({
 }
 
 export {
+	SHEET_CONTENT_SIDES,
+	SHEET_MODAL_MODES,
 	Sheet,
 	SheetClose,
+	type SheetCloseProps,
 	SheetContent,
+	type SheetContentProps,
+	type SheetContentSide,
 	SheetDescription,
+	type SheetDescriptionProps,
 	SheetFooter,
+	type SheetFooterProps,
 	SheetHeader,
+	type SheetHeaderProps,
+	type SheetModal,
+	type SheetProps,
 	SheetTitle,
+	type SheetTitleProps,
 	SheetTrigger,
+	type SheetTriggerProps,
 }
