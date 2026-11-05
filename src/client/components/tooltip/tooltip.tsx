@@ -18,8 +18,24 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
 	return <TooltipPrimitive.Root data-slot={'tooltip'} {...props} />
 }
 
-function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
-	return <TooltipPrimitive.Trigger data-slot={'tooltip-trigger'} {...props} />
+function TooltipTrigger({
+	className,
+	render,
+	...restProps
+}: TooltipPrimitive.Trigger.Props) {
+	return (
+		<TooltipPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'cursor-pointer outline-nui-ring/50',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'tooltip-trigger'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 function TooltipContent({
@@ -50,7 +66,7 @@ function TooltipContent({
 						'z-50 inline-flex w-fit max-w-xs items-center',
 						'gap-1.5 px-3 py-1.5',
 						'text-xs text-nui-background',
-						'rounded-nui-md',
+						'rounded-nui-md outline-nui-ring/50',
 						'origin-(--transform-origin) bg-nui-foreground',
 						'has-data-[slot=kbd]:pe-1.5',
 						'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
