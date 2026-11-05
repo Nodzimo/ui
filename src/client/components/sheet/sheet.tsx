@@ -8,12 +8,46 @@ function Sheet({ ...props }: SheetPrimitive.Root.Props) {
 	return <SheetPrimitive.Root data-slot={'sheet'} {...props} />
 }
 
-function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
-	return <SheetPrimitive.Trigger data-slot={'sheet-trigger'} {...props} />
+function SheetTrigger({
+	className,
+	render,
+	...restProps
+}: SheetPrimitive.Trigger.Props) {
+	return (
+		<SheetPrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'sheet-trigger'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
-function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
-	return <SheetPrimitive.Close data-slot={'sheet-close'} {...props} />
+function SheetClose({
+	className,
+	render,
+	...restProps
+}: SheetPrimitive.Close.Props) {
+	return (
+		<SheetPrimitive.Close
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null && !state.disabled && 'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
+			data-slot={'sheet-close'}
+			render={render}
+			{...restProps}
+		/>
+	)
 }
 
 function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
@@ -59,6 +93,7 @@ function SheetContent({
 					'fixed z-50 flex flex-col',
 					'gap-4',
 					'text-sm text-nui-popover-foreground',
+					'border-nui-border outline-nui-ring/50',
 					'bg-nui-popover bg-clip-padding shadow-lg',
 					'transition duration-200 ease-in-out',
 					'data-ending-style:opacity-0 data-starting-style:opacity-0',
