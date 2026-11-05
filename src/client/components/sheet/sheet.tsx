@@ -82,7 +82,7 @@ function SheetContent({
 						data-slot={'sheet-close'}
 						render={
 							<Button
-								className={'absolute top-3 right-3'}
+								className={'absolute inset-e-3 top-3'}
 								size={'icon-sm'}
 								variant={'ghost'}
 							>
