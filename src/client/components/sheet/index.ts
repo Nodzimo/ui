@@ -1,12 +1,8 @@
 export {
-	SHEET_CONTENT_SIDES,
 	SHEET_MODAL_MODES,
 	Sheet,
 	SheetClose,
 	type SheetCloseProps,
-	SheetContent,
-	type SheetContentProps,
-	type SheetContentSide,
 	SheetDescription,
 	type SheetDescriptionProps,
 	SheetFooter,
@@ -20,3 +16,9 @@ export {
 	SheetTrigger,
 	type SheetTriggerProps,
 } from './sheet'
+export {
+	SHEET_CONTENT_SIDES,
+	SheetContent,
+	type SheetContentProps,
+	type SheetContentSide,
+} from './sheet-content'
