@@ -1,6 +1,16 @@
 export {
+	TOOLTIP_CONTENT_ALIGNS,
+	TOOLTIP_CONTENT_SIDES,
+	TOOLTIP_TRACK_CURSOR_AXES,
 	Tooltip,
 	TooltipContent,
+	type TooltipContentAlign,
+	type TooltipContentProps,
+	type TooltipContentSide,
+	type TooltipProps,
 	TooltipProvider,
+	type TooltipProviderProps,
+	type TooltipTrackCursorAxis,
 	TooltipTrigger,
+	type TooltipTriggerProps,
 } from './tooltip'

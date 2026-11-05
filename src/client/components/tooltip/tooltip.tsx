@@ -1,10 +1,9 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
 import { ccn, mcn } from '#lib'
 
-function TooltipProvider({
-	delay = 0,
-	...restProps
-}: TooltipPrimitive.Provider.Props) {
+type TooltipProviderProps = TooltipPrimitive.Provider.Props
+
+function TooltipProvider({ delay = 0, ...restProps }: TooltipProviderProps) {
 	return (
 		<TooltipPrimitive.Provider
 			data-slot={'tooltip-provider'}
@@ -14,15 +13,28 @@ function TooltipProvider({
 	)
 }
 
-function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
+type TooltipProps = TooltipPrimitive.Root.Props
+
+type TooltipTrackCursorAxis = NonNullable<TooltipProps['trackCursorAxis']>
+
+const TOOLTIP_TRACK_CURSOR_AXES = Object.freeze([
+	'none',
+	'x',
+	'y',
+	'both',
+] as const satisfies readonly TooltipTrackCursorAxis[])
+
+function Tooltip({ ...props }: TooltipProps) {
 	return <TooltipPrimitive.Root data-slot={'tooltip'} {...props} />
 }
+
+type TooltipTriggerProps = TooltipPrimitive.Trigger.Props
 
 function TooltipTrigger({
 	className,
 	render,
 	...restProps
-}: TooltipPrimitive.Trigger.Props) {
+}: TooltipTriggerProps) {
 	return (
 		<TooltipPrimitive.Trigger
 			className={(state) =>
@@ -38,6 +50,33 @@ function TooltipTrigger({
 	)
 }
 
+type TooltipContentSide = NonNullable<TooltipPrimitive.Positioner.Props['side']>
+
+const TOOLTIP_CONTENT_SIDES = Object.freeze([
+	'top',
+	'bottom',
+	'left',
+	'right',
+	'inline-end',
+	'inline-start',
+] as const satisfies readonly TooltipContentSide[])
+
+type TooltipContentAlign = NonNullable<
+	TooltipPrimitive.Positioner.Props['align']
+>
+
+const TOOLTIP_CONTENT_ALIGNS = Object.freeze([
+	'start',
+	'center',
+	'end',
+] as const satisfies readonly TooltipContentAlign[])
+
+type TooltipContentProps = TooltipPrimitive.Popup.Props &
+	Pick<
+		TooltipPrimitive.Positioner.Props,
+		'align' | 'alignOffset' | 'side' | 'sideOffset'
+	>
+
 function TooltipContent({
 	className,
 	side = 'top',
@@ -46,11 +85,7 @@ function TooltipContent({
 	alignOffset = 0,
 	children,
 	...restProps
-}: TooltipPrimitive.Popup.Props &
-	Pick<
-		TooltipPrimitive.Positioner.Props,
-		'align' | 'alignOffset' | 'side' | 'sideOffset'
-	>) {
+}: TooltipContentProps) {
 	return (
 		<TooltipPrimitive.Portal>
 			<TooltipPrimitive.Positioner
@@ -99,4 +134,19 @@ function TooltipContent({
 	)
 }
 
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
+export {
+	TOOLTIP_CONTENT_ALIGNS,
+	TOOLTIP_CONTENT_SIDES,
+	TOOLTIP_TRACK_CURSOR_AXES,
+	Tooltip,
+	TooltipContent,
+	type TooltipContentAlign,
+	type TooltipContentProps,
+	type TooltipContentSide,
+	type TooltipProps,
+	TooltipProvider,
+	type TooltipProviderProps,
+	type TooltipTrackCursorAxis,
+	TooltipTrigger,
+	type TooltipTriggerProps,
+}
