@@ -67,7 +67,7 @@ function SidebarProvider({
 	className,
 	style,
 	children,
-	...props
+	...restProps
 }: ComponentProps<'div'> & {
 	defaultOpen?: boolean
 	open?: boolean
@@ -145,7 +145,7 @@ function SidebarProvider({
 					'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full',
 					className,
 				)}
-				data-slot='sidebar-wrapper'
+				data-slot={'sidebar-wrapper'}
 				style={
 					{
 						'--sidebar-width': SIDEBAR_WIDTH,
@@ -153,7 +153,7 @@ function SidebarProvider({
 						...style,
 					} as CSSProperties
 				}
-				{...props}
+				{...restProps}
 			>
 				{children}
 			</div>
@@ -168,7 +168,7 @@ function Sidebar({
 	className,
 	children,
 	dir,
-	...props
+	...restProps
 }: ComponentProps<'div'> & {
 	side?: 'left' | 'right'
 	variant?: 'sidebar' | 'floating' | 'inset'
@@ -183,8 +183,8 @@ function Sidebar({
 					'bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col',
 					className,
 				)}
-				data-slot='sidebar'
-				{...props}
+				data-slot={'sidebar'}
+				{...restProps}
 			>
 				{children}
 			</div>
@@ -193,12 +193,14 @@ function Sidebar({
 
 	if (isMobile) {
 		return (
-			<Sheet onOpenChange={setOpenMobile} open={openMobile} {...props}>
+			<Sheet onOpenChange={setOpenMobile} open={openMobile} {...restProps}>
 				<SheetContent
-					className='bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden'
-					data-mobile='true'
-					data-sidebar='sidebar'
-					data-slot='sidebar'
+					className={
+						'bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden'
+					}
+					data-mobile={'true'}
+					data-sidebar={'sidebar'}
+					data-slot={'sidebar'}
 					dir={dir}
 					side={side}
 					style={
@@ -207,11 +209,11 @@ function Sidebar({
 						} as CSSProperties
 					}
 				>
-					<SheetHeader className='sr-only'>
+					<SheetHeader className={'sr-only'}>
 						<SheetTitle>Sidebar</SheetTitle>
 						<SheetDescription>Displays the mobile sidebar.</SheetDescription>
 					</SheetHeader>
-					<div className='flex size-full flex-col'>{children}</div>
+					<div className={'flex size-full flex-col'}>{children}</div>
 				</SheetContent>
 			</Sheet>
 		)
@@ -219,10 +221,10 @@ function Sidebar({
 
 	return (
 		<div
-			className='group peer text-sidebar-foreground hidden md:block'
+			className={'group peer text-sidebar-foreground hidden md:block'}
 			data-collapsible={state === 'collapsed' ? collapsible : ''}
 			data-side={side}
-			data-slot='sidebar'
+			data-slot={'sidebar'}
 			data-state={state}
 			data-variant={variant}
 		>
@@ -236,7 +238,7 @@ function Sidebar({
 						? 'group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]'
 						: 'group-data-[collapsible=icon]:w-(--sidebar-width-icon)',
 				)}
-				data-slot='sidebar-gap'
+				data-slot={'sidebar-gap'}
 			/>
 			<div
 				className={mcn(
@@ -248,13 +250,15 @@ function Sidebar({
 					className,
 				)}
 				data-side={side}
-				data-slot='sidebar-container'
-				{...props}
+				data-slot={'sidebar-container'}
+				{...restProps}
 			>
 				<div
-					className='bg-sidebar group-data-[variant=floating]:ring-sidebar-border flex size-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1'
-					data-sidebar='sidebar'
-					data-slot='sidebar-inner'
+					className={
+						'bg-sidebar group-data-[variant=floating]:ring-sidebar-border flex size-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1'
+					}
+					data-sidebar={'sidebar'}
+					data-slot={'sidebar-inner'}
 				>
 					{children}
 				</div>
@@ -266,35 +270,35 @@ function Sidebar({
 function SidebarTrigger({
 	className,
 	onClick,
-	...props
+	...restProps
 }: ComponentProps<typeof Button>) {
 	const { toggleSidebar } = useSidebar()
 
 	return (
 		<Button
 			className={mcn(className)}
-			data-sidebar='trigger'
-			data-slot='sidebar-trigger'
+			data-sidebar={'trigger'}
+			data-slot={'sidebar-trigger'}
 			onClick={(event) => {
 				onClick?.(event)
 				toggleSidebar()
 			}}
-			size='icon-sm'
-			variant='ghost'
-			{...props}
+			size={'icon-sm'}
+			variant={'ghost'}
+			{...restProps}
 		>
-			<PanelLeftIcon className='cn-rtl-flip' />
-			<span className='sr-only'>Toggle Sidebar</span>
+			<PanelLeftIcon className={'cn-rtl-flip'} />
+			<span className={'sr-only'}>Toggle Sidebar</span>
 		</Button>
 	)
 }
 
-function SidebarRail({ className, ...props }: ComponentProps<'button'>) {
+function SidebarRail({ className, ...restProps }: ComponentProps<'button'>) {
 	const { toggleSidebar } = useSidebar()
 
 	return (
 		<button
-			aria-label='Toggle Sidebar'
+			aria-label={'Toggle Sidebar'}
 			className={mcn(
 				'hover:after:bg-sidebar-border absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:inset-s-1/2 after:w-0.5 sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2',
 				'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',
@@ -304,97 +308,100 @@ function SidebarRail({ className, ...props }: ComponentProps<'button'>) {
 				'[[data-side=right][data-collapsible=offcanvas]_&]:-left-2',
 				className,
 			)}
-			data-sidebar='rail'
-			data-slot='sidebar-rail'
+			data-sidebar={'rail'}
+			data-slot={'sidebar-rail'}
 			onClick={toggleSidebar}
 			tabIndex={-1}
-			title='Toggle Sidebar'
-			{...props}
+			title={'Toggle Sidebar'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
+function SidebarInset({ className, ...restProps }: ComponentProps<'main'>) {
 	return (
 		<main
 			className={mcn(
 				'bg-background relative flex w-full flex-1 flex-col md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
 				className,
 			)}
-			data-slot='sidebar-inset'
-			{...props}
+			data-slot={'sidebar-inset'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarInput({ className, ...props }: ComponentProps<typeof Input>) {
+function SidebarInput({
+	className,
+	...restProps
+}: ComponentProps<typeof Input>) {
 	return (
 		<Input
 			className={mcn('bg-background h-8 w-full shadow-none', className)}
-			data-sidebar='input'
-			data-slot='sidebar-input'
-			{...props}
+			data-sidebar={'input'}
+			data-slot={'sidebar-input'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {
+function SidebarHeader({ className, ...restProps }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn('flex flex-col gap-2 p-2', className)}
-			data-sidebar='header'
-			data-slot='sidebar-header'
-			{...props}
+			data-sidebar={'header'}
+			data-slot={'sidebar-header'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarFooter({ className, ...props }: ComponentProps<'div'>) {
+function SidebarFooter({ className, ...restProps }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn('flex flex-col gap-2 p-2', className)}
-			data-sidebar='footer'
-			data-slot='sidebar-footer'
-			{...props}
+			data-sidebar={'footer'}
+			data-slot={'sidebar-footer'}
+			{...restProps}
 		/>
 	)
 }
 
 function SidebarSeparator({
 	className,
-	...props
+	...restProps
 }: ComponentProps<typeof Separator>) {
 	return (
 		<Separator
 			className={mcn('bg-sidebar-border mx-2 w-auto', className)}
-			data-sidebar='separator'
-			data-slot='sidebar-separator'
-			{...props}
+			data-sidebar={'separator'}
+			data-slot={'sidebar-separator'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarContent({ className, ...props }: ComponentProps<'div'>) {
+function SidebarContent({ className, ...restProps }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn(
 				'no-scrollbar flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden',
 				className,
 			)}
-			data-sidebar='content'
-			data-slot='sidebar-content'
-			{...props}
+			data-sidebar={'content'}
+			data-slot={'sidebar-content'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarGroup({ className, ...props }: ComponentProps<'div'>) {
+function SidebarGroup({ className, ...restProps }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn('relative flex w-full min-w-0 flex-col p-2', className)}
-			data-sidebar='group'
-			data-slot='sidebar-group'
-			{...props}
+			data-sidebar={'group'}
+			data-slot={'sidebar-group'}
+			{...restProps}
 		/>
 	)
 }
@@ -402,7 +409,7 @@ function SidebarGroup({ className, ...props }: ComponentProps<'div'>) {
 function SidebarGroupLabel({
 	className,
 	render,
-	...props
+	...restProps
 }: useRender.ComponentProps<'div'> & ComponentProps<'div'>) {
 	return useRender({
 		defaultTagName: 'div',
@@ -413,7 +420,7 @@ function SidebarGroupLabel({
 					className,
 				),
 			},
-			props,
+			restProps,
 		),
 		render,
 		state: {
@@ -426,7 +433,7 @@ function SidebarGroupLabel({
 function SidebarGroupAction({
 	className,
 	render,
-	...props
+	...restProps
 }: useRender.ComponentProps<'button'> & ComponentProps<'button'>) {
 	return useRender({
 		defaultTagName: 'button',
@@ -437,7 +444,7 @@ function SidebarGroupAction({
 					className,
 				),
 			},
-			props,
+			restProps,
 		),
 		render,
 		state: {
@@ -447,35 +454,38 @@ function SidebarGroupAction({
 	})
 }
 
-function SidebarGroupContent({ className, ...props }: ComponentProps<'div'>) {
+function SidebarGroupContent({
+	className,
+	...restProps
+}: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn('w-full text-sm', className)}
-			data-sidebar='group-content'
-			data-slot='sidebar-group-content'
-			{...props}
+			data-sidebar={'group-content'}
+			data-slot={'sidebar-group-content'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarMenu({ className, ...props }: ComponentProps<'ul'>) {
+function SidebarMenu({ className, ...restProps }: ComponentProps<'ul'>) {
 	return (
 		<ul
 			className={mcn('flex w-full min-w-0 flex-col gap-0', className)}
-			data-sidebar='menu'
-			data-slot='sidebar-menu'
-			{...props}
+			data-sidebar={'menu'}
+			data-slot={'sidebar-menu'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarMenuItem({ className, ...props }: ComponentProps<'li'>) {
+function SidebarMenuItem({ className, ...restProps }: ComponentProps<'li'>) {
 	return (
 		<li
 			className={mcn('group/menu-item relative', className)}
-			data-sidebar='menu-item'
-			data-slot='sidebar-menu-item'
-			{...props}
+			data-sidebar={'menu-item'}
+			data-slot={'sidebar-menu-item'}
+			{...restProps}
 		/>
 	)
 }
@@ -509,7 +519,7 @@ function SidebarMenuButton({
 	size = 'default',
 	tooltip,
 	className,
-	...props
+	...restProps
 }: useRender.ComponentProps<'button'> &
 	ComponentProps<'button'> & {
 		isActive?: boolean
@@ -523,7 +533,7 @@ function SidebarMenuButton({
 			{
 				className: mcn(sidebarMenuButtonVariants({ size, variant }), className),
 			},
-			props,
+			restProps,
 		),
 		render: !tooltip ? render : <TooltipTrigger render={render} />,
 		state: {
@@ -548,9 +558,9 @@ function SidebarMenuButton({
 		<Tooltip>
 			{comp}
 			<TooltipContent
-				align='center'
+				align={'center'}
 				hidden={state !== 'collapsed' || isMobile}
-				side='right'
+				side={'right'}
 				{...tooltip}
 			/>
 		</Tooltip>
@@ -561,7 +571,7 @@ function SidebarMenuAction({
 	className,
 	render,
 	showOnHover = false,
-	...props
+	...restProps
 }: useRender.ComponentProps<'button'> &
 	ComponentProps<'button'> & {
 		showOnHover?: boolean
@@ -577,7 +587,7 @@ function SidebarMenuAction({
 					className,
 				),
 			},
-			props,
+			restProps,
 		),
 		render,
 		state: {
@@ -587,16 +597,16 @@ function SidebarMenuAction({
 	})
 }
 
-function SidebarMenuBadge({ className, ...props }: ComponentProps<'div'>) {
+function SidebarMenuBadge({ className, ...restProps }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn(
 				'text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums select-none group-data-[collapsible=icon]:hidden peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1',
 				className,
 			)}
-			data-sidebar='menu-badge'
-			data-slot='sidebar-menu-badge'
-			{...props}
+			data-sidebar={'menu-badge'}
+			data-slot={'sidebar-menu-badge'}
+			{...restProps}
 		/>
 	)
 }
@@ -604,7 +614,7 @@ function SidebarMenuBadge({ className, ...props }: ComponentProps<'div'>) {
 function SidebarMenuSkeleton({
 	className,
 	showIcon = false,
-	...props
+	...restProps
 }: ComponentProps<'div'> & {
 	showIcon?: boolean
 }) {
@@ -616,19 +626,19 @@ function SidebarMenuSkeleton({
 	return (
 		<div
 			className={mcn('flex h-8 items-center gap-2 rounded-md px-2', className)}
-			data-sidebar='menu-skeleton'
-			data-slot='sidebar-menu-skeleton'
-			{...props}
+			data-sidebar={'menu-skeleton'}
+			data-slot={'sidebar-menu-skeleton'}
+			{...restProps}
 		>
 			{showIcon && (
 				<Skeleton
-					className='size-4 rounded-md'
-					data-sidebar='menu-skeleton-icon'
+					className={'size-4 rounded-md'}
+					data-sidebar={'menu-skeleton-icon'}
 				/>
 			)}
 			<Skeleton
-				className='h-4 max-w-(--skeleton-width) flex-1'
-				data-sidebar='menu-skeleton-text'
+				className={'h-4 max-w-(--skeleton-width) flex-1'}
+				data-sidebar={'menu-skeleton-text'}
 				style={
 					{
 						'--skeleton-width': width,
@@ -639,27 +649,27 @@ function SidebarMenuSkeleton({
 	)
 }
 
-function SidebarMenuSub({ className, ...props }: ComponentProps<'ul'>) {
+function SidebarMenuSub({ className, ...restProps }: ComponentProps<'ul'>) {
 	return (
 		<ul
 			className={mcn(
 				'border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-2.5 py-0.5 group-data-[collapsible=icon]:hidden',
 				className,
 			)}
-			data-sidebar='menu-sub'
-			data-slot='sidebar-menu-sub'
-			{...props}
+			data-sidebar={'menu-sub'}
+			data-slot={'sidebar-menu-sub'}
+			{...restProps}
 		/>
 	)
 }
 
-function SidebarMenuSubItem({ className, ...props }: ComponentProps<'li'>) {
+function SidebarMenuSubItem({ className, ...restProps }: ComponentProps<'li'>) {
 	return (
 		<li
 			className={mcn('group/menu-sub-item relative', className)}
-			data-sidebar='menu-sub-item'
-			data-slot='sidebar-menu-sub-item'
-			{...props}
+			data-sidebar={'menu-sub-item'}
+			data-slot={'sidebar-menu-sub-item'}
+			{...restProps}
 		/>
 	)
 }
@@ -669,7 +679,7 @@ function SidebarMenuSubButton({
 	size = 'md',
 	isActive = false,
 	className,
-	...props
+	...restProps
 }: useRender.ComponentProps<'a'> &
 	ComponentProps<'a'> & {
 		size?: 'sm' | 'md'
@@ -684,7 +694,7 @@ function SidebarMenuSubButton({
 					className,
 				),
 			},
-			props,
+			restProps,
 		),
 		render,
 		state: {
