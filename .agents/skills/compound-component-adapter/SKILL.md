@@ -73,6 +73,8 @@ class formatting, or Storybook implementation into this skill.
     does not validate artifacts. Use named public props for local reuse, preserve valid CVA contracts, and investigate
     declaration imports that resolve back into source if leakage appears. Follow
     `public-declaration-leak-incident-shadcn.md`; add packed consumer checks when integration boundaries change.
+    Check intended runtime constants in the built JavaScript as well: a type-only barrel export can disappear at
+    runtime even when rolled-up declarations advertise the value. Keep internal module exports out of the public barrel.
 
 Do not introduce shared one-field prop helpers merely to remove repeated intersections. Do not reconstruct broad
 upstream unions or generics unless a real consumer boundary needs an owned narrower contract. A primitive generic is not

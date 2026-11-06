@@ -110,6 +110,15 @@ The gate checks declarations and reachable dependencies in the bundler/React env
 contents, export-map resolution in every consumer environment, runtime/RSC behavior, or unreachable files. Keep
 focused consumer and package checks. Standalone `build:js`, packing, and publishing do not acquire this guarantee.
 
+## Runtime Option Exports
+
+Declaration validity does not prove that a runtime export exists. During Sidebar decomposition, a constant was
+re-exported with `type` through a barrel. The built JavaScript omitted it while the rolled-up declarations still
+advertised a value; source checking and declaration checking therefore did not detect the runtime contract break.
+Keep option arrays and default configuration constants as value exports through every barrel, and compare the
+actual built JavaScript exports with the intended public values. A type-only import may support a type query,
+but it does not publish that value for consumers.
+
 ## Review Rules
 
 1. Preserve one source of truth for internal paths and follow [Internal Package Imports](internal-package-imports.md).

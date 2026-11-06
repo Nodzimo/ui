@@ -93,6 +93,18 @@ For the distinction between required component styles and intentional inheritanc
   physical utilities such as `pl-*`, `pr-*`, `left-*`, `right-*`, `border-l-*`, `border-r-*`, `rounded-l-*`, and
   `rounded-r-*` unless the design intentionally targets a physical side.
 - Symmetric utilities such as `px-*`, `mx-*`, `inset-x-*`, `border-x-*`, and `rounded-*` are already direction-neutral.
+- Horizontal translations remain physical even when positioning or borders become logical. Audit every nonzero
+  `translate-x-*`, negative counterpart, and custom X transform during manual RTL adaptation. For an inline-directional
+  offset, preserve the LTR class and add the opposite sign under `rtl:`: `translate-x-px rtl:-translate-x-px` or
+  `-translate-x-px rtl:translate-x-px`. shadcn performs this at generation time; see its pinned
+  [transformer](https://github.com/shadcn-ui/ui/blob/42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9/packages/registry/src/transformers/transform-rtl.ts)
+  and [tests](https://github.com/shadcn-ui/ui/blob/42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9/packages/registry/src/transformers/transform-rtl.test.ts).
+  The same source covers `space-x`/`divide-x` reverse variants and directional resize cursors; assess those where used.
+- Preserve deliberate physical-side motion and explicitly authored LTR/RTL pairs. A Drawer swipe or Sheet's physical
+  `left`/`right` placement is not an inline-directional offset. For centering, inspect the position and translation
+  together: physical `left: 50%` plus negative half-width translation is direction-neutral; changing the position to
+  inline start requires reassessing the translation sign. Do not mirror every transform or convert only half of a
+  centering recipe.
 - For RTL-sensitive components, convert inline-axis physical animation utilities to logical equivalents when the side or
   placement is logical. For example, a popup using `side='inline-start'` or `side='inline-end'` should use logical
   animation classes such as `slide-in-from-end-*` or `slide-in-from-start-*`, while explicit physical sides such as

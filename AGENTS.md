@@ -262,6 +262,14 @@ investigation.
 See
 [docs/agent-operating-charter/field-component-adaptation-decision.md](docs/agent-operating-charter/field-component-adaptation-decision.md).
 
+## Sidebar Component Adaptation Decision
+
+Sidebar state ownership, optional persistence and shortcuts, HTTP compatibility, deterministic Skeleton widths,
+direction, public defaults, and semantic modules are recorded together to prevent repeating the adaptation decisions.
+
+See
+[docs/agent-operating-charter/sidebar-component-adaptation-decision.md](docs/agent-operating-charter/sidebar-component-adaptation-decision.md).
+
 ## Toast Component Adaptation Decision
 
 Toast provider versus root responsibilities, manager-backed public API, built-in status metadata, screen-reader

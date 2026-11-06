@@ -78,6 +78,9 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
 6. Preserve RTL behavior.
    - Convert physical inline-axis spacing, positioning, borders, and radii to logical utilities when the behavior is
      inline-directional.
+   - Audit horizontal translations, custom X transforms, spacing reverse variants, and resize cursors against
+     `theme-token-contract.md#rtl-and-logical-motion`. Check translation signs together with logical positioning and
+     borders, including centered pseudo-elements. Classify deliberate physical-side motion before adding RTL overrides.
    - Convert animation direction to logical forms when placement is logical.
    - Flip icons only at usage sites where the icon means inline direction.
    - Resolve registry markers through the documented audit. Replace `cn-rtl-flip` with the official generated form
@@ -120,6 +123,8 @@ Use `references/token-prefixing.md` for the compact mapping cheat sheet, RTL con
    - Search changed source for unprefixed shadcn semantic utilities and raw variables.
    - Search manually copied shadcn source for every unresolved `cn-*` registry marker and for physical slide directions
      under logical `inline-start`/`inline-end` variants.
+   - Search the adapted component for `translate-x`, custom X transforms, `space-x`, `divide-x`, and directional resize
+     cursors; resolve each occurrence as mirrored, direction-neutral, or intentionally physical before API handoff.
    - Run `bun run build:all` after shared CSS or entrypoint changes to rebuild both compiler input and browser CSS.
      Use `build:css` alone only when the change is limited to a ready-built CLI input.
    - Run `bun run storybook:build` after Storybook CSS, preview, docs, or story-only utility changes.

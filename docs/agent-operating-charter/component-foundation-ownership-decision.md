@@ -211,6 +211,20 @@ the built-in close button follows inline end. Tooltip preserves the distinction 
 logical `inline-start`/`inline-end` for placement, arrow positioning, and motion. RTL adaptation must not reverse a
 consumer's explicitly physical side.
 
+### Sidebar Styling Contract
+
+Sidebar's ordinary desktop container draws physical side borders without choosing a color in the source recipe.
+NUI supplies `border-nui-border` in that branch, matching the upstream universal border default. Do not substitute
+`border-nui-sidebar-border` merely because both theme values currently match: the source owns an explicit sidebar
+color for submenu borders and floating rings, which remain separate recipes.
+
+Rail is a native button that retains its browser outline, so it owns `outline-nui-ring/50`; this adds color without
+adding an outline width or a focus ring. GroupAction, MenuButton, and MenuAction are styled controls and include the
+chosen NUI pointer cursor in their recipes, including their existing render composition. They are not unstyled
+behavioral fallbacks requiring a `render == null` condition. Existing disabled behavior and caller override priority
+remain intact. Other parts retain their explicit surfaces, inherited foreground, hidden outlines, or the defaults of
+the composed NUI component rather than receiving speculative boundary colors.
+
 ### Badge Browser Outline Contract
 
 shadcn documents rendering Badge as an anchor through `render`. Badge's recipe draws a focus ring but does not suppress
