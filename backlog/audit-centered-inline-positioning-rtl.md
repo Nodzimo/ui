@@ -2,9 +2,16 @@
 
 ## status: ready
 
-# Establish the RTL rule for centered inline positioning
+# Audit RTL adaptation across the component kit
 
 ## Context
+
+The Sidebar adaptation exposed a gap in the earlier RTL review: logical positioning alone does not cover horizontal
+transforms, reverse spacing, or directional resize cursors. Audit every component under `src/core/components` and
+`src/client/components` against the current theme-token RTL contract and the mandatory RTL pass in
+`theme-token-adapter`. The scope includes layout, borders and radii, directional icons and registry markers, motion,
+and direction propagation through portals. The inventory must cover components without suspicious search matches too;
+an audit finding is not automatically a required code change.
 
 The Resizable handle was adapted from shadcn with a centered pseudo-element. The upstream source uses the physical
 pattern `after:left-1/2 after:-translate-x-1/2`. During NUI RTL adaptation, `left-1/2` was changed to
@@ -31,6 +38,8 @@ geometry checks and the implementation change were deferred from Sidebar work.
 
 This record is complete when:
 
+- every component has a recorded review outcome: already correct, intentionally physical, or requiring a specific
+  correction, with unresolved findings kept actionable until resolved;
 - each reviewed centering recipe is classified as direction-neutral or direction-sensitive using its actual position
   and transform together;
 - Resizable, Radio Group, Switch, and other centered or translated components are compared using their actual DOM
@@ -39,8 +48,8 @@ This record is complete when:
   a mirrored translation, with any additional exceptions justified from their actual geometry;
 - the decision distinguishes generic IDE/Tailwind normalization suggestions from behaviorally required RTL changes;
 - affected components are corrected only where the evidence proves a visual or interaction defect;
-- the conclusion is moved into the theme-token/RTL documentation, and this backlog record is deleted with the completing
-  change.
+- durable conclusions are moved into the theme-token/RTL documentation without retaining a routine per-component audit
+  log, and this backlog record is deleted with the completing change.
 
 ## Current workaround
 
@@ -49,9 +58,10 @@ centered-positioning rule is verified. Treat the `inset-s-1/2` conversion as req
 
 ## Next step
 
-Create a small comparison matrix for Resizable, Radio Group, Switch, and any other components matching
-`left-1/2.*translate-x`. Inspect the generated CSS and rendered bounding boxes under `dir="ltr"` and `dir="rtl"`, then
-record and apply the smallest evidence-backed rule.
+Inventory all component folders and review their source against the RTL pass, using focused searches to locate
+direction-sensitive recipes. Start geometry investigation with Resizable, Radio Group, and Switch: compare generated
+CSS and rendered bounding boxes under `dir="ltr"` and `dir="rtl"`, including the Resizable orientation reset. Extend
+rendered checks to findings that source and CSS cannot settle, then apply only demonstrated corrections.
 
 ## References
 
@@ -59,6 +69,7 @@ record and apply the smallest evidence-backed rule.
 - [Radio Group implementation](../src/client/components/radio-group/radio-group.tsx)
 - [Switch implementation](../src/client/components/switch/switch.tsx)
 - [Theme token contract](../docs/agent-operating-charter/theme-token-contract.md)
+- [Theme token adaptation skill](../.agents/skills/theme-token-adapter/SKILL.md)
 - [shadcn Resizable documentation](https://ui.shadcn.com/docs/components/base/resizable)
 - [shadcn RTL documentation](https://ui.shadcn.com/docs/rtl)
 - [shadcn translation tests](https://github.com/shadcn-ui/ui/blob/42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9/packages/registry/src/transformers/transform-rtl.test.ts)

@@ -27,7 +27,8 @@ conventions.
 Before recommending a source-backed change, read the supporting primary source and the relevant issue discussion
 through its latest comments. Distinguish documented behavior, verified results, and inference.
 
-See [docs/agent-operating-charter/collaboration.md](docs/agent-operating-charter/collaboration.md).
+For technical reviews and architecture discussions, follow the
+[decision discussion workflow](docs/agent-operating-charter/collaboration.md#decision-discussions).
 
 ## Change Management
 
