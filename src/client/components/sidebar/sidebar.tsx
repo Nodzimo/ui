@@ -12,9 +12,9 @@ import {
 	useMemo,
 	useState,
 } from 'react'
-import { Button } from '#client/components/button'
-import { Input } from '#client/components/input'
-import { Separator } from '#client/components/separator'
+import { Button, type ButtonProps } from '#client/components/button'
+import { Input, type InputProps } from '#client/components/input'
+import { Separator, type SeparatorProps } from '#client/components/separator'
 import {
 	Sheet,
 	SheetContent,
@@ -25,6 +25,7 @@ import {
 import {
 	Tooltip,
 	TooltipContent,
+	type TooltipContentProps,
 	TooltipTrigger,
 } from '#client/components/tooltip'
 import { useIsMobile } from '#client/hooks/use-is-mobile'
@@ -39,8 +40,12 @@ const SIDEBAR_WIDTH_MOBILE = '18rem'
 const SIDEBAR_WIDTH_ICON = '3rem'
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b'
 
-type SidebarContextProps = {
-	state: 'expanded' | 'collapsed'
+const SIDEBAR_STATES = Object.freeze(['expanded', 'collapsed'] as const)
+
+type SidebarState = (typeof SIDEBAR_STATES)[number]
+
+type SidebarContextValue = {
+	state: SidebarState
 	open: boolean
 	setOpen: (open: boolean) => void
 	openMobile: boolean
@@ -49,7 +54,7 @@ type SidebarContextProps = {
 	toggleSidebar: () => void
 }
 
-const SidebarContext = createContext<SidebarContextProps | null>(null)
+const SidebarContext = createContext<SidebarContextValue | null>(null)
 
 function useSidebar() {
 	const context = useContext(SidebarContext)
@@ -59,6 +64,14 @@ function useSidebar() {
 	}
 
 	return context
+}
+
+type SidebarProviderProps = ComponentProps<'div'> & {
+	cookieName?: string | null
+	defaultOpen?: boolean
+	open?: boolean
+	onOpenChange?: (open: boolean) => void
+	shortcut?: string | null
 }
 
 function SidebarProvider({
@@ -71,13 +84,7 @@ function SidebarProvider({
 	style,
 	children,
 	...restProps
-}: ComponentProps<'div'> & {
-	cookieName?: string | null
-	defaultOpen?: boolean
-	open?: boolean
-	onOpenChange?: (open: boolean) => void
-	shortcut?: string | null
-}) {
+}: SidebarProviderProps) {
 	const isMobile = useIsMobile()
 	const [openMobile, setOpenMobile] = useState(false)
 
@@ -152,7 +159,7 @@ function SidebarProvider({
 	const state = open ? 'expanded' : 'collapsed'
 
 	// noinspection com.intellij.reactbuddy.ExhaustiveDepsInspection
-	const contextValue = useMemo<SidebarContextProps>(
+	const contextValue = useMemo<SidebarContextValue>(
 		() => ({
 			isMobile,
 			open,
@@ -188,6 +195,32 @@ function SidebarProvider({
 	)
 }
 
+const SIDEBAR_SIDES = Object.freeze(['left', 'right'] as const)
+
+type SidebarSide = (typeof SIDEBAR_SIDES)[number]
+
+const SIDEBAR_VARIANTS = Object.freeze([
+	'sidebar',
+	'floating',
+	'inset',
+] as const)
+
+type SidebarVariant = (typeof SIDEBAR_VARIANTS)[number]
+
+const SIDEBAR_COLLAPSIBLE_MODES = Object.freeze([
+	'offcanvas',
+	'icon',
+	'none',
+] as const)
+
+type SidebarCollapsible = (typeof SIDEBAR_COLLAPSIBLE_MODES)[number]
+
+type SidebarProps = ComponentProps<'div'> & {
+	side?: SidebarSide
+	variant?: SidebarVariant
+	collapsible?: SidebarCollapsible
+}
+
 function Sidebar({
 	side = 'left',
 	variant = 'sidebar',
@@ -196,11 +229,7 @@ function Sidebar({
 	children,
 	dir,
 	...restProps
-}: ComponentProps<'div'> & {
-	side?: 'left' | 'right'
-	variant?: 'sidebar' | 'floating' | 'inset'
-	collapsible?: 'offcanvas' | 'icon' | 'none'
-}) {
+}: SidebarProps) {
 	const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
 
 	if (collapsible === 'none') {
@@ -307,11 +336,13 @@ function Sidebar({
 	)
 }
 
+type SidebarTriggerProps = ButtonProps
+
 function SidebarTrigger({
 	className,
 	onClick,
 	...restProps
-}: ComponentProps<typeof Button>) {
+}: SidebarTriggerProps) {
 	const { toggleSidebar } = useSidebar()
 
 	return (
@@ -333,7 +364,9 @@ function SidebarTrigger({
 	)
 }
 
-function SidebarRail({ className, ...restProps }: ComponentProps<'button'>) {
+type SidebarRailProps = ComponentProps<'button'>
+
+function SidebarRail({ className, ...restProps }: SidebarRailProps) {
 	const { toggleSidebar } = useSidebar()
 
 	return (
@@ -369,7 +402,9 @@ function SidebarRail({ className, ...restProps }: ComponentProps<'button'>) {
 	)
 }
 
-function SidebarInset({ className, ...restProps }: ComponentProps<'main'>) {
+type SidebarInsetProps = ComponentProps<'main'>
+
+function SidebarInset({ className, ...restProps }: SidebarInsetProps) {
 	return (
 		<main
 			className={mcn(
@@ -384,10 +419,9 @@ function SidebarInset({ className, ...restProps }: ComponentProps<'main'>) {
 	)
 }
 
-function SidebarInput({
-	className,
-	...restProps
-}: ComponentProps<typeof Input>) {
+type SidebarInputProps = InputProps
+
+function SidebarInput({ className, ...restProps }: SidebarInputProps) {
 	return (
 		<Input
 			className={mcn('h-8 w-full bg-nui-background shadow-none', className)}
@@ -398,7 +432,9 @@ function SidebarInput({
 	)
 }
 
-function SidebarHeader({ className, ...restProps }: ComponentProps<'div'>) {
+type SidebarHeaderProps = ComponentProps<'div'>
+
+function SidebarHeader({ className, ...restProps }: SidebarHeaderProps) {
 	return (
 		<div
 			className={mcn('flex flex-col gap-2 p-2', className)}
@@ -409,7 +445,9 @@ function SidebarHeader({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
-function SidebarFooter({ className, ...restProps }: ComponentProps<'div'>) {
+type SidebarFooterProps = ComponentProps<'div'>
+
+function SidebarFooter({ className, ...restProps }: SidebarFooterProps) {
 	return (
 		<div
 			className={mcn('flex flex-col gap-2 p-2', className)}
@@ -420,10 +458,9 @@ function SidebarFooter({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
-function SidebarSeparator({
-	className,
-	...restProps
-}: ComponentProps<typeof Separator>) {
+type SidebarSeparatorProps = SeparatorProps
+
+function SidebarSeparator({ className, ...restProps }: SidebarSeparatorProps) {
 	return (
 		<Separator
 			className={ccn(className, 'mx-2 w-auto bg-nui-sidebar-border')}
@@ -434,7 +471,9 @@ function SidebarSeparator({
 	)
 }
 
-function SidebarContent({ className, ...restProps }: ComponentProps<'div'>) {
+type SidebarContentProps = ComponentProps<'div'>
+
+function SidebarContent({ className, ...restProps }: SidebarContentProps) {
 	return (
 		<div
 			className={mcn(
@@ -451,7 +490,9 @@ function SidebarContent({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
-function SidebarGroup({ className, ...restProps }: ComponentProps<'div'>) {
+type SidebarGroupProps = ComponentProps<'div'>
+
+function SidebarGroup({ className, ...restProps }: SidebarGroupProps) {
 	return (
 		<div
 			className={mcn('relative flex w-full min-w-0 flex-col p-2', className)}
@@ -462,11 +503,13 @@ function SidebarGroup({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
+type SidebarGroupLabelProps = useRender.ComponentProps<'div'>
+
 function SidebarGroupLabel({
 	className,
 	render,
 	...restProps
-}: useRender.ComponentProps<'div'> & ComponentProps<'div'>) {
+}: SidebarGroupLabelProps) {
 	return useRender({
 		defaultTagName: 'div',
 		props: mergeProps<'div'>(
@@ -493,11 +536,13 @@ function SidebarGroupLabel({
 	})
 }
 
+type SidebarGroupActionProps = useRender.ComponentProps<'button'>
+
 function SidebarGroupAction({
 	className,
 	render,
 	...restProps
-}: useRender.ComponentProps<'button'> & ComponentProps<'button'>) {
+}: SidebarGroupActionProps) {
 	return useRender({
 		defaultTagName: 'button',
 		props: mergeProps<'button'>(
@@ -528,10 +573,12 @@ function SidebarGroupAction({
 	})
 }
 
+type SidebarGroupContentProps = ComponentProps<'div'>
+
 function SidebarGroupContent({
 	className,
 	...restProps
-}: ComponentProps<'div'>) {
+}: SidebarGroupContentProps) {
 	return (
 		<div
 			className={mcn('w-full text-sm', className)}
@@ -542,7 +589,9 @@ function SidebarGroupContent({
 	)
 }
 
-function SidebarMenu({ className, ...restProps }: ComponentProps<'ul'>) {
+type SidebarMenuProps = ComponentProps<'ul'>
+
+function SidebarMenu({ className, ...restProps }: SidebarMenuProps) {
 	return (
 		<ul
 			className={mcn('flex w-full min-w-0 flex-col gap-0', className)}
@@ -553,7 +602,9 @@ function SidebarMenu({ className, ...restProps }: ComponentProps<'ul'>) {
 	)
 }
 
-function SidebarMenuItem({ className, ...restProps }: ComponentProps<'li'>) {
+type SidebarMenuItemProps = ComponentProps<'li'>
+
+function SidebarMenuItem({ className, ...restProps }: SidebarMenuItemProps) {
 	return (
 		<li
 			className={mcn('group/menu-item relative', className)}
@@ -607,6 +658,30 @@ const sidebarMenuButtonVariants = cva(
 	},
 )
 
+type SidebarMenuButtonVariant = NonNullable<
+	VariantProps<typeof sidebarMenuButtonVariants>['variant']
+>
+
+const SIDEBAR_MENU_BUTTON_VARIANTS = Object.freeze([
+	'default',
+	'outline',
+] as const satisfies readonly SidebarMenuButtonVariant[])
+
+type SidebarMenuButtonSize = NonNullable<
+	VariantProps<typeof sidebarMenuButtonVariants>['size']
+>
+
+const SIDEBAR_MENU_BUTTON_SIZES = Object.freeze([
+	'default',
+	'sm',
+	'lg',
+] as const satisfies readonly SidebarMenuButtonSize[])
+
+type SidebarMenuButtonProps = useRender.ComponentProps<'button'> & {
+	isActive?: boolean
+	tooltip?: string | TooltipContentProps
+} & VariantProps<typeof sidebarMenuButtonVariants>
+
 function SidebarMenuButton({
 	render,
 	isActive = false,
@@ -615,11 +690,7 @@ function SidebarMenuButton({
 	tooltip,
 	className,
 	...restProps
-}: useRender.ComponentProps<'button'> &
-	ComponentProps<'button'> & {
-		isActive?: boolean
-		tooltip?: string | ComponentProps<typeof TooltipContent>
-	} & VariantProps<typeof sidebarMenuButtonVariants>) {
+}: SidebarMenuButtonProps) {
 	const { isMobile, state } = useSidebar()
 
 	const comp = useRender({
@@ -662,15 +733,16 @@ function SidebarMenuButton({
 	)
 }
 
+type SidebarMenuActionProps = useRender.ComponentProps<'button'> & {
+	showOnHover?: boolean
+}
+
 function SidebarMenuAction({
 	className,
 	render,
 	showOnHover = false,
 	...restProps
-}: useRender.ComponentProps<'button'> &
-	ComponentProps<'button'> & {
-		showOnHover?: boolean
-	}) {
+}: SidebarMenuActionProps) {
 	return useRender({
 		defaultTagName: 'button',
 		props: mergeProps<'button'>(
@@ -712,7 +784,9 @@ function SidebarMenuAction({
 	})
 }
 
-function SidebarMenuBadge({ className, ...restProps }: ComponentProps<'div'>) {
+type SidebarMenuBadgeProps = ComponentProps<'div'>
+
+function SidebarMenuBadge({ className, ...restProps }: SidebarMenuBadgeProps) {
 	return (
 		<div
 			className={mcn(
@@ -736,13 +810,15 @@ function SidebarMenuBadge({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
+type SidebarMenuSkeletonProps = ComponentProps<'div'> & {
+	showIcon?: boolean
+}
+
 function SidebarMenuSkeleton({
 	className,
 	showIcon = false,
 	...restProps
-}: ComponentProps<'div'> & {
-	showIcon?: boolean
-}) {
+}: SidebarMenuSkeletonProps) {
 	const skeletonId = useId()
 
 	// FNV-1a derives varied widths from the same ID on the server and client
@@ -783,7 +859,9 @@ function SidebarMenuSkeleton({
 	)
 }
 
-function SidebarMenuSub({ className, ...restProps }: ComponentProps<'ul'>) {
+type SidebarMenuSubProps = ComponentProps<'ul'>
+
+function SidebarMenuSub({ className, ...restProps }: SidebarMenuSubProps) {
 	return (
 		<ul
 			className={mcn(
@@ -802,7 +880,12 @@ function SidebarMenuSub({ className, ...restProps }: ComponentProps<'ul'>) {
 	)
 }
 
-function SidebarMenuSubItem({ className, ...restProps }: ComponentProps<'li'>) {
+type SidebarMenuSubItemProps = ComponentProps<'li'>
+
+function SidebarMenuSubItem({
+	className,
+	...restProps
+}: SidebarMenuSubItemProps) {
 	return (
 		<li
 			className={mcn('group/menu-sub-item relative', className)}
@@ -813,17 +896,22 @@ function SidebarMenuSubItem({ className, ...restProps }: ComponentProps<'li'>) {
 	)
 }
 
+const SIDEBAR_MENU_SUB_BUTTON_SIZES = Object.freeze(['sm', 'md'] as const)
+
+type SidebarMenuSubButtonSize = (typeof SIDEBAR_MENU_SUB_BUTTON_SIZES)[number]
+
+type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'> & {
+	size?: SidebarMenuSubButtonSize
+	isActive?: boolean
+}
+
 function SidebarMenuSubButton({
 	render,
 	size = 'md',
 	isActive = false,
 	className,
 	...restProps
-}: useRender.ComponentProps<'a'> &
-	ComponentProps<'a'> & {
-		size?: 'sm' | 'md'
-		isActive?: boolean
-	}) {
+}: SidebarMenuSubButtonProps) {
 	return useRender({
 		defaultTagName: 'a',
 		props: mergeProps<'a'>(
@@ -862,28 +950,67 @@ function SidebarMenuSubButton({
 }
 
 export {
+	SIDEBAR_COLLAPSIBLE_MODES,
+	SIDEBAR_COOKIE_NAME,
+	SIDEBAR_MENU_BUTTON_SIZES,
+	SIDEBAR_MENU_BUTTON_VARIANTS,
+	SIDEBAR_MENU_SUB_BUTTON_SIZES,
+	SIDEBAR_SIDES,
+	SIDEBAR_STATES,
+	SIDEBAR_VARIANTS,
 	Sidebar,
+	type SidebarCollapsible,
 	SidebarContent,
+	type SidebarContentProps,
+	type SidebarContextValue,
 	SidebarFooter,
+	type SidebarFooterProps,
 	SidebarGroup,
 	SidebarGroupAction,
+	type SidebarGroupActionProps,
 	SidebarGroupContent,
+	type SidebarGroupContentProps,
 	SidebarGroupLabel,
+	type SidebarGroupLabelProps,
+	type SidebarGroupProps,
 	SidebarHeader,
+	type SidebarHeaderProps,
 	SidebarInput,
+	type SidebarInputProps,
 	SidebarInset,
+	type SidebarInsetProps,
 	SidebarMenu,
 	SidebarMenuAction,
+	type SidebarMenuActionProps,
 	SidebarMenuBadge,
+	type SidebarMenuBadgeProps,
 	SidebarMenuButton,
+	type SidebarMenuButtonProps,
+	type SidebarMenuButtonSize,
+	type SidebarMenuButtonVariant,
 	SidebarMenuItem,
+	type SidebarMenuItemProps,
+	type SidebarMenuProps,
 	SidebarMenuSkeleton,
+	type SidebarMenuSkeletonProps,
 	SidebarMenuSub,
 	SidebarMenuSubButton,
+	type SidebarMenuSubButtonProps,
+	type SidebarMenuSubButtonSize,
 	SidebarMenuSubItem,
+	type SidebarMenuSubItemProps,
+	type SidebarMenuSubProps,
+	type SidebarProps,
 	SidebarProvider,
+	type SidebarProviderProps,
 	SidebarRail,
+	type SidebarRailProps,
 	SidebarSeparator,
+	type SidebarSeparatorProps,
+	type SidebarSide,
+	type SidebarState,
 	SidebarTrigger,
+	type SidebarTriggerProps,
+	type SidebarVariant,
 	useSidebar,
 }
