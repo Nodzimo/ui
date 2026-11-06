@@ -87,17 +87,17 @@ function SidebarProvider({
 		(value: boolean | ((value: boolean) => boolean)) => {
 			const openState = typeof value === 'function' ? value(open) : value
 
-			if (setOpenProp) {
-				setOpenProp(openState)
-			} else {
+			if (openProp === undefined) {
 				_setOpen(openState)
 			}
+
+			setOpenProp?.(openState)
 
 			// This sets the cookie to keep the sidebar state.
 			// biome-ignore lint/suspicious/noDocumentCookie: preserve upstream persistence pending adaptation
 			document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
 		},
-		[setOpenProp, open],
+		[setOpenProp, open, openProp],
 	)
 
 	// Helper to toggle the sidebar.
