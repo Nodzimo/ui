@@ -118,10 +118,29 @@ function SidebarProvider({
 		}
 
 		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === shortcut && (event.metaKey || event.ctrlKey)) {
-				event.preventDefault()
-				toggleSidebar()
+			if (
+				event.defaultPrevented ||
+				event.shiftKey ||
+				event.altKey ||
+				!(event.metaKey || event.ctrlKey) ||
+				event.key.toLowerCase() !== shortcut.toLowerCase()
+			) {
+				return
 			}
+
+			const target = event.target
+
+			if (
+				target instanceof HTMLElement &&
+				(target.tagName === 'INPUT' ||
+					target.tagName === 'TEXTAREA' ||
+					target.isContentEditable)
+			) {
+				return
+			}
+
+			event.preventDefault()
+			toggleSidebar()
 		}
 
 		window.addEventListener('keydown', handleKeyDown)
