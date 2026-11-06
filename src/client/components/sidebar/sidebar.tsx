@@ -8,6 +8,7 @@ import {
 	useCallback,
 	useContext,
 	useEffect,
+	useId,
 	useMemo,
 	useState,
 } from 'react'
@@ -716,10 +717,16 @@ function SidebarMenuSkeleton({
 }: ComponentProps<'div'> & {
 	showIcon?: boolean
 }) {
-	// Random width between 50 to 90%.
-	const [width] = useState(() => {
-		return `${Math.floor(Math.random() * 40) + 50}%`
-	})
+	const skeletonId = useId()
+
+	// FNV-1a derives varied widths from the same ID on the server and client
+	let hash = 2166136261
+
+	for (let index = 0; index < skeletonId.length; index++) {
+		hash = Math.imul(hash ^ skeletonId.charCodeAt(index), 16777619)
+	}
+
+	const width = `${((hash >>> 0) % 40) + 50}%`
 
 	return (
 		<div
