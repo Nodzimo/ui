@@ -66,6 +66,7 @@ function SidebarProvider({
 	defaultOpen = true,
 	open: openProp,
 	onOpenChange: setOpenProp,
+	shortcut = SIDEBAR_KEYBOARD_SHORTCUT,
 	className,
 	style,
 	children,
@@ -75,6 +76,7 @@ function SidebarProvider({
 	defaultOpen?: boolean
 	open?: boolean
 	onOpenChange?: (open: boolean) => void
+	shortcut?: string | null
 }) {
 	const isMobile = useIsMobile()
 	const [openMobile, setOpenMobile] = useState(false)
@@ -97,7 +99,7 @@ function SidebarProvider({
 
 			// This sets the cookie to keep the sidebar state
 			if (cookieName !== null) {
-				// biome-ignore lint/suspicious/noDocumentCookie: preserve upstream persistence pending adaptation
+				// biome-ignore lint/suspicious/noDocumentCookie: support persistence on HTTP origins where Cookie Store is unavailable
 				document.cookie = `${cookieName}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
 			}
 		},
@@ -111,11 +113,12 @@ function SidebarProvider({
 
 	// Adds a keyboard shortcut to toggle the sidebar
 	useEffect(() => {
+		if (shortcut === null) {
+			return
+		}
+
 		const handleKeyDown = (event: KeyboardEvent) => {
-			if (
-				event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
-				(event.metaKey || event.ctrlKey)
-			) {
+			if (event.key === shortcut && (event.metaKey || event.ctrlKey)) {
 				event.preventDefault()
 				toggleSidebar()
 			}
@@ -123,7 +126,7 @@ function SidebarProvider({
 
 		window.addEventListener('keydown', handleKeyDown)
 		return () => window.removeEventListener('keydown', handleKeyDown)
-	}, [toggleSidebar])
+	}, [toggleSidebar, shortcut])
 
 	// We add a state so that we can do data-state="expanded" or "collapsed"
 	// This makes it easier to style the sidebar with Tailwind classes
