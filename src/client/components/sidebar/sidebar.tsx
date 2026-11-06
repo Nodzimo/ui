@@ -29,7 +29,7 @@ import {
 import { useIsMobile } from '#client/hooks/use-is-mobile'
 import { Skeleton } from '#core/components/skeleton'
 import { PanelLeftIcon } from '#core/icons'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state'
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -276,7 +276,7 @@ function SidebarTrigger({
 
 	return (
 		<Button
-			className={mcn(className)}
+			className={ccn(className)}
 			data-sidebar={'trigger'}
 			data-slot={'sidebar-trigger'}
 			onClick={(event) => {
@@ -373,7 +373,7 @@ function SidebarSeparator({
 }: ComponentProps<typeof Separator>) {
 	return (
 		<Separator
-			className={mcn('bg-sidebar-border mx-2 w-auto', className)}
+			className={ccn(className, 'bg-sidebar-border mx-2 w-auto')}
 			data-sidebar={'separator'}
 			data-slot={'sidebar-separator'}
 			{...restProps}
