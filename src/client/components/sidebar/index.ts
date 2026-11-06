@@ -1,24 +1,39 @@
 export {
 	SIDEBAR_COLLAPSIBLE_MODES,
-	SIDEBAR_COOKIE_MAX_AGE,
-	SIDEBAR_COOKIE_NAME,
-	SIDEBAR_KEYBOARD_SHORTCUT,
-	SIDEBAR_MENU_BUTTON_SIZES,
-	SIDEBAR_MENU_BUTTON_VARIANTS,
-	SIDEBAR_MENU_SUB_BUTTON_SIZES,
 	SIDEBAR_SIDES,
-	SIDEBAR_STATES,
 	SIDEBAR_VARIANTS,
-	SIDEBAR_WIDTH,
-	SIDEBAR_WIDTH_ICON,
 	SIDEBAR_WIDTH_MOBILE,
 	Sidebar,
 	type SidebarCollapsible,
 	SidebarContent,
 	type SidebarContentProps,
-	type SidebarContextValue,
 	SidebarFooter,
 	type SidebarFooterProps,
+	SidebarHeader,
+	type SidebarHeaderProps,
+	SidebarInput,
+	type SidebarInputProps,
+	SidebarInset,
+	type SidebarInsetProps,
+	type SidebarProps,
+	SidebarRail,
+	type SidebarRailProps,
+	SidebarSeparator,
+	type SidebarSeparatorProps,
+	type SidebarSide,
+	SidebarTrigger,
+	type SidebarTriggerProps,
+	type SidebarVariant,
+} from './sidebar'
+
+export {
+	SIDEBAR_STATES,
+	type SidebarContextValue,
+	type SidebarState,
+	useSidebar,
+} from './sidebar-context'
+
+export {
 	SidebarGroup,
 	SidebarGroupAction,
 	type SidebarGroupActionProps,
@@ -27,12 +42,11 @@ export {
 	SidebarGroupLabel,
 	type SidebarGroupLabelProps,
 	type SidebarGroupProps,
-	SidebarHeader,
-	type SidebarHeaderProps,
-	SidebarInput,
-	type SidebarInputProps,
-	SidebarInset,
-	type SidebarInsetProps,
+} from './sidebar-group'
+
+export {
+	SIDEBAR_MENU_BUTTON_SIZES,
+	SIDEBAR_MENU_BUTTON_VARIANTS,
 	SidebarMenu,
 	SidebarMenuAction,
 	type SidebarMenuActionProps,
@@ -47,6 +61,10 @@ export {
 	type SidebarMenuProps,
 	SidebarMenuSkeleton,
 	type SidebarMenuSkeletonProps,
+} from './sidebar-menu'
+
+export {
+	SIDEBAR_MENU_SUB_BUTTON_SIZES,
 	SidebarMenuSub,
 	SidebarMenuSubButton,
 	type SidebarMenuSubButtonProps,
@@ -54,17 +72,14 @@ export {
 	SidebarMenuSubItem,
 	type SidebarMenuSubItemProps,
 	type SidebarMenuSubProps,
-	type SidebarProps,
+} from './sidebar-menu-sub'
+
+export {
+	SIDEBAR_COOKIE_MAX_AGE,
+	SIDEBAR_COOKIE_NAME,
+	SIDEBAR_KEYBOARD_SHORTCUT,
+	SIDEBAR_WIDTH,
+	SIDEBAR_WIDTH_ICON,
 	SidebarProvider,
 	type SidebarProviderProps,
-	SidebarRail,
-	type SidebarRailProps,
-	SidebarSeparator,
-	type SidebarSeparatorProps,
-	type SidebarSide,
-	type SidebarState,
-	SidebarTrigger,
-	type SidebarTriggerProps,
-	type SidebarVariant,
-	useSidebar,
-} from './sidebar'
+} from './sidebar-provider'
