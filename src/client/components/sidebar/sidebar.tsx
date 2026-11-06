@@ -254,6 +254,7 @@ function Sidebar({
 						? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--nui-sidebar-width-icon)+(--spacing(4))+2px)]'
 						: [
 								'group-data-[collapsible=icon]:w-(--nui-sidebar-width-icon)',
+								'border-nui-border',
 								'group-data-[side=left]:border-r',
 								'group-data-[side=right]:border-l',
 							],
@@ -313,6 +314,7 @@ function SidebarRail({ className, ...restProps }: ComponentProps<'button'>) {
 			aria-label={'Toggle Sidebar'}
 			className={mcn(
 				'absolute inset-y-0 z-20 hidden w-4',
+				'outline-nui-ring/50',
 				'transition-all ease-linear',
 				'after:absolute after:inset-y-0 after:inset-s-1/2 after:w-0.5',
 				'hover:after:bg-nui-sidebar-border',
@@ -475,6 +477,7 @@ function SidebarGroupAction({
 			{
 				className: mcn(
 					'absolute inset-e-3 top-3.5 flex aspect-square w-5 items-center justify-center',
+					'cursor-pointer',
 					'p-0',
 					'text-nui-sidebar-foreground',
 					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
@@ -539,6 +542,7 @@ const sidebarMenuButtonVariants = cva(
 		'peer/menu-button group/menu-button flex w-full items-center overflow-hidden',
 		'gap-2 p-2',
 		'text-start text-sm',
+		'cursor-pointer',
 		'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 		'transition-[width,height,padding]',
 		'active:bg-nui-sidebar-accent active:text-nui-sidebar-accent-foreground',
@@ -646,6 +650,7 @@ function SidebarMenuAction({
 			{
 				className: mcn(
 					'absolute inset-e-1 top-1.5 flex aspect-square w-5 items-center justify-center',
+					'cursor-pointer',
 					'p-0',
 					'text-nui-sidebar-foreground',
 					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
