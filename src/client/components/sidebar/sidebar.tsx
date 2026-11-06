@@ -184,6 +184,7 @@ function Sidebar({
 					className,
 				)}
 				data-slot={'sidebar'}
+				dir={dir}
 				{...restProps}
 			>
 				{children}
@@ -227,6 +228,7 @@ function Sidebar({
 			data-slot={'sidebar'}
 			data-state={state}
 			data-variant={variant}
+			dir={dir}
 		>
 			{/* This is what handles the sidebar gap on desktop */}
 			<div
@@ -297,7 +299,7 @@ function SidebarTrigger({
 			variant={'ghost'}
 			{...restProps}
 		>
-			<PanelLeftIcon className={'cn-rtl-flip'} />
+			<PanelLeftIcon className={'rtl:rotate-180'} />
 			<span className={'sr-only'}>Toggle Sidebar</span>
 		</Button>
 	)
@@ -344,7 +346,7 @@ function SidebarInset({ className, ...restProps }: ComponentProps<'main'>) {
 			className={mcn(
 				'relative flex w-full flex-1 flex-col',
 				'bg-nui-background',
-				'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-nui-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
+				'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-nui-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2',
 				className,
 			)}
 			data-slot={'sidebar-inset'}
@@ -472,7 +474,7 @@ function SidebarGroupAction({
 		props: mergeProps<'button'>(
 			{
 				className: mcn(
-					'absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center',
+					'absolute inset-e-3 top-3.5 flex aspect-square w-5 items-center justify-center',
 					'p-0',
 					'text-nui-sidebar-foreground',
 					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
@@ -536,7 +538,7 @@ const sidebarMenuButtonVariants = cva(
 	[
 		'peer/menu-button group/menu-button flex w-full items-center overflow-hidden',
 		'gap-2 p-2',
-		'text-left text-sm',
+		'text-start text-sm',
 		'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 		'transition-[width,height,padding]',
 		'active:bg-nui-sidebar-accent active:text-nui-sidebar-accent-foreground',
@@ -547,7 +549,7 @@ const sidebarMenuButtonVariants = cva(
 		'data-active:bg-nui-sidebar-accent data-active:font-medium data-active:text-nui-sidebar-accent-foreground',
 		'data-open:hover:bg-nui-sidebar-accent data-open:hover:text-nui-sidebar-accent-foreground',
 		'group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!',
-		'group-has-data-[sidebar=menu-action]/menu-item:pr-8',
+		'group-has-data-[sidebar=menu-action]/menu-item:pe-8',
 		'[&_svg]:size-4 [&_svg]:shrink-0',
 		'[&>span:last-child]:truncate',
 	],
@@ -643,7 +645,7 @@ function SidebarMenuAction({
 		props: mergeProps<'button'>(
 			{
 				className: mcn(
-					'absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center',
+					'absolute inset-e-1 top-1.5 flex aspect-square w-5 items-center justify-center',
 					'p-0',
 					'text-nui-sidebar-foreground',
 					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
@@ -682,7 +684,7 @@ function SidebarMenuBadge({ className, ...restProps }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={mcn(
-				'pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center',
+				'pointer-events-none absolute inset-e-1 flex h-5 min-w-5 items-center justify-center',
 				'px-1',
 				'text-xs font-medium text-nui-sidebar-foreground select-none',
 				'rounded-nui-md',
@@ -749,8 +751,9 @@ function SidebarMenuSub({ className, ...restProps }: ComponentProps<'ul'>) {
 			className={mcn(
 				'flex min-w-0 flex-col',
 				'mx-3.5 gap-1 px-2.5 py-0.5',
-				'border-l border-nui-sidebar-border',
+				'border-s border-nui-sidebar-border',
 				'translate-x-px',
+				'rtl:-translate-x-px',
 				'group-data-[collapsible=icon]:hidden',
 				className,
 			)}
@@ -793,6 +796,7 @@ function SidebarMenuSubButton({
 					'text-nui-sidebar-foreground',
 					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 					'-translate-x-px',
+					'rtl:translate-x-px',
 					'active:bg-nui-sidebar-accent active:text-nui-sidebar-accent-foreground',
 					'disabled:pointer-events-none disabled:opacity-50',
 					'focus-visible:ring-2',
