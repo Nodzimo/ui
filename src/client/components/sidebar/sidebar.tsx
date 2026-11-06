@@ -62,6 +62,7 @@ function useSidebar() {
 }
 
 function SidebarProvider({
+	cookieName = SIDEBAR_COOKIE_NAME,
 	defaultOpen = true,
 	open: openProp,
 	onOpenChange: setOpenProp,
@@ -70,6 +71,7 @@ function SidebarProvider({
 	children,
 	...restProps
 }: ComponentProps<'div'> & {
+	cookieName?: string | null
 	defaultOpen?: boolean
 	open?: boolean
 	onOpenChange?: (open: boolean) => void
@@ -77,8 +79,8 @@ function SidebarProvider({
 	const isMobile = useIsMobile()
 	const [openMobile, setOpenMobile] = useState(false)
 
-	// This is the internal state of the sidebar.
-	// We use openProp and setOpenProp for control from outside the component.
+	// This is the internal state of the sidebar
+	// We use openProp and setOpenProp for control from outside the component
 	const [_open, _setOpen] = useState(defaultOpen)
 	const open = openProp ?? _open
 
@@ -93,19 +95,21 @@ function SidebarProvider({
 
 			setOpenProp?.(openState)
 
-			// This sets the cookie to keep the sidebar state.
-			// biome-ignore lint/suspicious/noDocumentCookie: preserve upstream persistence pending adaptation
-			document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+			// This sets the cookie to keep the sidebar state
+			if (cookieName !== null) {
+				// biome-ignore lint/suspicious/noDocumentCookie: preserve upstream persistence pending adaptation
+				document.cookie = `${cookieName}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+			}
 		},
-		[setOpenProp, open, openProp],
+		[setOpenProp, open, openProp, cookieName],
 	)
 
-	// Helper to toggle the sidebar.
+	// Helper to toggle the sidebar
 	const toggleSidebar = useCallback(() => {
 		return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
 	}, [isMobile, setOpen])
 
-	// Adds a keyboard shortcut to toggle the sidebar.
+	// Adds a keyboard shortcut to toggle the sidebar
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
 			if (
@@ -121,8 +125,8 @@ function SidebarProvider({
 		return () => window.removeEventListener('keydown', handleKeyDown)
 	}, [toggleSidebar])
 
-	// We add a state so that we can do data-state="expanded" or "collapsed".
-	// This makes it easier to style the sidebar with Tailwind classes.
+	// We add a state so that we can do data-state="expanded" or "collapsed"
+	// This makes it easier to style the sidebar with Tailwind classes
 	const state = open ? 'expanded' : 'collapsed'
 
 	// noinspection com.intellij.reactbuddy.ExhaustiveDepsInspection
@@ -250,7 +254,7 @@ function Sidebar({
 					'data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--nui-sidebar-width)',
 					'data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--nui-sidebar-width)',
 					'md:flex',
-					// Adjust the padding for floating and inset variants.
+					// Adjust the padding for floating and inset variants
 					variant === 'floating' || variant === 'inset'
 						? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--nui-sidebar-width-icon)+(--spacing(4))+2px)]'
 						: [
