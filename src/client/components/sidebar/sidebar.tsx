@@ -142,14 +142,14 @@ function SidebarProvider({
 		<SidebarContext.Provider value={contextValue}>
 			<div
 				className={mcn(
-					'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full',
+					'group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-nui-sidebar',
 					className,
 				)}
 				data-slot={'sidebar-wrapper'}
 				style={
 					{
-						'--sidebar-width': SIDEBAR_WIDTH,
-						'--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
+						'--nui-sidebar-width': SIDEBAR_WIDTH,
+						'--nui-sidebar-width-icon': SIDEBAR_WIDTH_ICON,
 						...style,
 					} as CSSProperties
 				}
@@ -180,7 +180,7 @@ function Sidebar({
 		return (
 			<div
 				className={mcn(
-					'bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col',
+					'flex h-full w-(--nui-sidebar-width) flex-col bg-nui-sidebar text-nui-sidebar-foreground',
 					className,
 				)}
 				data-slot={'sidebar'}
@@ -196,7 +196,7 @@ function Sidebar({
 			<Sheet onOpenChange={setOpenMobile} open={openMobile} {...restProps}>
 				<SheetContent
 					className={
-						'bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden'
+						'w-(--nui-sidebar-width) bg-nui-sidebar p-0 text-nui-sidebar-foreground [&>button]:hidden'
 					}
 					data-mobile={'true'}
 					data-sidebar={'sidebar'}
@@ -205,7 +205,7 @@ function Sidebar({
 					side={side}
 					style={
 						{
-							'--sidebar-width': SIDEBAR_WIDTH_MOBILE,
+							'--nui-sidebar-width': SIDEBAR_WIDTH_MOBILE,
 						} as CSSProperties
 					}
 				>
@@ -221,7 +221,7 @@ function Sidebar({
 
 	return (
 		<div
-			className={'group peer text-sidebar-foreground hidden md:block'}
+			className={'group peer hidden text-nui-sidebar-foreground md:block'}
 			data-collapsible={state === 'collapsed' ? collapsible : ''}
 			data-side={side}
 			data-slot={'sidebar'}
@@ -231,27 +231,27 @@ function Sidebar({
 			{/* This is what handles the sidebar gap on desktop */}
 			<div
 				className={mcn(
-					'relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear',
+					'relative w-(--nui-sidebar-width) bg-transparent transition-[width] duration-200 ease-linear',
 					'group-data-[collapsible=offcanvas]:w-0',
 					'group-data-[side=right]:rotate-180',
 					variant === 'floating' || variant === 'inset'
-						? 'group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]'
-						: 'group-data-[collapsible=icon]:w-(--sidebar-width-icon)',
+						? 'group-data-[collapsible=icon]:w-[calc(var(--nui-sidebar-width-icon)+(--spacing(4)))]'
+						: 'group-data-[collapsible=icon]:w-(--nui-sidebar-width-icon)',
 				)}
 				data-slot={'sidebar-gap'}
 			/>
 			<div
 				className={mcn(
-					'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width)',
+					'fixed inset-y-0 z-10 hidden h-svh w-(--nui-sidebar-width)',
 					'transition-[left,right,width] duration-200 ease-linear',
-					'data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--sidebar-width)',
-					'data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width)',
+					'data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--nui-sidebar-width)',
+					'data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--nui-sidebar-width)',
 					'md:flex',
 					// Adjust the padding for floating and inset variants.
 					variant === 'floating' || variant === 'inset'
-						? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]'
+						? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--nui-sidebar-width-icon)+(--spacing(4))+2px)]'
 						: [
-								'group-data-[collapsible=icon]:w-(--sidebar-width-icon)',
+								'group-data-[collapsible=icon]:w-(--nui-sidebar-width-icon)',
 								'group-data-[side=left]:border-r',
 								'group-data-[side=right]:border-l',
 							],
@@ -264,8 +264,8 @@ function Sidebar({
 				<div
 					className={mcn(
 						'flex size-full flex-col',
-						'bg-sidebar',
-						'group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1',
+						'bg-nui-sidebar',
+						'group-data-[variant=floating]:rounded-nui-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-nui-sidebar-border',
 					)}
 					data-sidebar={'sidebar'}
 					data-slot={'sidebar-inner'}
@@ -313,7 +313,7 @@ function SidebarRail({ className, ...restProps }: ComponentProps<'button'>) {
 				'absolute inset-y-0 z-20 hidden w-4',
 				'transition-all ease-linear',
 				'after:absolute after:inset-y-0 after:inset-s-1/2 after:w-0.5',
-				'hover:after:bg-sidebar-border',
+				'hover:after:bg-nui-sidebar-border',
 				'ltr:-translate-x-1/2',
 				'rtl:-translate-x-1/2',
 				'sm:flex',
@@ -322,7 +322,7 @@ function SidebarRail({ className, ...restProps }: ComponentProps<'button'>) {
 				'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',
 				'[[data-side=left][data-state=collapsed]_&]:cursor-e-resize',
 				'[[data-side=right][data-state=collapsed]_&]:cursor-w-resize',
-				'hover:group-data-[collapsible=offcanvas]:bg-sidebar',
+				'hover:group-data-[collapsible=offcanvas]:bg-nui-sidebar',
 				'group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full',
 				'[[data-side=left][data-collapsible=offcanvas]_&]:-right-2',
 				'[[data-side=right][data-collapsible=offcanvas]_&]:-left-2',
@@ -343,8 +343,8 @@ function SidebarInset({ className, ...restProps }: ComponentProps<'main'>) {
 		<main
 			className={mcn(
 				'relative flex w-full flex-1 flex-col',
-				'bg-background',
-				'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
+				'bg-nui-background',
+				'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-nui-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
 				className,
 			)}
 			data-slot={'sidebar-inset'}
@@ -359,7 +359,7 @@ function SidebarInput({
 }: ComponentProps<typeof Input>) {
 	return (
 		<Input
-			className={mcn('bg-background h-8 w-full shadow-none', className)}
+			className={mcn('h-8 w-full bg-nui-background shadow-none', className)}
 			data-sidebar={'input'}
 			data-slot={'sidebar-input'}
 			{...restProps}
@@ -395,7 +395,7 @@ function SidebarSeparator({
 }: ComponentProps<typeof Separator>) {
 	return (
 		<Separator
-			className={ccn(className, 'bg-sidebar-border mx-2 w-auto')}
+			className={ccn(className, 'mx-2 w-auto bg-nui-sidebar-border')}
 			data-sidebar={'separator'}
 			data-slot={'sidebar-separator'}
 			{...restProps}
@@ -443,8 +443,8 @@ function SidebarGroupLabel({
 				className: mcn(
 					'flex h-8 shrink-0 items-center',
 					'px-2',
-					'text-sidebar-foreground/70 text-xs font-medium',
-					'ring-sidebar-ring rounded-md outline-hidden',
+					'text-xs font-medium text-nui-sidebar-foreground/70',
+					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 					'transition-[margin,opacity] duration-200 ease-linear',
 					'focus-visible:ring-2',
 					'group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0',
@@ -474,12 +474,12 @@ function SidebarGroupAction({
 				className: mcn(
 					'absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center',
 					'p-0',
-					'text-sidebar-foreground',
-					'ring-sidebar-ring rounded-md outline-hidden',
+					'text-nui-sidebar-foreground',
+					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 					'transition-transform',
 					'after:absolute after:-inset-2',
 					'focus-visible:ring-2',
-					'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+					'hover:bg-nui-sidebar-accent hover:text-nui-sidebar-accent-foreground',
 					'md:after:hidden',
 					'group-data-[collapsible=icon]:hidden',
 					'[&>svg]:size-4 [&>svg]:shrink-0',
@@ -537,15 +537,15 @@ const sidebarMenuButtonVariants = cva(
 		'peer/menu-button group/menu-button flex w-full items-center overflow-hidden',
 		'gap-2 p-2',
 		'text-left text-sm',
-		'ring-sidebar-ring rounded-md outline-hidden',
+		'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 		'transition-[width,height,padding]',
-		'active:bg-sidebar-accent active:text-sidebar-accent-foreground',
+		'active:bg-nui-sidebar-accent active:text-nui-sidebar-accent-foreground',
 		'disabled:pointer-events-none disabled:opacity-50',
 		'focus-visible:ring-2',
-		'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+		'hover:bg-nui-sidebar-accent hover:text-nui-sidebar-accent-foreground',
 		'aria-disabled:pointer-events-none aria-disabled:opacity-50',
-		'data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:font-medium',
-		'data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground',
+		'data-active:bg-nui-sidebar-accent data-active:font-medium data-active:text-nui-sidebar-accent-foreground',
+		'data-open:hover:bg-nui-sidebar-accent data-open:hover:text-nui-sidebar-accent-foreground',
 		'group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!',
 		'group-has-data-[sidebar=menu-action]/menu-item:pr-8',
 		'[&_svg]:size-4 [&_svg]:shrink-0',
@@ -563,10 +563,11 @@ const sidebarMenuButtonVariants = cva(
 				sm: 'h-7 text-xs',
 			},
 			variant: {
-				default: 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+				default:
+					'hover:bg-nui-sidebar-accent hover:text-nui-sidebar-accent-foreground',
 				outline: [
-					'bg-background shadow-[0_0_0_1px_var(--sidebar-border)]',
-					'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]',
+					'bg-nui-background shadow-[0_0_0_1px_var(--nui-sidebar-border)]',
+					'hover:bg-nui-sidebar-accent hover:text-nui-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--nui-sidebar-accent)]',
 				],
 			},
 		},
@@ -644,25 +645,25 @@ function SidebarMenuAction({
 				className: mcn(
 					'absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center',
 					'p-0',
-					'text-sidebar-foreground',
-					'ring-sidebar-ring rounded-md outline-hidden',
+					'text-nui-sidebar-foreground',
+					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 					'transition-transform',
 					'after:absolute after:-inset-2',
 					'focus-visible:ring-2',
-					'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+					'hover:bg-nui-sidebar-accent hover:text-nui-sidebar-accent-foreground',
 					'md:after:hidden',
 					'group-data-[collapsible=icon]:hidden',
 					'peer-data-[size=default]/menu-button:top-1.5',
 					'peer-data-[size=lg]/menu-button:top-2.5',
 					'peer-data-[size=sm]/menu-button:top-1',
-					'peer-hover/menu-button:text-sidebar-accent-foreground',
+					'peer-hover/menu-button:text-nui-sidebar-accent-foreground',
 					'[&>svg]:size-4 [&>svg]:shrink-0',
 					showOnHover && [
 						'aria-expanded:opacity-100',
 						'md:opacity-0',
 						'group-focus-within/menu-item:opacity-100',
 						'group-hover/menu-item:opacity-100',
-						'peer-data-active/menu-button:text-sidebar-accent-foreground',
+						'peer-data-active/menu-button:text-nui-sidebar-accent-foreground',
 					],
 					className,
 				),
@@ -683,15 +684,15 @@ function SidebarMenuBadge({ className, ...restProps }: ComponentProps<'div'>) {
 			className={mcn(
 				'pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center',
 				'px-1',
-				'text-sidebar-foreground text-xs font-medium select-none',
-				'rounded-md',
+				'text-xs font-medium text-nui-sidebar-foreground select-none',
+				'rounded-nui-md',
 				'tabular-nums',
 				'group-data-[collapsible=icon]:hidden',
 				'peer-data-[size=default]/menu-button:top-1.5',
 				'peer-data-[size=lg]/menu-button:top-2.5',
 				'peer-data-[size=sm]/menu-button:top-1',
-				'peer-data-active/menu-button:text-sidebar-accent-foreground',
-				'peer-hover/menu-button:text-sidebar-accent-foreground',
+				'peer-data-active/menu-button:text-nui-sidebar-accent-foreground',
+				'peer-hover/menu-button:text-nui-sidebar-accent-foreground',
 				className,
 			)}
 			data-sidebar={'menu-badge'}
@@ -715,23 +716,26 @@ function SidebarMenuSkeleton({
 
 	return (
 		<div
-			className={mcn('flex h-8 items-center gap-2 rounded-md px-2', className)}
+			className={mcn(
+				'flex h-8 items-center gap-2 rounded-nui-md px-2',
+				className,
+			)}
 			data-sidebar={'menu-skeleton'}
 			data-slot={'sidebar-menu-skeleton'}
 			{...restProps}
 		>
 			{showIcon && (
 				<Skeleton
-					className={'size-4 rounded-md'}
+					className={'size-4 rounded-nui-md'}
 					data-sidebar={'menu-skeleton-icon'}
 				/>
 			)}
 			<Skeleton
-				className={'h-4 max-w-(--skeleton-width) flex-1'}
+				className={'h-4 max-w-(--nui-skeleton-width) flex-1'}
 				data-sidebar={'menu-skeleton-text'}
 				style={
 					{
-						'--skeleton-width': width,
+						'--nui-skeleton-width': width,
 					} as CSSProperties
 				}
 			/>
@@ -745,7 +749,7 @@ function SidebarMenuSub({ className, ...restProps }: ComponentProps<'ul'>) {
 			className={mcn(
 				'flex min-w-0 flex-col',
 				'mx-3.5 gap-1 px-2.5 py-0.5',
-				'border-sidebar-border border-l',
+				'border-l border-nui-sidebar-border',
 				'translate-x-px',
 				'group-data-[collapsible=icon]:hidden',
 				className,
@@ -786,20 +790,20 @@ function SidebarMenuSubButton({
 				className: mcn(
 					'flex h-7 min-w-0 items-center overflow-hidden',
 					'gap-2 px-2',
-					'text-sidebar-foreground',
-					'ring-sidebar-ring rounded-md outline-hidden',
+					'text-nui-sidebar-foreground',
+					'rounded-nui-md ring-nui-sidebar-ring outline-hidden',
 					'-translate-x-px',
-					'active:bg-sidebar-accent active:text-sidebar-accent-foreground',
+					'active:bg-nui-sidebar-accent active:text-nui-sidebar-accent-foreground',
 					'disabled:pointer-events-none disabled:opacity-50',
 					'focus-visible:ring-2',
-					'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+					'hover:bg-nui-sidebar-accent hover:text-nui-sidebar-accent-foreground',
 					'aria-disabled:pointer-events-none aria-disabled:opacity-50',
 					'data-[size=md]:text-sm',
 					'data-[size=sm]:text-xs',
-					'data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+					'data-active:bg-nui-sidebar-accent data-active:text-nui-sidebar-accent-foreground',
 					'group-data-[collapsible=icon]:hidden',
 					'[&>span:last-child]:truncate',
-					'[&>svg]:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0',
+					'[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-nui-sidebar-accent-foreground',
 					className,
 				),
 			},
