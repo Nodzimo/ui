@@ -13,9 +13,9 @@ export default mergeConfig(
 	viteConfig,
 	defineConfig({
 		test: {
+			api: { host: '127.0.0.1' },
 			projects: [
 				{
-					extends: true,
 					plugins: [
 						tailwindcss(),
 						// The plugin will run tests for the stories defined in your Storybook config
@@ -31,7 +31,6 @@ export default mergeConfig(
 					test: {
 						// Enable browser mode
 						browser: {
-							api: { host: '127.0.0.1' },
 							enabled: true,
 							headless: true,
 							instances: [{ browser: 'chromium' }],
