@@ -152,7 +152,7 @@
 		"storybook:upgrade": "bunx storybook@latest upgrade"
 	},
 	"dependencies": {
-		"@base-ui/react": "1.7.0",
+		"@base-ui/react": "1.9.0",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
 		"date-fns": "4.4.0",
