@@ -33,6 +33,9 @@
   dependencies for consumers and dev dependencies for local library development.
 - Keep React peer ranges intentionally scoped to React 19 with `19.x` until compatibility with later React majors is
   confirmed.
+- Review peer ranges separately after package-manager updates: updating React in both dependency groups can replace
+  `19.x` with the exact local dev version. Restore the supported consumer range in `package.json` and the lockfile's
+  root metadata; a newer local test runtime alone does not justify narrowing the public peer contract.
 - This project intentionally tracks current bleeding-edge tooling. Keep `engines.node` as `26.x` and `engines.bun` as
   `1.3.x` unless the project deliberately moves to a new line. Use exact versions in dev dependencies and lockfiles for
   reproducible local installs; use `x` ranges for public engine/peer lines when the supported contract is the current

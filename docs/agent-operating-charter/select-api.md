@@ -14,6 +14,16 @@ The upstream flat and grouped shapes use `any` for item values.
 items. Consumers still compose `SelectItem` children, so the compound API cannot statically connect every child value to
 the root value type.
 
+### Manual Popup Unmounting
+
+`actionsRef` provides imperative actions; it does not keep a closed popup mounted. Consumers coordinating an external
+exit animation must call `eventDetails.preventUnmountOnClose()` from the closing `onOpenChange` handler, then
+`actionsRef.current?.unmount()` when the animation finishes. `onOpenChangeComplete(false)` reports completed unmounting;
+it is not the signal to call `unmount()`. Use `actionsRef.current?.close()` for an imperative close that must run that
+handler; assigning `open={false}` directly bypasses it. Handwritten action stubs must include `close` as well as
+`unmount`. Ordinary CSS exit transitions need no manual lifecycle. See the
+[Base UI lifecycle change](https://github.com/mui/base-ui/pull/5734).
+
 ### Flat Option Types
 
 The client entrypoint exports the common flat shape as reusable consumer types:

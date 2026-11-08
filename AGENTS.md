@@ -133,6 +133,9 @@ runtime imports.
 
 See [docs/agent-operating-charter/react-compiler-boundary.md](docs/agent-operating-charter/react-compiler-boundary.md).
 
+The Babel versus parallel/native choice and its evidence are recorded in
+[the React Compiler toolchain decision](docs/agent-operating-charter/react-compiler-toolchain-decision.md).
+
 ## Dependency Concepts
 
 Dependency metadata and Vite externalization have separate responsibilities and must keep runtime implementation

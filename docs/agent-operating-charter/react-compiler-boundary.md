@@ -13,3 +13,6 @@
 
 For the broader source boundary rules, see [Core Vs Client](core-vs-client.md). For build-output checks, see
 [Verification](verification.md).
+
+The retained Babel integration, rejected parallel/native configurations, measurements, and conditions for revisiting
+them are owned by the [React Compiler toolchain decision](react-compiler-toolchain-decision.md).
