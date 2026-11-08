@@ -10,7 +10,11 @@ const config: StorybookConfig = {
 		'storybook-dark-mode',
 		'storybook-addon-pseudo-states',
 		'storybook-addon-rtl',
+		'@storybook/addon-mcp',
 	],
+	features: {
+		componentsManifest: true,
+	},
 	framework: {
 		name: '@storybook/react-vite',
 		options: {
