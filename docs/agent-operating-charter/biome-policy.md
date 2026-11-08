@@ -62,16 +62,33 @@ are relative paths; this convention follows the respective
 ### Strict Opt-In Rules
 
 The following nursery rules are explicitly enabled as errors. They are project choices, not implied by the recommended
-React rules. Keep each rule's native fix classification except the existing safe sorting policy.
+React rules. Adopt useful correctness checks and project consistency rules at `error`, even when their native severity
+is warning or information. Keep rules already enabled at the intended severity by defaults implicit; do not enable the
+entire nursery group.
 
-| Rule                                                                                                            | Purpose                                                             | Fix policy             |
-| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------- |
-| [useTailwindSortedClasses](https://biomejs.dev/linter/rules/use-tailwind-sorted-classes/javascript/)            | Consistent utility order                                            | Project override: safe |
-| [useTailwindShorthandClasses](https://biomejs.dev/linter/rules/use-tailwind-shorthand-classes/javascript/)      | Replace equivalent pairs, such as `w-4 h-4`, with `size-4`          | Native unsafe          |
-| [noTailwindLegacyUtilities](https://biomejs.dev/linter/rules/no-tailwind-legacy-utilities/javascript/)          | Replace legacy utility names with current equivalents               | Native safe            |
-| [useTailwindStaticClassStrings](https://biomejs.dev/linter/rules/use-tailwind-static-class-strings/javascript/) | Reject interpolated utility fragments that Tailwind cannot discover | No fix                 |
-| [noInvalidPropertyInitValue](https://biomejs.dev/linter/rules/no-invalid-property-init-value/)                  | Check `@property` initial values against their declared syntax      | No fix                 |
-| [useReactCompiler](https://biomejs.dev/linter/rules/use-react-compiler/)                                        | Report React Compiler compatibility diagnostics                     | No fix                 |
+Keep each rule's native fix classification except the existing safe sorting policy. `useTailwindSortedClasses` has a
+native unsafe fix; the project deliberately marks it safe so ordinary safe-fix runs also maintain class order. Do not
+repeat native `fix` settings or assign a fix classification to a rule that has no fix.
+
+| Rule                                                                                                            | Purpose                                                                             | Fix policy             |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------- |
+| [useTailwindSortedClasses](https://biomejs.dev/linter/rules/use-tailwind-sorted-classes/javascript/)            | Consistent utility order                                                            | Project override: safe |
+| [useTailwindShorthandClasses](https://biomejs.dev/linter/rules/use-tailwind-shorthand-classes/javascript/)      | Replace equivalent pairs, such as `w-4 h-4`, with `size-4`                          | Native unsafe          |
+| [noTailwindLegacyUtilities](https://biomejs.dev/linter/rules/no-tailwind-legacy-utilities/javascript/)          | Replace legacy utility names with current equivalents                               | Native safe            |
+| [useTailwindStaticClassStrings](https://biomejs.dev/linter/rules/use-tailwind-static-class-strings/javascript/) | Reject interpolated utility fragments that Tailwind cannot discover                 | No fix                 |
+| [useTailwindVariablesShorthand](https://biomejs.dev/linter/rules/use-tailwind-variables-shorthand/javascript/)  | Prefer `bg-(--brand)` over equivalent `bg-[var(--brand)]`                           | Native safe            |
+| [noInvalidPropertyInitValue](https://biomejs.dev/linter/rules/no-invalid-property-init-value/)                  | Check `@property` initial values against their declared syntax                      | No fix                 |
+| [useReactCompiler](https://biomejs.dev/linter/rules/use-react-compiler/)                                        | Report React Compiler compatibility diagnostics                                     | No fix                 |
+| [noAwaitInPromiseMethods](https://biomejs.dev/linter/rules/no-await-in-promise-methods/)                        | Reject serializing array construction with `Promise.all([await first(), second()])` | Native unsafe          |
+| [noChainedComparison](https://biomejs.dev/linter/rules/no-chained-comparison/)                                  | Reject misleading comparisons such as `0 < value < 10`                              | No fix                 |
+| [noConstantComparisons](https://biomejs.dev/linter/rules/no-constant-comparisons/)                              | Reject contradictory or redundant conditions such as `value <= 400 && value > 500`  | No fix                 |
+| [noInvalidRemoveEventListener](https://biomejs.dev/linter/rules/no-invalid-remove-event-listener/)              | Reject removing a listener with a newly created function                            | No fix                 |
+| [noLateEventControl](https://biomejs.dev/linter/rules/no-late-event-control/)                                   | Reject event cancellation after `await` or inside deferred callbacks                | No fix                 |
+| [noMissingThrow](https://biomejs.dev/linter/rules/no-missing-throw/)                                            | Reject discarded `new Error(...)` statements that omit `throw`                      | Native unsafe          |
+| [noNegationInEqualityCheck](https://biomejs.dev/linter/rules/no-negation-in-equality-check/)                    | Prefer direct equality checks over negating an operand before comparison            | Native unsafe          |
+| [noNumberArgumentOutOfRange](https://biomejs.dev/linter/rules/no-number-argument-out-of-range/)                 | Reject numeric arguments that throw, such as `value.toFixed(101)`                   | No fix                 |
+| [noObjectLiteralComparison](https://biomejs.dev/linter/rules/no-object-literal-comparison/)                     | Reject identity comparisons with fresh literals, such as `value === []`             | No fix                 |
+| [noUninvokedArrayCallback](https://biomejs.dev/linter/rules/no-uninvoked-array-callback/)                       | Reject callbacks skipped by empty slots, such as `new Array(5).map(createItem)`     | No fix                 |
 
 For example, an `@property` with `syntax: '<length>'` cannot have `initial-value: red`; `0px` is valid.
 
@@ -82,6 +99,15 @@ or change Vite configuration. Core retains the normal React checks and its separ
 `bun run check:fix` applies safe fixes; `bun run check:fix-unsafe` also applies unsafe fixes. An error level does not
 change fix safety or create a fix where none exists. Lint errors fail `check:lint` and `project:verify`; `build` does not
 run lint, and these settings alone do not install a commit hook.
+
+The native unsafe fixes for `noMissingThrow` and `noAwaitInPromiseMethods` change control flow by adding `throw` or
+removing `await`; review their diffs rather than treating a successful fix run as proof of intended behavior.
+
+Keep `noLateEventControl` enabled despite its conservative analysis. It can report synchronous nested callbacks and
+mutually exclusive branches containing an earlier `await`; inspect actual execution order before changing correct
+behavior. Use an explicit synchronous cancellation or a narrowly justified suppression for a confirmed false positive,
+instead of disabling the rule globally. See the rule's
+[documented limitations](https://biomejs.dev/linter/rules/no-late-event-control/javascript/#description).
 
 Do not enable `noTailwindRestyledComponents` globally: consumer appearance overrides are intentional in a UI kit. Likewise,
 undeclared custom-property checks must account for variables supplied by consumers and Base UI. Keep logical-property
@@ -94,5 +120,6 @@ rules for unused stacks, such as Svelte, do not belong here.
   `biome.json` changes before treating the dependency update as complete. Keep the `$schema` version aligned with the
   installed Biome version when the schema URL is versioned.
 - Do not add `files.includes` globs that duplicate `.gitignore` unless Biome needs a narrower project-specific scope.
-- Review newly available rules and relevant existing opt-ins against real code; do not enable the entire nursery group.
+- Review newly available rules and relevant existing opt-ins against real code, including in patch releases. Evaluate
+  useful adoption against the strict policy above instead of limiting the review to migration compatibility.
   Check formatter and class-fix diffs before acceptance, and retain the two-pass stability check described above.

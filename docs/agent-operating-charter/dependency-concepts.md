@@ -40,6 +40,9 @@
   `1.3.x` unless the project deliberately moves to a new line. Use exact versions in dev dependencies and lockfiles for
   reproducible local installs; use `x` ranges for public engine/peer lines when the supported contract is the current
   major or minor line.
+- A manifest or lockfile update does not prove which compiler a build tool actually loads. Stale nested dependencies
+  can shadow a newer root installation. If build output reports an older version, inspect resolution from the importing
+  tool and verify a clean installation from the lockfile before adding configuration or another workaround.
 - Bleeding-edge dependency policy does not override publishable artifact integrity. TypeScript 7 is the intended
   direction, but the root `typescript` package must stay on the latest working TypeScript 6 line until declaration
   bundling with `unplugin-dts` and API Extractor passes. See
@@ -62,6 +65,17 @@
 - Treat `bun run deps:audit` as security visibility, not an automatic mandate to rewrite the dependency tree. First
   check whether direct dependencies are already up to date with `bun run deps:outdated`; if they are, classify audit
   findings by severity, runtime exposure, and whether they affect package artifacts or only development tooling.
+- [bun audit](https://bun.com/docs/pm/cli/audit) compares the resolved lockfile tree, including transitive development
+  dependencies, with advisory data;
+  it does not modify dependencies or establish that an affected code path is reachable. Latest direct releases can
+  still resolve vulnerable transitive versions. A permitted transitive refresh may help; a parent package's restrictive
+  range or an unavailable fix may require an upstream release or a separately reviewed intervention. Development-only
+  findings still need exposure assessment, but do not by themselves establish a vulnerability in the published runtime.
+- Do not follow the audit's generic update suggestion blindly. [bun update](https://bun.com/docs/pm/cli/update) respects
+  declared ranges; with `--latest`,
+  an update can cross the project's intended version boundaries, including the deferred TypeScript upgrade. Updates
+  can introduce incompatibilities and leave audit findings unresolved. Inspect the affected dependency chain before
+  choosing an update.
 - Do not add transitive packages to `dependencies` merely to silence audit warnings.
 - Consider `overrides` heavy artillery for transitive vulnerabilities. Use them only after explicit review and
   agreement, especially for critical/high findings or confirmed runtime exposure that cannot wait for upstream fixes.

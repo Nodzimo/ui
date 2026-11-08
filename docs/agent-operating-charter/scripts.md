@@ -92,7 +92,9 @@
 ### Dependency And Publishing Scripts
 
 - `bun run deps:install` installs dependencies.
-- `bun run deps:audit` runs Bun's dependency audit.
+- `bun run deps:audit` runs Bun's standalone security report for the resolved dependency tree. It is separate from
+  `project:audit` and `project:verify`; passing those commands does not imply a clean security report. Interpret findings
+  through the [dependency policy](dependency-concepts.md#package-metadata).
 - `bun run deps:outdated` checks dependency updates.
 - `bun run deps:update` starts Bun's interactive dependency update flow.
 - `bun run publish:dry` runs `bun publish --dry-run` to inspect the npmjs package contents without publishing.
