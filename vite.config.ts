@@ -56,6 +56,7 @@ export default defineConfig({
 		react(),
 		babel({
 			include: clientCompilerIncludes,
+			parallel: true,
 			presets: [reactCompilerPreset()],
 		}),
 		dts({
