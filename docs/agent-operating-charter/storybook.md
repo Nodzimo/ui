@@ -4,7 +4,7 @@ Storybook is the project's component documentation, visual review, docs, QA, and
 part of the published library JS entrypoints.
 
 - [Storybook Configuration](storybook-configuration.md): maintained addons, manager assets, Vite config, showcase
-  folders, story sorting, and CSS entrypoint rules.
+  folders, story sorting, CSS entrypoint rules, and [AI agent tools](storybook-configuration.md#ai-agent-tools).
 - [Storybook Theming And Docs](storybook-theming-and-docs.md): component theme toggles, foundation wrappers,
   manager/docs theming, MDX theme bridges, and Docs blocks.
 - [Storybook MDX React Proxy Incident](storybook-mdx-react-proxy-incident.md): the production-only Docs bundling failure

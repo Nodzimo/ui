@@ -55,8 +55,8 @@
   required. Some tools need a running Storybook; the CLI help identifies those requirements.
 - `bun run storybook:skills` prints Storybook's agent workflow guidance. For example,
   `bun run storybook:skills write-story` prints story-authoring instructions. It does not install skills or replace
-  the repository's project-local conventions. These wrappers add no dependencies or MCP connection; optional MCP
-  integration remains a separate evaluation.
+  the repository's project-local conventions. These wrappers add no dependencies or MCP connection; see the separate
+  [MCP configuration](storybook-configuration.md#ai-agent-tools).
 - `bun run storybook:upgrade` runs Storybook's upgrade command through `bunx`.
 
 ### Package Scripts

@@ -2,34 +2,31 @@
 
 ## status: ready
 
-# Evaluate Storybook MCP integration
+# Verify the Storybook MCP agent connection
 
 ## Context
 
-Storybook was initialized in this repository on version `10.3.6`, before the installer offered the later automatic
-AI/MCP setup flow. The MCP addon was already available as an optional manual integration, but it was not selected or
-added, and subsequent Storybook upgrades only updated the existing dependency set.
+The repository has adopted `@storybook/addon-mcp`, registered it in Storybook, and enabled
+`features.componentsManifest`. Manifest generation was verified by the static build. The accepted configuration and
+its distinction from the CLI tools are recorded in
+[Storybook configuration](../docs/agent-operating-charter/storybook-configuration.md#ai-agent-tools).
 
-Storybook 10.6 also exposes tools and workflow guidance through the project's `storybook:tools` and
-`storybook:skills` scripts. The local `tools docs list` command was verified without the MCP addon. Evaluate MCP's
-additional value over this CLI baseline, rather than treating MCP as a prerequisite for agent access.
-
-Current Storybook releases can expose component manifests, documentation, story-authoring guidance, previews, and
-focused component and accessibility tests to compatible agents through `@storybook/addon-mcp`. This may improve the
-existing agent-assisted component workflow, but the preview-stage API, local server connection, project instructions,
-and ongoing maintenance cost should be evaluated before making it part of the repository contract.
+Connecting an agent and exercising the MCP endpoint were explicitly deferred. No end-to-end MCP tool access has been
+verified, and installation alone does not establish it. Server and browser execution still require authorization.
 
 ## Outcome
 
-- Decide whether Storybook MCP provides enough value for the repository's component and story workflow.
-- If accepted, install and pin the addon, register it in Storybook, configure a project-scoped agent connection and
-  focused instructions, and verify documentation discovery, story guidance, previews, and test execution.
-- If rejected, leave the dependency and configuration absent and preserve the reason in an appropriate durable source.
+- Configure the intended agent client for the authorized local Storybook `/mcp` endpoint and port.
+- Verify component documentation discovery, representative prop information, story guidance, previews, and a focused
+  interaction/accessibility test through the available tools.
+- Add only instructions justified by that evaluation, preserving explicit execution scope. Keep client-specific
+  configuration in its appropriate scope without adding personal paths to shared files.
 
 ## Next step
 
-Run a focused local evaluation against the current Storybook using the official MCP setup, toolset, and manifest
-documentation, then record the recommendation before changing dependencies or agent instructions.
+When agent integration is requested, authorize the required server/test scope, connect the client using the official
+setup, and query one documented component before evaluating preview and test tools. Do not reinstall the addon or
+repeat the already accepted adoption decision.
 
 ## References
 

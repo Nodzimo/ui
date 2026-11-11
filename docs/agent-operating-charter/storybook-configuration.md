@@ -67,3 +67,25 @@
   excludes `*.stories.*`, `.md`, and `.mdx` from Tailwind source detection. Importing it can make story-only utilities
   such as `gap-10`, `items-end`, `min-h-screen`, or comparison-grid classes silently disappear from the Storybook
   canvas.
+
+### AI Agent Tools
+
+Keep `@storybook/addon-mcp` as a direct development dependency, registered in `addons` and updated with the Storybook
+package family. It gives compatible agents access to component documentation, story guidance, previews, and focused
+tests. It is development infrastructure, not a published library runtime dependency. The AI APIs are still in preview.
+
+Keep `features.componentsManifest: true` explicit: it is off by default and enables the MCP documentation toolset for
+React/Vite. The generated manifest is structured component knowledge derived from stories and extracted prop types;
+it is not a replacement for source code or a guarantee that every prop is documented. See the
+[MCP setup](https://storybook.js.org/docs/ai/mcp/overview) and [manifest contract](https://storybook.js.org/docs/ai/manifests).
+
+Registration exposes `/mcp` when the Storybook development server runs. Installing the addon does not connect an agent
+or automatically run tests. Client connection and tool verification are deliberately deferred in the
+[MCP integration backlog](../../backlog/evaluate-storybook-mcp-integration.md). Follow the existing
+[verification authorization](verification.md#execution-scope); do not copy upstream instructions that mandate tool or
+test calls on every task. The `storybook:tools` and `storybook:skills` scripts remain separate CLI entrypoints; their
+presence does not configure an MCP connection.
+
+WebStorm Storybook Connect is a separate IDE integration. Its optional `addon-storybook-sync` package synchronizes
+story selection between the IDE and browser; it does not replace `@storybook/addon-mcp`. See the
+[WebStorm documentation](https://www.jetbrains.com/help/webstorm/storybook-connect.html).
