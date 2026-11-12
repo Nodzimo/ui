@@ -1,5 +1,4 @@
 ---
-
 name: rsc-package-boundary-reviewer
 description: Review and document Nodzimo UI package boundaries for React Server Component safety. Use when changing src/core, src/client, public entrypoints, Vite externals, package dependencies, React Compiler scope, generated icons/SVGR config, built dist output, icon/runtime dependency leaks such as lucide-react, or investigating Next/Turbopack consumer build failures involving RSC, SSR, SSG, createContext, use client, bundled dependency internals, or dynamic require.
 ---

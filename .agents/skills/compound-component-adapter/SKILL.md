@@ -1,5 +1,4 @@
 ---
-
 name: compound-component-adapter
 description: Harden and decompose Nodzimo UI compound React components while preserving their upstream Base UI contract. Use after source, formatting, token, and RTL passes when porting complex shadcn/Base UI components; exporting public part props and finite runtime option constants; normalizing wrapper-owned boolean data attributes; designing folder barrels; or splitting large component modules into self-contained semantic files without behavior changes, duplication, or avoidable sibling cross-imports.
 ---

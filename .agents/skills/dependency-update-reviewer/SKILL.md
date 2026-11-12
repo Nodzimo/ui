@@ -1,5 +1,4 @@
 ---
-
 name: dependency-update-reviewer
 description: Review available or already-installed package dependency updates. Use when Codex is asked to run or interpret npm/Bun outdated results, decide whether packages should be updated, inspect package.json/lockfile update diffs, research official release notes, changelogs, GitHub PRs, migrations, or breaking changes, compare them to local React/Vite UI-kit usage, and report whether code/config/peer dependency changes or verification steps are needed.
 ---

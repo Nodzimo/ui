@@ -1,5 +1,4 @@
 ---
-
 name: doctrine-writer
 description: Write, revise, reorganize, or review Nodzimo UI design-system doctrine. Use when working on docs/design-system-doctrine chapters, Storybook doctrine MDX wrappers, doctrine navigation/order, human-readable design guidance, design-system philosophy, token semantics, component hierarchy, theme principles, product-facing design documentation, or evidence/reference chapters.
 ---

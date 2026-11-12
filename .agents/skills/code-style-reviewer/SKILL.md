@@ -1,5 +1,4 @@
 ---
-
 name: code-style-reviewer
 description: Review and fix project code-style conventions that Biome, TypeScript, and existing focused skills do not fully enforce. Use when Codex is asked for a final project convention pass, cleanup after copied React/Tailwind code, consistency review, JSX literal normalization, rest-prop naming, type-vs-interface review, literal table typing, module constant naming, file extension/import/export style checks, or to orchestrate Tailwind class formatting with the tailwind-class-formatter skill.
 ---

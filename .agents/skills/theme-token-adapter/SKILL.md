@@ -1,5 +1,4 @@
 ---
-
 name: theme-token-adapter
 description: Review, adapt, or validate Tailwind/React component styles against this repository's NUI-prefixed theme-token contract. Use when Codex is asked to add or port UI components from shadcn, Radix, Base UI, examples, or storybook code; prefix semantic classes; adapt radius or spacing tokens; preserve RTL spacing, positioning, radii, icons, and animations; inspect CSS variables; update Tailwind CSS entrypoints; safelist public utilities; or check that component styles use the local design-system tokens correctly.
 ---

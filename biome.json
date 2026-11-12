@@ -79,6 +79,11 @@
 			}
 		}
 	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		}
+	},
 	"overrides": [
 		{
 			"assist": {
