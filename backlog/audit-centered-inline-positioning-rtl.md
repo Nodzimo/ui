@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Audit RTL adaptation across the component kit
 

@@ -17,6 +17,9 @@
   Arrow-function parameters always use parentheses through Biome's default; leave `arrowParentheses` omitted.
 - Markdown and YAML use Biome's default formatting in the regular check/fix workflow. Do not add redundant enable flags
   or maintain a separate manual Markdown-formatting convention.
+- Keep `markdown.parser.frontmatter: true`: backlog status and review metadata use YAML front matter. Parsing it is
+  disabled by default; without this opt-in, `status: ready` followed by `---` is read as a Markdown heading and rewritten
+  as `## status: ready`, losing the metadata structure. Preserve front matter in records and fenced Markdown examples.
 - Keep the HTML formatter enabled only because Storybook head snippets are real project files. Biome's HTML formatter is
   experimental and does not currently expose an HTML attribute quote-style option, so double-quoted HTML attributes are
   acceptable even though JavaScript and JSX use single quotes.

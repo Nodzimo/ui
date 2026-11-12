@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Audit public component prop compatibility and type ownership
 

@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Audit forwarding prop wrappers
 

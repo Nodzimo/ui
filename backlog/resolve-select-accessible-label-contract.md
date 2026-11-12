@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Resolve the Select accessible label contract
 

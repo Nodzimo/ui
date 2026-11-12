@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Audit the current Vite scaffold configuration
 

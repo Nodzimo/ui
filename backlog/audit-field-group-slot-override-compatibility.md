@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Decide FieldGroup data-slot override compatibility
 

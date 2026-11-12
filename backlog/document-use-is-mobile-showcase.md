@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Document useIsMobile in the Storybook showcase
 

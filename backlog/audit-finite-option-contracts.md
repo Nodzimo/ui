@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Audit finite option contracts and literal-table validation
 

@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Add the representative Kbd Storybook story
 

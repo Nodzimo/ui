@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Decide whether to extract Button Group variants
 

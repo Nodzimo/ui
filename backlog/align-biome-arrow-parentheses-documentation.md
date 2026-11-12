@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Align Biome arrow-parentheses documentation
 

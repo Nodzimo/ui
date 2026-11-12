@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Resolve the Calendar DayPicker package, layout, and Storybook contract
 

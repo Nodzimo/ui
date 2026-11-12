@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Unify variant public API contracts
 

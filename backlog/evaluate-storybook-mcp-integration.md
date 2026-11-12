@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Verify the Storybook MCP agent connection
 

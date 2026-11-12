@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Restore Calendar day-button keyboard focus
 

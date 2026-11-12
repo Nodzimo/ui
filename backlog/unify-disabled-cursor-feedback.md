@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Make disabled cursor feedback consistent across interactive controls
 

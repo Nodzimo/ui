@@ -1,6 +1,6 @@
 ---
-
-## status: ready
+status: ready
+---
 
 # Remove unrelated runtime code from minimal client consumers
 
