@@ -64,7 +64,7 @@ it. This audit references the current researched revision
 [`d4fc45b`](https://github.com/shadcn-ui/ui/tree/d4fc45b1fbabfccb7a6a4333d8004cf19481caa9):
 
 - [transformer order in
-  `dry-run.ts`](https://github.com/shadcn-ui/ui/blob/d4fc45b1fbabfccb7a6a4333d8004cf19481caa9/packages/shadcn/src/utils/dry-run.ts)
+`dry-run.ts`](https://github.com/shadcn-ui/ui/blob/d4fc45b1fbabfccb7a6a4333d8004cf19481caa9/packages/shadcn/src/utils/dry-run.ts)
 - [generic marker cleanup](https://github.com/shadcn-ui/ui/blob/d4fc45b1fbabfccb7a6a4333d8004cf19481caa9/packages/shadcn/src/utils/transformers/transform-cleanup.ts)
 - [RTL marker and logical-layout transform](https://github.com/shadcn-ui/ui/blob/d4fc45b1fbabfccb7a6a4333d8004cf19481caa9/packages/shadcn/src/utils/transformers/transform-rtl.ts)
 - [conditional heading-font transform](https://github.com/shadcn-ui/ui/blob/d4fc45b1fbabfccb7a6a4333d8004cf19481caa9/packages/shadcn/src/utils/transformers/transform-font.ts)
@@ -219,10 +219,10 @@ The decision was verified against shadcn `4.16.0`, Tailwind CSS CLI `4.3.3`, and
 
 - [Official shadcn CLI `eject` documentation](https://ui.shadcn.com/docs/cli#eject)
 - [Pinned upstream
-  `tailwind.css`](https://github.com/shadcn-ui/ui/blob/3150ac35a62e767eba39cc90730e9daeaa5be76f/packages/shadcn/src/tailwind.css)
+`tailwind.css`](https://github.com/shadcn-ui/ui/blob/3150ac35a62e767eba39cc90730e9daeaa5be76f/packages/shadcn/src/tailwind.css)
 - [Pinned shadcn package export](https://github.com/shadcn-ui/ui/blob/3150ac35a62e767eba39cc90730e9daeaa5be76f/packages/shadcn/package.json)
 - [Pinned
-  `eject` implementation](https://github.com/shadcn-ui/ui/blob/3150ac35a62e767eba39cc90730e9daeaa5be76f/packages/shadcn/src/commands/eject.ts)
+`eject` implementation](https://github.com/shadcn-ui/ui/blob/3150ac35a62e767eba39cc90730e9daeaa5be76f/packages/shadcn/src/commands/eject.ts)
 - [Pinned upstream MIT license](https://github.com/shadcn-ui/ui/blob/3150ac35a62e767eba39cc90730e9daeaa5be76f/LICENSE.md)
 - [Tailwind functions and directives](https://tailwindcss.com/docs/functions-and-directives)
 - [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files)
