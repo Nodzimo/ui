@@ -35,7 +35,7 @@ const BUTTON_STORY_ICON_OPTIONS = Object.keys(
 	BUTTON_STORY_ICONS,
 ) as ButtonStoryIconName[]
 
-const DEFAULT_BUTTON_DISABLED = false
+const IS_BUTTON_DISABLED_BY_DEFAULT = false
 
 function ButtonPreviewRow(props: PropsWithChildren) {
 	return <div {...props} className={'flex items-end gap-5'} />
@@ -50,7 +50,7 @@ type ButtonStoryArgs = ButtonProps & {
 const meta = {
 	args: {
 		children: 'Button',
-		disabled: DEFAULT_BUTTON_DISABLED,
+		disabled: IS_BUTTON_DISABLED_BY_DEFAULT,
 		onClick: fn(),
 		size: 'default',
 		variant: 'default',
@@ -64,7 +64,9 @@ const meta = {
 			},
 		},
 		disabled: {
-			table: { defaultValue: { summary: String(DEFAULT_BUTTON_DISABLED) } },
+			table: {
+				defaultValue: { summary: String(IS_BUTTON_DISABLED_BY_DEFAULT) },
+			},
 		},
 		Icon: {
 			control: 'select',

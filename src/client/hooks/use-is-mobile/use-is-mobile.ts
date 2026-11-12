@@ -13,16 +13,16 @@ function subscribe(onStoreChange: () => void) {
 	}
 }
 
-function getSnapshot(): boolean {
+function isMobile(): boolean {
 	return window.matchMedia(MOBILE_MEDIA_QUERY).matches
 }
 
-function getServerSnapshot(): boolean {
+function isMobileOnServer(): boolean {
 	return false
 }
 
 function useIsMobile(): boolean {
-	return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+	return useSyncExternalStore(subscribe, isMobile, isMobileOnServer)
 }
 
 export { MOBILE_BREAKPOINT, MOBILE_MEDIA_QUERY, useIsMobile }
