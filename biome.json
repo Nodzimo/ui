@@ -75,7 +75,20 @@
 				"useValidCharacterComparison": "error"
 			},
 			"style": {
-				"noUnusedTemplateLiteral": "error"
+				"noInferrableTypes": "error",
+				"noParameterAssign": "error",
+				"noUnusedTemplateLiteral": "error",
+				"noUselessElse": "error",
+				"useAsConstAssertion": "error",
+				"useDefaultParameterLast": "error",
+				"useEnumInitializers": "error",
+				"useNumberNamespace": "error",
+				"useSelfClosingElements": "error",
+				"useSingleVarDeclarator": "error"
+			},
+			"suspicious": {
+				"noGlobalIsFinite": "error",
+				"noGlobalIsNan": "error"
 			}
 		}
 	},
