@@ -311,13 +311,18 @@ function ChartLegendContent({
 	getItemKey,
 	hideIcon = false,
 	payload,
-	verticalAlign = 'bottom',
+	layout = 'horizontal',
+	position = 'bottom',
 	nameKey,
 }: ComponentProps<'div'> & {
 	getItemKey?: (item: RechartsPrimitive.LegendPayload) => Key
 	hideIcon?: boolean
 	nameKey?: string
-} & RechartsPrimitive.DefaultLegendContentProps) {
+} & Omit<
+		RechartsPrimitive.DefaultLegendContentProps,
+		'align' | 'verticalAlign'
+	> &
+	Pick<RechartsPrimitive.LegendProps, 'position'>) {
 	const { config } = useChart()
 
 	if (!payload?.length) {
@@ -328,7 +333,9 @@ function ChartLegendContent({
 		<div
 			className={mcn(
 				'flex items-center justify-center gap-4',
-				verticalAlign === 'top' ? 'pb-3' : 'pt-3',
+				layout === 'vertical' && 'flex-col',
+				position === 'top' && 'pb-3',
+				position === 'bottom' && 'pt-3',
 				className,
 			)}
 		>
