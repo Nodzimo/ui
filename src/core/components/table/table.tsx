@@ -40,7 +40,7 @@ function TableFooter({ className, ...restProps }: ComponentProps<'tfoot'>) {
 	return (
 		<tfoot
 			className={mcn(
-				'bg-muted/50 border-t font-medium',
+				'border-t bg-nui-muted/50 font-medium',
 				'[&>tr]:last:border-b-0',
 				className,
 			)}
@@ -55,9 +55,9 @@ function TableRow({ className, ...restProps }: ComponentProps<'tr'>) {
 		<tr
 			className={mcn(
 				'border-b transition-colors',
-				'hover:bg-muted/50',
-				'has-aria-expanded:bg-muted/50',
-				'data-[state=selected]:bg-muted',
+				'hover:bg-nui-muted/50',
+				'has-aria-expanded:bg-nui-muted/50',
+				'data-[state=selected]:bg-nui-muted',
 				className,
 			)}
 			data-slot={'table-row'}
@@ -71,7 +71,7 @@ function TableHead({ className, ...restProps }: ComponentProps<'th'>) {
 		<th
 			className={mcn(
 				'h-10 px-2',
-				'text-foreground text-left align-middle font-medium whitespace-nowrap',
+				'text-left align-middle font-medium whitespace-nowrap text-nui-foreground',
 				'has-[[role=checkbox]]:pr-0',
 				className,
 			)}
@@ -98,7 +98,7 @@ function TableCell({ className, ...restProps }: ComponentProps<'td'>) {
 function TableCaption({ className, ...restProps }: ComponentProps<'caption'>) {
 	return (
 		<caption
-			className={mcn('text-muted-foreground mt-4 text-sm', className)}
+			className={mcn('mt-4 text-sm text-nui-muted-foreground', className)}
 			data-slot={'table-caption'}
 			{...restProps}
 		/>
