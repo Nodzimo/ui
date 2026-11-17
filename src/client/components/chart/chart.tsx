@@ -72,15 +72,15 @@ function ChartContainer({
 			<div
 				className={mcn(
 					'flex aspect-video justify-center text-xs',
-					'[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground',
-					"[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50",
-					'[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border',
+					'[&_.recharts-cartesian-axis-tick_text]:fill-nui-muted-foreground',
+					"[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-nui-border/50",
+					'[&_.recharts-curve.recharts-tooltip-cursor]:stroke-nui-border',
 					"[&_.recharts-dot[stroke='#fff']]:stroke-transparent",
 					'[&_.recharts-layer]:outline-hidden',
-					"[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border",
-					'[&_.recharts-radial-bar-background-sector]:fill-muted',
-					'[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted',
-					"[&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
+					"[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-nui-border",
+					'[&_.recharts-radial-bar-background-sector]:fill-nui-muted',
+					'[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-nui-muted',
+					"[&_.recharts-reference-line_[stroke='#ccc']]:stroke-nui-border",
 					'[&_.recharts-sector]:outline-hidden',
 					"[&_.recharts-sector[stroke='#fff']]:stroke-transparent",
 					'[&_.recharts-surface]:outline-hidden',
@@ -218,8 +218,8 @@ function ChartTooltipContent({
 			className={mcn(
 				'grid min-w-32 items-start',
 				'gap-1.5 px-2.5 py-1.5 text-xs',
-				'border-border/50 rounded-lg border',
-				'bg-background shadow-xl',
+				'rounded-nui-lg border border-nui-border/50',
+				'bg-nui-background shadow-xl',
 				className,
 			)}
 		>
@@ -236,7 +236,7 @@ function ChartTooltipContent({
 							<div
 								className={mcn(
 									'flex w-full flex-wrap items-stretch gap-2',
-									'[&>svg]:text-muted-foreground [&>svg]:size-2.5',
+									'[&>svg]:size-2.5 [&>svg]:text-nui-muted-foreground',
 									indicator === 'dot' && 'items-center',
 								)}
 								key={getItemKey?.(item) ?? index}
@@ -278,14 +278,14 @@ function ChartTooltipContent({
 										>
 											<div className={'grid gap-1.5'}>
 												{shouldNestLabel ? tooltipLabel : null}
-												<span className={'text-muted-foreground'}>
+												<span className={'text-nui-muted-foreground'}>
 													{itemConfig?.label ?? item.name}
 												</span>
 											</div>
 											{item.value != null && (
 												<span
 													className={
-														'text-foreground font-mono font-medium tabular-nums'
+														'font-mono font-medium text-nui-foreground tabular-nums'
 													}
 												>
 													{typeof item.value === 'number'
@@ -349,7 +349,7 @@ function ChartLegendContent({
 						<div
 							className={mcn(
 								'flex items-center gap-1.5',
-								'[&>svg]:text-muted-foreground [&>svg]:size-3',
+								'[&>svg]:size-3 [&>svg]:text-nui-muted-foreground',
 							)}
 							key={getItemKey?.(item) ?? index}
 						>
