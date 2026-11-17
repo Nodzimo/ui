@@ -20,7 +20,7 @@ const INITIAL_DIMENSION = { height: 200, width: 320 } as const
 
 type TooltipNameType = number | string
 
-export type ChartConfig = Record<
+type ChartConfig = Record<
 	string,
 	{
 		label?: ReactNode
@@ -47,14 +47,7 @@ function useChart() {
 	return context
 }
 
-function ChartContainer({
-	id,
-	className,
-	children,
-	config,
-	initialDimension = INITIAL_DIMENSION,
-	...restProps
-}: ComponentProps<'div'> & {
+type ChartContainerProps = ComponentProps<'div'> & {
 	config: ChartConfig
 	children: ComponentProps<
 		typeof RechartsPrimitive.ResponsiveContainer
@@ -63,7 +56,16 @@ function ChartContainer({
 		width: number
 		height: number
 	}
-}) {
+}
+
+function ChartContainer({
+	id,
+	className,
+	children,
+	config,
+	initialDimension = INITIAL_DIMENSION,
+	...restProps
+}: ChartContainerProps) {
 	const uniqueId = useId()
 	const chartId = `chart-${id ?? uniqueId.replace(/:/g, '')}`
 
@@ -101,7 +103,12 @@ function ChartContainer({
 	)
 }
 
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+type ChartStyleProps = {
+	id: string
+	config: ChartConfig
+}
+
+const ChartStyle = ({ id, config }: ChartStyleProps) => {
 	const colorConfig = Object.entries(config).filter(
 		([, config]) => config.theme ?? config.color,
 	)
@@ -130,7 +137,38 @@ ${colorConfig
 	return <style>{css}</style>
 }
 
+type ChartTooltipProps = ComponentProps<typeof RechartsPrimitive.Tooltip>
+
 const ChartTooltip = RechartsPrimitive.Tooltip
+
+const CHART_TOOLTIP_INDICATORS = Object.freeze([
+	'line',
+	'dot',
+	'dashed',
+] as const)
+
+type ChartTooltipIndicator = (typeof CHART_TOOLTIP_INDICATORS)[number]
+
+type ChartTooltipContentProps = ChartTooltipProps &
+	ComponentProps<'div'> & {
+		getItemKey?: (
+			item: RechartsPrimitive.TooltipPayloadEntry<
+				TooltipValueType,
+				TooltipNameType
+			>,
+		) => Key
+		hideLabel?: boolean
+		hideIndicator?: boolean
+		indicator?: ChartTooltipIndicator
+		nameKey?: string
+		labelKey?: string
+	} & Omit<
+		RechartsPrimitive.DefaultTooltipContentProps<
+			TooltipValueType,
+			TooltipNameType
+		>,
+		'accessibilityLayer'
+	>
 
 function ChartTooltipContent({
 	active,
@@ -147,26 +185,7 @@ function ChartTooltipContent({
 	color,
 	nameKey,
 	labelKey,
-}: ComponentProps<typeof RechartsPrimitive.Tooltip> &
-	ComponentProps<'div'> & {
-		getItemKey?: (
-			item: RechartsPrimitive.TooltipPayloadEntry<
-				TooltipValueType,
-				TooltipNameType
-			>,
-		) => Key
-		hideLabel?: boolean
-		hideIndicator?: boolean
-		indicator?: 'line' | 'dot' | 'dashed'
-		nameKey?: string
-		labelKey?: string
-	} & Omit<
-		RechartsPrimitive.DefaultTooltipContentProps<
-			TooltipValueType,
-			TooltipNameType
-		>,
-		'accessibilityLayer'
-	>) {
+}: ChartTooltipContentProps) {
 	const { config } = useChart()
 
 	// noinspection com.intellij.reactbuddy.ExhaustiveDepsInspection: All referenced reactive values are included
@@ -304,7 +323,45 @@ function ChartTooltipContent({
 	)
 }
 
+type ChartLegendProps = RechartsPrimitive.LegendProps
+
+type ChartLegendLayout = NonNullable<ChartLegendProps['layout']>
+
+const CHART_LEGEND_LAYOUTS = Object.freeze([
+	'horizontal',
+	'vertical',
+	'auto',
+] as const satisfies readonly ChartLegendLayout[])
+
+type ChartLegendPosition = NonNullable<ChartLegendProps['position']>
+
+const CHART_LEGEND_POSITIONS = Object.freeze([
+	'top',
+	'bottom',
+	'left',
+	'right',
+	'center',
+	'insideLeft',
+	'insideRight',
+	'insideTop',
+	'insideBottom',
+	'insideTopLeft',
+	'insideBottomLeft',
+	'insideTopRight',
+	'insideBottomRight',
+] as const satisfies readonly ChartLegendPosition[])
+
 const ChartLegend = RechartsPrimitive.Legend
+
+type ChartLegendContentProps = ComponentProps<'div'> & {
+	getItemKey?: (item: RechartsPrimitive.LegendPayload) => Key
+	hideIcon?: boolean
+	nameKey?: string
+} & Omit<
+		RechartsPrimitive.DefaultLegendContentProps,
+		'align' | 'verticalAlign'
+	> &
+	Pick<ChartLegendProps, 'position'>
 
 function ChartLegendContent({
 	className,
@@ -314,15 +371,7 @@ function ChartLegendContent({
 	layout = 'horizontal',
 	position = 'bottom',
 	nameKey,
-}: ComponentProps<'div'> & {
-	getItemKey?: (item: RechartsPrimitive.LegendPayload) => Key
-	hideIcon?: boolean
-	nameKey?: string
-} & Omit<
-		RechartsPrimitive.DefaultLegendContentProps,
-		'align' | 'verticalAlign'
-	> &
-	Pick<RechartsPrimitive.LegendProps, 'position'>) {
+}: ChartLegendContentProps) {
 	const { config } = useChart()
 
 	if (!payload?.length) {
@@ -408,10 +457,23 @@ function getPayloadConfigFromPayload(
 }
 
 export {
+	CHART_LEGEND_LAYOUTS,
+	CHART_LEGEND_POSITIONS,
+	CHART_TOOLTIP_INDICATORS,
+	type ChartConfig,
 	ChartContainer,
+	type ChartContainerProps,
 	ChartLegend,
 	ChartLegendContent,
+	type ChartLegendContentProps,
+	type ChartLegendLayout,
+	type ChartLegendPosition,
+	type ChartLegendProps,
 	ChartStyle,
+	type ChartStyleProps,
 	ChartTooltip,
 	ChartTooltipContent,
+	type ChartTooltipContentProps,
+	type ChartTooltipIndicator,
+	type ChartTooltipProps,
 }
