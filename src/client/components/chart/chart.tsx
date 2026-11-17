@@ -3,6 +3,7 @@ import {
 	type ComponentType,
 	type CSSProperties,
 	createContext,
+	type Key,
 	type ReactNode,
 	useContext,
 	useId,
@@ -109,12 +110,9 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
 		return null
 	}
 
-	return (
-		<style
-			dangerouslySetInnerHTML={{
-				__html: Object.entries(THEMES)
-					.map(
-						([theme, prefix]) => `
+	const css = Object.entries(THEMES)
+		.map(
+			([theme, prefix]) => `
 ${prefix} [data-chart=${id}] {
 ${colorConfig
 	.map(([key, itemConfig]) => {
@@ -126,11 +124,10 @@ ${colorConfig
 	.join('\n')}
 }
 `,
-					)
-					.join('\n'),
-			}}
-		/>
-	)
+		)
+		.join('\n')
+
+	return <style>{css}</style>
 }
 
 const ChartTooltip = RechartsPrimitive.Tooltip
@@ -146,11 +143,18 @@ function ChartTooltipContent({
 	labelFormatter,
 	labelClassName,
 	formatter,
+	getItemKey,
 	color,
 	nameKey,
 	labelKey,
 }: ComponentProps<typeof RechartsPrimitive.Tooltip> &
 	ComponentProps<'div'> & {
+		getItemKey?: (
+			item: RechartsPrimitive.TooltipPayloadEntry<
+				TooltipValueType,
+				TooltipNameType
+			>,
+		) => Key
 		hideLabel?: boolean
 		hideIndicator?: boolean
 		indicator?: 'line' | 'dot' | 'dashed'
@@ -165,6 +169,7 @@ function ChartTooltipContent({
 	>) {
 	const { config } = useChart()
 
+	// noinspection com.intellij.reactbuddy.ExhaustiveDepsInspection: All referenced reactive values are included
 	const tooltipLabel = useMemo(() => {
 		if (hideLabel || !payload?.length) {
 			return null
@@ -206,7 +211,7 @@ function ChartTooltipContent({
 		return null
 	}
 
-	const nestLabel = payload.length === 1 && indicator !== 'dot'
+	const shouldNestLabel = payload.length === 1 && indicator !== 'dot'
 
 	return (
 		<div
@@ -218,7 +223,7 @@ function ChartTooltipContent({
 				className,
 			)}
 		>
-			{!nestLabel ? tooltipLabel : null}
+			{!shouldNestLabel ? tooltipLabel : null}
 			<div className={'grid gap-1.5'}>
 				{payload
 					.filter((item) => item.type !== 'none')
@@ -234,7 +239,7 @@ function ChartTooltipContent({
 									'[&>svg]:text-muted-foreground [&>svg]:size-2.5',
 									indicator === 'dot' && 'items-center',
 								)}
-								key={index}
+								key={getItemKey?.(item) ?? index}
 							>
 								{formatter && item?.value !== undefined && item.name ? (
 									formatter(item.value, item.name, item, index, item.payload)
@@ -248,7 +253,8 @@ function ChartTooltipContent({
 													className={mcn(
 														'shrink-0 rounded-xs border-(--color-border) bg-(--color-bg)',
 														{
-															'my-0.5': nestLabel && indicator === 'dashed',
+															'my-0.5':
+																shouldNestLabel && indicator === 'dashed',
 															'size-2.5': indicator === 'dot',
 															'w-0 border-[1.5px] border-dashed bg-transparent':
 																indicator === 'dashed',
@@ -267,11 +273,11 @@ function ChartTooltipContent({
 										<div
 											className={mcn(
 												'flex flex-1 justify-between leading-none',
-												nestLabel ? 'items-end' : 'items-center',
+												shouldNestLabel ? 'items-end' : 'items-center',
 											)}
 										>
 											<div className={'grid gap-1.5'}>
-												{nestLabel ? tooltipLabel : null}
+												{shouldNestLabel ? tooltipLabel : null}
 												<span className={'text-muted-foreground'}>
 													{itemConfig?.label ?? item.name}
 												</span>
@@ -302,11 +308,13 @@ const ChartLegend = RechartsPrimitive.Legend
 
 function ChartLegendContent({
 	className,
+	getItemKey,
 	hideIcon = false,
 	payload,
 	verticalAlign = 'bottom',
 	nameKey,
 }: ComponentProps<'div'> & {
+	getItemKey?: (item: RechartsPrimitive.LegendPayload) => Key
 	hideIcon?: boolean
 	nameKey?: string
 } & RechartsPrimitive.DefaultLegendContentProps) {
@@ -336,7 +344,7 @@ function ChartLegendContent({
 								'flex items-center gap-1.5',
 								'[&>svg]:text-muted-foreground [&>svg]:size-3',
 							)}
-							key={index}
+							key={getItemKey?.(item) ?? index}
 						>
 							{itemConfig?.icon && !hideIcon ? (
 								<itemConfig.icon />
