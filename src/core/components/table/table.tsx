@@ -40,7 +40,8 @@ function TableFooter({ className, ...restProps }: ComponentProps<'tfoot'>) {
 	return (
 		<tfoot
 			className={mcn(
-				'bg-muted/50 border-t font-medium [&>tr]:last:border-b-0',
+				'bg-muted/50 border-t font-medium',
+				'[&>tr]:last:border-b-0',
 				className,
 			)}
 			data-slot={'table-footer'}
@@ -53,7 +54,10 @@ function TableRow({ className, ...restProps }: ComponentProps<'tr'>) {
 	return (
 		<tr
 			className={mcn(
-				'hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors',
+				'border-b transition-colors',
+				'hover:bg-muted/50',
+				'has-aria-expanded:bg-muted/50',
+				'data-[state=selected]:bg-muted',
 				className,
 			)}
 			data-slot={'table-row'}
@@ -66,7 +70,9 @@ function TableHead({ className, ...restProps }: ComponentProps<'th'>) {
 	return (
 		<th
 			className={mcn(
-				'text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:pr-0',
+				'h-10 px-2',
+				'text-foreground text-left align-middle font-medium whitespace-nowrap',
+				'has-[[role=checkbox]]:pr-0',
 				className,
 			)}
 			data-slot={'table-head'}
@@ -79,7 +85,8 @@ function TableCell({ className, ...restProps }: ComponentProps<'td'>) {
 	return (
 		<td
 			className={mcn(
-				'p-2 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0',
+				'p-2 align-middle whitespace-nowrap',
+				'has-[[role=checkbox]]:pr-0',
 				className,
 			)}
 			data-slot={'table-cell'}
