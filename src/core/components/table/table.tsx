@@ -40,7 +40,7 @@ function TableFooter({ className, ...restProps }: ComponentProps<'tfoot'>) {
 	return (
 		<tfoot
 			className={mcn(
-				'border-t bg-nui-muted/50 font-medium',
+				'border-t border-nui-border bg-nui-muted/50 font-medium',
 				'[&>tr]:last:border-b-0',
 				className,
 			)}
@@ -54,7 +54,7 @@ function TableRow({ className, ...restProps }: ComponentProps<'tr'>) {
 	return (
 		<tr
 			className={mcn(
-				'border-b transition-colors',
+				'border-b border-nui-border transition-colors',
 				'hover:bg-nui-muted/50',
 				'has-aria-expanded:bg-nui-muted/50',
 				'data-[state=selected]:bg-nui-muted',
