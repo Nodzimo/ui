@@ -1,7 +1,9 @@
 import type { ComponentProps } from 'react'
 import { mcn } from '#lib'
 
-function Table({ className, ...restProps }: ComponentProps<'table'>) {
+type TableProps = ComponentProps<'table'>
+
+function Table({ className, ...restProps }: TableProps) {
 	return (
 		<div
 			className={'relative w-full overflow-x-auto'}
@@ -16,7 +18,9 @@ function Table({ className, ...restProps }: ComponentProps<'table'>) {
 	)
 }
 
-function TableHeader({ className, ...restProps }: ComponentProps<'thead'>) {
+type TableHeaderProps = ComponentProps<'thead'>
+
+function TableHeader({ className, ...restProps }: TableHeaderProps) {
 	return (
 		<thead
 			className={mcn('[&_tr]:border-b', className)}
@@ -26,7 +30,9 @@ function TableHeader({ className, ...restProps }: ComponentProps<'thead'>) {
 	)
 }
 
-function TableBody({ className, ...restProps }: ComponentProps<'tbody'>) {
+type TableBodyProps = ComponentProps<'tbody'>
+
+function TableBody({ className, ...restProps }: TableBodyProps) {
 	return (
 		<tbody
 			className={mcn('[&_tr:last-child]:border-0', className)}
@@ -36,7 +42,9 @@ function TableBody({ className, ...restProps }: ComponentProps<'tbody'>) {
 	)
 }
 
-function TableFooter({ className, ...restProps }: ComponentProps<'tfoot'>) {
+type TableFooterProps = ComponentProps<'tfoot'>
+
+function TableFooter({ className, ...restProps }: TableFooterProps) {
 	return (
 		<tfoot
 			className={mcn(
@@ -50,7 +58,9 @@ function TableFooter({ className, ...restProps }: ComponentProps<'tfoot'>) {
 	)
 }
 
-function TableRow({ className, ...restProps }: ComponentProps<'tr'>) {
+type TableRowProps = ComponentProps<'tr'>
+
+function TableRow({ className, ...restProps }: TableRowProps) {
 	return (
 		<tr
 			className={mcn(
@@ -66,7 +76,9 @@ function TableRow({ className, ...restProps }: ComponentProps<'tr'>) {
 	)
 }
 
-function TableHead({ className, ...restProps }: ComponentProps<'th'>) {
+type TableHeadProps = ComponentProps<'th'>
+
+function TableHead({ className, ...restProps }: TableHeadProps) {
 	return (
 		<th
 			className={mcn(
@@ -81,7 +93,9 @@ function TableHead({ className, ...restProps }: ComponentProps<'th'>) {
 	)
 }
 
-function TableCell({ className, ...restProps }: ComponentProps<'td'>) {
+type TableCellProps = ComponentProps<'td'>
+
+function TableCell({ className, ...restProps }: TableCellProps) {
 	return (
 		<td
 			className={mcn(
@@ -95,7 +109,9 @@ function TableCell({ className, ...restProps }: ComponentProps<'td'>) {
 	)
 }
 
-function TableCaption({ className, ...restProps }: ComponentProps<'caption'>) {
+type TableCaptionProps = ComponentProps<'caption'>
+
+function TableCaption({ className, ...restProps }: TableCaptionProps) {
 	return (
 		<caption
 			className={mcn('mt-4 text-sm text-nui-muted-foreground', className)}
@@ -108,10 +124,18 @@ function TableCaption({ className, ...restProps }: ComponentProps<'caption'>) {
 export {
 	Table,
 	TableBody,
+	type TableBodyProps,
 	TableCaption,
+	type TableCaptionProps,
 	TableCell,
+	type TableCellProps,
 	TableFooter,
+	type TableFooterProps,
 	TableHead,
 	TableHeader,
+	type TableHeaderProps,
+	type TableHeadProps,
+	type TableProps,
 	TableRow,
+	type TableRowProps,
 }
