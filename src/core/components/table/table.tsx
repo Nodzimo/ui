@@ -71,8 +71,8 @@ function TableHead({ className, ...restProps }: ComponentProps<'th'>) {
 		<th
 			className={mcn(
 				'h-10 px-2',
-				'text-left align-middle font-medium whitespace-nowrap text-nui-foreground',
-				'has-[[role=checkbox]]:pr-0',
+				'text-start align-middle font-medium whitespace-nowrap text-nui-foreground',
+				'has-[[role=checkbox]]:pe-0',
 				className,
 			)}
 			data-slot={'table-head'}
@@ -86,7 +86,7 @@ function TableCell({ className, ...restProps }: ComponentProps<'td'>) {
 		<td
 			className={mcn(
 				'p-2 align-middle whitespace-nowrap',
-				'has-[[role=checkbox]]:pr-0',
+				'has-[[role=checkbox]]:pe-0',
 				className,
 			)}
 			data-slot={'table-cell'}
