@@ -73,7 +73,7 @@ function ChartTooltipContent({
 		const itemConfig = getPayloadConfigFromPayload(config, item, key)
 
 		const value =
-			!labelKey && typeof label === 'string'
+			!labelKey && (typeof label === 'string' || typeof label === 'number')
 				? (config[label]?.label ?? label)
 				: itemConfig?.label
 
@@ -85,7 +85,7 @@ function ChartTooltipContent({
 			)
 		}
 
-		if (!value) {
+		if (!value && value !== 0) {
 			return null
 		}
 
@@ -135,7 +135,7 @@ function ChartTooltipContent({
 								key={getItemKey?.(item) ?? index}
 							>
 								{formatter && item?.value !== undefined && item.name ? (
-									formatter(item.value, item.name, item, index, item.payload)
+									formatter(item.value, item.name, item, index, payload)
 								) : (
 									<>
 										{itemConfig?.icon ? (
