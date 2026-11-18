@@ -5,12 +5,14 @@ metadata when a package changes ownership, homepage, or repository.
 
 ## Runtime Dependencies
 
-| Package                    | Official sources                                    | Review focus                                                                                                                              |
-| -------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `@base-ui/react`           | https://github.com/mui/base-ui, https://base-ui.com | Component API changes, accessibility behavior, interaction primitives, slot/prop contracts, CSS/data attributes used by local components. |
-| `class-variance-authority` | https://github.com/joe-bell/cva                     | Variant composition API, TypeScript helper types, class output behavior.                                                                  |
-| `clsx`                     | https://github.com/lukeed/clsx                      | Runtime class composition API. Usually low risk; check import/export format changes.                                                      |
-| `tailwind-merge`           | https://github.com/dcastil/tailwind-merge           | Tailwind v4 class conflict rules, merge behavior used by `mergeClassNames`, support for custom utility patterns.                          |
+| Package                    | Official sources                                                                                                        | Review focus                                                                                                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@base-ui/react`           | https://github.com/mui/base-ui, https://base-ui.com                                                                     | Component API changes, accessibility behavior, interaction primitives, slot/prop contracts, CSS/data attributes used by local components.                              |
+| `class-variance-authority` | https://github.com/joe-bell/cva                                                                                         | Variant composition API, TypeScript helper types, class output behavior.                                                                                               |
+| `clsx`                     | https://github.com/lukeed/clsx                                                                                          | Runtime class composition API. Usually low risk; check import/export format changes.                                                                                   |
+| `recharts`                 | https://github.com/recharts/recharts, https://recharts.github.io                                                        | Complete API forwarded through `/charts`, custom tooltip/legend contracts, responsive rendering, externalization, consumer tree shaking, and `react-is` compatibility. |
+| `react-is`                 | https://github.com/facebook/react/tree/main/packages/react-is, https://github.com/recharts/recharts/blob/main/README.md | Match the React runtime required by Recharts; verify fragment child recognition from Recharts' resolution rather than an incidental development-tool copy.             |
+| `tailwind-merge`           | https://github.com/dcastil/tailwind-merge                                                                               | Tailwind v4 class conflict rules, merge behavior used by `mergeClassNames`, support for custom utility patterns.                                                       |
 
 ## Peer Dependencies
 

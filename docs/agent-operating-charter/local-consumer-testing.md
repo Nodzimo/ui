@@ -18,17 +18,18 @@
   3. Run the consumer's typecheck, not only its Vite build; Vite does not parse package `.d.ts` files as a type
      consumer during a normal JavaScript build.
   4. Import at least one core component from `@nodzimo/ui` and one affected client component from
-     `@nodzimo/ui/client`.
+     its canonical entry: general components use `@nodzimo/ui/client`, charts use `@nodzimo/ui/charts`.
      Test the intended style mode: Tailwind plus `@nodzimo/ui/tailwind.css` in one compiler input, or ready-built
      `@nodzimo/ui/styles.css` without another component utility set. Test both when changing delivery contracts.
-  5. Treat any syntax error in `dist/ui.d.ts` or `dist/client.d.ts` as a package-blocking failure, even when the Vite
+  5. Treat any syntax error in a public declaration entry as a package-blocking failure, even when the Vite
      dev server and production bundle succeed.
 
 - Preferred Next/Turbopack consumer flow after publication:
   1. Publish a new package version from this project.
   2. Install or update the package in the consumer with `bun add "@nodzimo/ui"` or
      `bun update @nodzimo/ui`.
-  3. Import React surfaces from `@nodzimo/ui` and `@nodzimo/ui/client`.
+  3. Import React surfaces from `@nodzimo/ui`, `@nodzimo/ui/client`, and the affected specialized entry such as
+     `@nodzimo/ui/charts`. Validate chart use without adding a direct Recharts dependency.
   4. In a compatible Tailwind consumer, import `tailwindcss` followed by `@nodzimo/ui/tailwind.css` in one global
      input.
      Remove the separate package `styles.css` and `theme.css` imports; retain the application's Tailwind processor.

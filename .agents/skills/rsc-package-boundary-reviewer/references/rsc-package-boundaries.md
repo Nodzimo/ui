@@ -7,6 +7,7 @@ model here; use `docs/agent-operating-charter` as the canonical source.
 
 - Root/client source rules: `docs/agent-operating-charter/core-vs-client.md`
 - Public package shape: `docs/agent-operating-charter/public-package-shape.md`
+- Specialized client graphs: `docs/agent-operating-charter/specialized-client-entrypoints-decision.md`
 - Dependency and externalization policy: `docs/agent-operating-charter/dependency-concepts.md`
 - Vite and declaration build notes: `docs/agent-operating-charter/vite-build-notes.md`
 - CSS input/package boundaries: `docs/agent-operating-charter/tailwind-consumer-compilation-decision.md`
@@ -29,11 +30,14 @@ model here; use `docs/agent-operating-charter` as the canonical source.
 
 ## Client Change Checklist
 
-- Confirm the code is reachable through `src/client.ts` and not through `src/index.ts`.
-- Confirm `src/client.ts` and `dist/client.js` preserve the client boundary.
+- Confirm the code is reachable through its canonical client entry and not through `src/index.ts`. Chart wrappers
+  use `src/charts.ts` only; they must not enter the general client aggregate.
+- Confirm `src/client.ts`/`dist/client.js` and `src/charts.ts`/`dist/charts.js` preserve their client boundaries.
 - For Base UI or other runtime dependency changes, inspect the client artifact for bundled internals, CommonJS shims,
   and suspicious size jumps.
 - Keep framework-agnostic UI-kit providers under the client entry. App-owned providers stay in consumer apps.
+- For chart changes, inspect the `/charts` graph and its relative chunks separately from `/client`. Recharts must
+  remain external and absent from root/general client graphs. The shared CSS pipeline remains unchanged.
 
 ## Dependency Or Vite Change Checklist
 
@@ -101,6 +105,7 @@ Expected declaration topology:
 
 - `dist/ui.d.ts`
 - `dist/client.d.ts`
+- `dist/charts.d.ts`
 - no public `dist/src` declaration tree
 
 Run `bun run check:dist-types` after generation. Source `bun run build:ts` alone does not validate the artifacts.
@@ -121,7 +126,8 @@ The consumer should import at least:
 
 - one normal root/core component;
 - any affected root/core component;
-- any affected client component or provider from `@nodzimo/ui/client`.
+- any affected client component or provider from `@nodzimo/ui/client`;
+- an affected chart composition from `@nodzimo/ui/charts`, without a separate direct Recharts installation;
 - the consumer dev server when the incident was a dev-only browser chunk failure.
 
 SSG/static route output is useful, but it does not replace built artifact inspection.

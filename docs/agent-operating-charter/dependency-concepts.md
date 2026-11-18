@@ -3,7 +3,9 @@
 ### Public Entrypoints
 
 - `exports` defines the package public entrypoints and the files consumers are allowed to import.
-- Multiple entrypoints separate the RSC-safe API from the client API.
+- Entrypoints separate the RSC-safe API from client APIs and can isolate a coherent specialized client feature graph.
+  The source-layer and public-subpath distinction is owned by the
+  [specialized entrypoint decision](specialized-client-entrypoints-decision.md).
 - `'use client'` is a Next/React client boundary. It must be present on the built public client entry that consumers
   import.
 - React Compiler scope controls which source files get compiler runtime output.
@@ -56,6 +58,9 @@
   unless they become an intentional consumer-facing contract.
 - Do not move a runtime import from `dependencies` to `devDependencies` merely because it is externalized. Externalized
   runtime imports still need to be installable by consumers.
+- Recharts and its required `react-is` peer are supplied as runtime dependencies by the chart surface. Do not rely on
+  a development tool's transitive detector. The dependency ownership and React compatibility reasoning belong to the
+  [Chart decision](chart-component-adaptation-decision.md#runtime-dependencies).
 - Packages used only in Storybook stories, examples, tests, or docs belong in `devDependencies`.
 - CSS utility sources consumed during package/style builds also belong in `devDependencies`. This includes
   `tw-animate-css`: it is compiled into ready-built/Storybook browser CSS or bundled as definitions inside the public

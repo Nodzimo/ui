@@ -7,7 +7,7 @@ description: Review and document Nodzimo UI package boundaries for React Server 
 
 ## Purpose
 
-Protect the package boundary between the RSC-safe root entry and the client entry. Treat this skill as the procedural
+Protect the package boundary between the RSC-safe root entry and client entries. Treat this skill as the procedural
 review checklist; the architectural source of truth lives in `docs/agent-operating-charter`.
 
 ## Required Reading
@@ -16,6 +16,7 @@ Read only the files relevant to the touched surface:
 
 - Core/client source boundary: `docs/agent-operating-charter/core-vs-client.md`
 - Public package shape: `docs/agent-operating-charter/public-package-shape.md`
+- Specialized client feature graphs: `docs/agent-operating-charter/specialized-client-entrypoints-decision.md`
 - Dependency metadata and externalization: `docs/agent-operating-charter/dependency-concepts.md`
 - Vite/Rolldown and declaration build notes: `docs/agent-operating-charter/vite-build-notes.md`
 - When changing CSS inputs or package delivery: `docs/agent-operating-charter/tailwind-consumer-compilation-decision.md`
@@ -33,6 +34,7 @@ Use `references/rsc-package-boundaries.md` for compact task checklists and commo
 1. Identify the affected boundary.
    - Core/root: `src/core`, `src/index.ts`, `dist/ui.js`, or `dist/ui.d.ts`.
    - Client: `src/client.ts`, `src/client/**`, `dist/client.js`, or `dist/client.d.ts`.
+   - Charts: `src/charts.ts`, `src/client/components/chart/**`, `dist/charts.js`, or `dist/charts.d.ts`.
    - Package contract: `package.json`, `vite.config.ts`, dependency metadata, public exports, declaration output, or
      built package artifacts.
    - Icons: `assets/icons`, `svgr.config.cjs`, `src/core/icons`, or core components importing icons.
@@ -40,7 +42,8 @@ Use `references/rsc-package-boundaries.md` for compact task checklists and commo
 2. Inspect source reachability before building.
    - Core changes must not pull browser APIs, state/effect hooks, React Compiler runtime, Base UI, or third-party
      context/hook modules into the root graph.
-   - Client changes must flow through `src/client.ts` and preserve the public client boundary.
+   - Client changes must flow through their canonical public entry and preserve its client boundary. Chart wrappers
+     flow only through `src/charts.ts`, not through the general client aggregate.
    - UI-kit providers must be framework-agnostic and exported only through the client entry.
 
 3. Check package metadata and externalization when runtime imports changed.
@@ -58,11 +61,11 @@ Use `references/rsc-package-boundaries.md` for compact task checklists and commo
      Source `build:ts` alone does not check emitted artifacts. Do not put the artifact gate in a source-only audit.
    - Confirm root output stays free of client/runtime leaks.
    - Confirm client output keeps `"use client";` and does not inline third-party internals or CommonJS shims.
-   - Confirm declaration topology stays rooted at `dist/ui.d.ts` and `dist/client.d.ts`.
+   - Confirm declaration topology stays rooted at `dist/ui.d.ts`, `dist/client.d.ts`, and `dist/charts.d.ts`.
    - When changing CSS delivery, verify the bundled compiler input separately from compiled browser CSS. Keep CSS out
      of the declaration entry map; reject an empty `tailwind.d.ts`, unpublished-source imports, or an expanded raw
      source whitelist. Preserve the root/client runtime graph while adding a CSS bundler input.
-   - Verify both public `.d.ts` entrypoints from a real external TypeScript consumer; source `tsc --build` does not
+   - Verify the affected public `.d.ts` entrypoints from a real external TypeScript consumer; source `tsc --build` does not
      validate that generated public declarations are parseable by a consumer. Treat leaked JSX, function bodies, or
      other implementation syntax in `.d.ts` output as a package-blocking defect. See
      `public-declaration-leak-incident-shadcn.md`.

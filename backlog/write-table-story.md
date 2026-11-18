@@ -33,6 +33,7 @@ representative story when this record is selected. Preserve the existing compone
 
 ## References
 
+- [Table adaptation decision](../docs/agent-operating-charter/table-component-adaptation-decision.md)
 - [Table implementation](../src/core/components/table/table.tsx)
 - [Table public surface](../src/core/components/table/index.ts)
 - [Storybook story writer](../.agents/skills/storybook-story-writer/SKILL.md)

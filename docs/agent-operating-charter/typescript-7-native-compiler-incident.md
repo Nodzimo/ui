@@ -50,7 +50,8 @@ Original error: Internal Error: Unable to follow symbol for "Pick"
 ```
 
 That second failure is release-blocking for this package because `bundleTypes: true` is part of the public package
-contract. The package must emit `dist/ui.d.ts` and `dist/client.d.ts` declaration rollups for consumers.
+contract. The package must emit declaration rollups for every public JavaScript entry; see the current
+[public package shape](public-package-shape.md).
 
 ### Why The Workaround Is Not Accepted
 

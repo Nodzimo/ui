@@ -101,7 +101,7 @@ were not an automatic build gate.
 The source configs also did not previously enable `strict`; enabling it now improves source verification but cannot
 check an artifact that is not an input to that source project.
 
-`check:dist-types` now runs `tsc --project tsconfig.dist.json` on both ready-built declaration entries with
+`check:dist-types` runs `tsc --project tsconfig.dist.json` on all ready-built public declaration entries with
 `skipLibCheck: false`. `build`, `build:all`, and `project:verify` invoke it after generation. Source checks retain
 `strict: true` with `skipLibCheck: true` so development tools' internal declarations do not block source verification.
 See [Verification](verification.md) for config responsibilities and [Scripts](scripts.md) for command ordering.

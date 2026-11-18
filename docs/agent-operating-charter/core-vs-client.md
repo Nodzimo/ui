@@ -13,6 +13,10 @@
   and still not be RSC-pure.
 - `'use client'` marks a client boundary for Next/React. Server Components may render Client Components, and Next can
   keep the route SSG when no dynamic request-time APIs or uncached runtime data are used.
+- `/charts` is another entry into the client layer, not another source layer. It exposes Recharts and the existing
+  client-owned Chart wrappers through a focused graph; `/client` does not also publish them. Both built client
+  entrypoints must retain `'use client'`. Source ownership and criteria for another public graph are explained in the
+  [specialized entrypoint decision](specialized-client-entrypoints-decision.md).
 - Static Site Generation (SSG) means the route can be computed at build time. SSG is not proof that a dependency is
   RSC-pure; it only proves the route did not require dynamic runtime rendering in that build.
 - Native browser behavior does not by itself require a client boundary. Elements such as `label`, `input`, and

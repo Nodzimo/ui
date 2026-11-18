@@ -164,7 +164,7 @@ or safelist every token/variant combination.
 
 ### Vite Inputs And Explicit CSS Settings
 
-`build.lib.entry` retains the two JavaScript entries through `libraryEntries`. The declaration plugin reads this map;
+`build.lib.entry` selects the JavaScript entries through `libraryEntries`. The declaration plugin reads this map;
 putting the CSS entry there produced an unwanted empty `tailwind.d.ts` in local verification.
 
 `build.rolldownOptions.input` is the actual bundler input map. It reuses the JavaScript entries and adds

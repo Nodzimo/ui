@@ -90,17 +90,24 @@ Tailwind false-conflict diagnostics, global server installation, and the portabl
 
 ## Public Package Shape
 
-The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client JavaScript, ready-built runtime CSS,
+The public package is ESM-only, published as `@nodzimo/ui`, and exposes root/client/charts JavaScript, ready-built runtime CSS,
 a bundled Tailwind consumer input, optional document-wide foundations, and theme-only metadata.
 
 See [docs/agent-operating-charter/public-package-shape.md](docs/agent-operating-charter/public-package-shape.md).
 
 ## Source Layout
 
-Source files are organized around root/client entrypoints, core/client areas, generated icons, internal utilities, and
+Source files are organized around public entrypoints, core/client areas, generated icons, internal utilities, and
 component-owned folders.
 
 See [docs/agent-operating-charter/source-layout.md](docs/agent-operating-charter/source-layout.md).
+
+## Specialized Client Entrypoints
+
+Core/client source placement follows execution requirements; specialized package entrypoints isolate coherent public
+feature graphs. Charts use one canonical `/charts` route without creating a third source layer or a second CSS pipeline.
+
+See [the specialized client entrypoint decision](docs/agent-operating-charter/specialized-client-entrypoints-decision.md).
 
 ## Internal Package Imports
 
@@ -248,6 +255,14 @@ verification passes, using Select and Dropdown Menu as quality references rather
 
 See
 [docs/agent-operating-charter/shadcn-component-adaptation.md](docs/agent-operating-charter/shadcn-component-adaptation.md).
+
+## Chart And Table Adaptation Decisions
+
+Chart dependency ownership, theme CSS, content contracts, stable keys, legend migration, tooltip corrections, and
+accessibility behavior are recorded in the
+[Chart decision](docs/agent-operating-charter/chart-component-adaptation-decision.md).
+Table's native core contract, consumer-owned data behavior, RTL, and separator ownership are recorded in the
+[Table decision](docs/agent-operating-charter/table-component-adaptation-decision.md).
 
 ## Base UI Checkbox State And Disabled Decision
 

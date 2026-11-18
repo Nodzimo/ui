@@ -13,9 +13,18 @@
 
 ### Public Entrypoints
 
-- The public JavaScript API is split into two entrypoints:
+- The public JavaScript API has one RSC-safe entrypoint and two client entrypoints:
   - `@nodzimo/ui` for core/RSC-safe exports.
   - `@nodzimo/ui/client` for client-boundary exports.
+  - `@nodzimo/ui/charts` for the complete Recharts public API and NUI Chart wrappers.
+- Charts are a specialized client entrypoint, not a third source layer. Their implementations remain under
+  `src/client/components/chart` and are exported only through `/charts`, not through `/client` or the root. The dedicated
+  entry imports the focused barrel directly. Recharts stays external and in `dependencies`, so chart consumers need
+  not declare it separately. The criteria for new subpaths, canonical export ownership, and rejected alternatives
+  belong to the [specialized entrypoint decision](specialized-client-entrypoints-decision.md).
+- `/charts` forwards Recharts with `export *`, preserving upstream names, types, and deprecations without maintaining
+  a duplicate export list or renaming its components. Recharts breaking changes remain public API changes when its
+  pinned dependency is updated. A new component or hook does not by itself justify another package entrypoint.
 - The public CSS API is split by tool:
   - `@nodzimo/ui/styles.css` is compiled runtime CSS for browsers.
   - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for either component-style mode.
@@ -35,15 +44,17 @@
   - `exports["."].types` points to `dist/ui.d.ts`.
   - `exports["./client"].import` points to `dist/client.js`.
   - `exports["./client"].types` points to `dist/client.d.ts`.
+  - `exports["./charts"].import` points to `dist/charts.js`.
+  - `exports["./charts"].types` points to `dist/charts.d.ts`.
   - `exports["./styles.css"]` points to `dist/styles.css`.
   - `exports["./globals.css"]` points to `dist/globals.css`.
   - `exports["./tailwind.css"]` points to `dist/tailwind.css`.
   - `exports["./theme.css"]` points to `src/theme.css` while exposing only the stable public alias.
 - Do not add documentation paths to `exports`. Markdown files are shipped as local package documentation, not as
   importable runtime API.
-- Public declaration files are bundled per public entrypoint. Keep `dist/ui.d.ts` for the root/RSC-safe entry
-  and `dist/client.d.ts` for the client-boundary entry. Do not publish a mirrored `dist/src` declaration tree unless a
-  real tooling need appears.
+- Public declaration files are bundled per public entrypoint. Keep `dist/ui.d.ts` for the root/RSC-safe entry,
+  `dist/client.d.ts` for the general client entry, and `dist/charts.d.ts` for charts. Do not publish a mirrored
+  `dist/src` declaration tree unless a real tooling need appears.
 - Compatible Tailwind consumers import `tailwindcss` followed by `@nodzimo/ui/tailwind.css` in one global compiler
   input,
   omitting separate component `styles.css` and `theme.css` imports. Ready-built delivery uses
@@ -60,8 +71,8 @@ For source boundary rules, see [Core Vs Client](core-vs-client.md). For dependen
 
 - Vite/Rolldown may emit private shared chunks used by the public entrypoints. Keep those chunks inside `dist/internal`
   with a pattern such as `internal/[name]-[hash].js`; do not add them to `exports` or treat them as public entrypoints.
-- Private chunks in `dist/internal` are still required package files because `dist/ui.js` and `dist/client.js`
-  may import them through relative ESM imports.
+- Private chunks in `dist/internal` are still required package files because the public JavaScript entries may import
+  them through relative ESM imports.
 - Avoid adding declaration files under `dist/internal` as part of the public type contract. Shared type shapes may be
   duplicated across bundled entrypoint declarations; that is preferable to exposing internal type topology.
 

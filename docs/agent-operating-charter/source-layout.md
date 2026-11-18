@@ -4,11 +4,13 @@
 
 - `src/index.ts` is the root package entry and re-exports from `src/core`.
 - `src/client.ts` is the client package entry. It must start with `'use client'` and re-export from `src/client/index`.
+- `src/charts.ts` is the specialized client entry for charts. It starts with `'use client'`, re-exports Recharts,
+  and imports the focused `src/client/components/chart` barrel. Chart implementations remain in that client folder.
 - `src/styles.css` is the publishable stylesheet source for the UI kit and builds to reset-free `dist/styles.css`.
   Document-wide reset ownership remains with the consumer;
   see [Tailwind And Styles](tailwind-and-styles.md#preflight-ownership).
 - `src/tailwind.css` is the additional compiler-input entry, bundled by Vite to `dist/tailwind.css`. Its public export
-  enables common package/application Tailwind compilation; it is not imported by either React entrypoint.
+  enables common package/application Tailwind compilation; it is not imported by the React entrypoints.
 - `src/theme.css` is the shared Tailwind compiler contract. `src/library.css` imports it for library and Storybook
   builds, and the package publishes it unchanged through the retained theme-only `@nodzimo/ui/theme.css` export. Common
   compilation receives the same mappings within `tailwind.css`.
@@ -74,6 +76,9 @@ For import path rules, see [Internal Package Imports](internal-package-imports.m
   `src/client/components/button/button.tsx`, `button-variants.ts`, `button.stories.tsx`, and `index.ts`.
 - A component folder's `index.ts` is the local public surface for that component. Export only what other project code or
   consumers should intentionally depend on.
+- Source layer and package export route are separate choices. The Chart folder stays under `src/client/components`,
+  but only `src/charts.ts` publishes it; it is absent from the general client aggregate. See the
+  [specialized entrypoint decision](specialized-client-entrypoints-decision.md).
 - Decompose large compound components into self-contained semantic modules after their public API is stable. Target zero
   sibling implementation cross-imports, but do not duplicate helpers or force unrelated parts together merely to reach
   that target. See [shadcn Component Adaptation](shadcn-component-adaptation.md#decomposition).

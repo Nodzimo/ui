@@ -113,7 +113,7 @@ mappings remain separate concepts.
 
 - Do not import `src/styles.css` from `src/index.ts` or `src/client.ts` just to pull CSS into the JS graph. The library
   has separate core and client JS entrypoints, and global styles should remain an explicit stylesheet import.
-- Vite's bundler inputs include `src/tailwind.css` alongside the two JavaScript entries. Keep only JS in `lib.entry`
+- Vite's bundler inputs include `src/tailwind.css` alongside the JavaScript entries. Keep only JS in `lib.entry`
   for declaration generation. The root build bundles compiler CSS without the Tailwind plugin; Storybook and Vitest
   keep explicit plugin instances where preview CSS must compile. See [Vite Build Notes](vite-build-notes.md).
 - Tailwind CLI still compiles `src/globals.css -> dist/globals.css` and `src/styles.css -> dist/styles.css`, with
