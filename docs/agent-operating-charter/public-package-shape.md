@@ -17,14 +17,8 @@
   - `@nodzimo/ui` for core/RSC-safe exports.
   - `@nodzimo/ui/client` for client-boundary exports.
   - `@nodzimo/ui/charts` for the complete Recharts public API and NUI Chart wrappers.
-- Charts are a specialized client entrypoint, not a third source layer. Their implementations remain under
-  `src/client/components/chart` and are exported only through `/charts`, not through `/client` or the root. The dedicated
-  entry imports the focused barrel directly. Recharts stays external and in `dependencies`, so chart consumers need
-  not declare it separately. The criteria for new subpaths, canonical export ownership, and rejected alternatives
+- Chart dependency ownership, canonical routing, upstream API forwarding, and criteria for further feature subpaths
   belong to the [specialized entrypoint decision](specialized-client-entrypoints-decision.md).
-- `/charts` forwards Recharts with `export *`, preserving upstream names, types, and deprecations without maintaining
-  a duplicate export list or renaming its components. Recharts breaking changes remain public API changes when its
-  pinned dependency is updated. A new component or hook does not by itself justify another package entrypoint.
 - The public CSS API is split by tool:
   - `@nodzimo/ui/styles.css` is compiled runtime CSS for browsers.
   - `@nodzimo/ui/globals.css` is optional compiled document-wide foundation CSS for either component-style mode.
@@ -52,9 +46,8 @@
   - `exports["./theme.css"]` points to `src/theme.css` while exposing only the stable public alias.
 - Do not add documentation paths to `exports`. Markdown files are shipped as local package documentation, not as
   importable runtime API.
-- Public declaration files are bundled per public entrypoint. Keep `dist/ui.d.ts` for the root/RSC-safe entry,
-  `dist/client.d.ts` for the general client entry, and `dist/charts.d.ts` for charts. Do not publish a mirrored
-  `dist/src` declaration tree unless a real tooling need appears.
+- Public declaration files are bundled per JavaScript entry according to the export map above. Do not publish a
+  mirrored `dist/src` declaration tree unless a real tooling need appears.
 - Compatible Tailwind consumers import `tailwindcss` followed by `@nodzimo/ui/tailwind.css` in one global compiler
   input,
   omitting separate component `styles.css` and `theme.css` imports. Ready-built delivery uses

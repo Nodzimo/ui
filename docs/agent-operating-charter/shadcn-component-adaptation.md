@@ -324,6 +324,11 @@ callbacks or controlled-state plumbing merely because they appear in the full AP
 
 ### Reference Evidence
 
+- [Chart](chart-component-adaptation-decision.md): engine integration, Content contracts, and recipe corrections.
+- [Checkbox](checkbox-base-ui-state-and-disabled-decision.md): indeterminate, disabled, and Label peer contracts.
+- [Select API](select-api.md): readonly option types within the upstream compound contract.
+- [Sidebar](sidebar-component-adaptation-decision.md): state, persistence, shortcuts, and semantic modules.
+- [Toast](toast-component-adaptation-decision.md): provider/manager ownership, status metadata, and announcement priority.
 - [shadcn Dropdown Menu](https://ui.shadcn.com/docs/components/base/dropdown-menu): source composition and visible
   examples.
 - [shadcn Select](https://ui.shadcn.com/docs/components/base/select): source composition, positioning, Disabled, and
@@ -379,7 +384,7 @@ its diff can be reviewed without mentally separating unrelated concerns.
 - After token or RTL changes, search for unprefixed semantic utilities, every unresolved `cn-*` registry marker, and
   physical motion under logical placement.
 - After public API or barrel changes, run the TypeScript build and inspect the local/aggregate export path.
-- After public API or barrel changes, inspect both bundled public declaration entrypoints from an external TypeScript
+- After public API or barrel changes, inspect the affected bundled public declaration entrypoints from an external TypeScript
   consumer. Source typechecking alone does not catch local React implementation leakage into `.d.ts` output.
 - When a port adds runtime imports or changes client/core exports, run the relevant package-boundary and build-output
   checks.

@@ -256,58 +256,15 @@ verification passes, using Select and Dropdown Menu as quality references rather
 See
 [docs/agent-operating-charter/shadcn-component-adaptation.md](docs/agent-operating-charter/shadcn-component-adaptation.md).
 
-## Chart Component Adaptation Decision
-
-Chart dependency ownership, theme CSS, content contracts, stable keys, legend migration, tooltip corrections, and
-accessibility behavior are recorded in the
-[Chart decision](docs/agent-operating-charter/chart-component-adaptation-decision.md).
-
-## Base UI Checkbox State And Disabled Decision
-
-Checkbox indeterminate rendering, selected-state styling, Base UI `data-disabled` handling, Label peer styling, and the
-related Storybook decisions are recorded together to prevent repeating the upstream investigation.
-
-See
-[docs/agent-operating-charter/checkbox-base-ui-state-and-disabled-decision.md](docs/agent-operating-charter/checkbox-base-ui-state-and-disabled-decision.md).
-
-## Field Component Adaptation Decision
-
-Field composition, Label and FieldSet boundaries, state data attributes, orientation, public API, decomposition,
-imports, suppressions, and the representative Storybook contract are recorded together to prevent repeating the upstream
-investigation.
-
-See
-[docs/agent-operating-charter/field-component-adaptation-decision.md](docs/agent-operating-charter/field-component-adaptation-decision.md).
-
-## Sidebar Component Adaptation Decision
-
-Sidebar state ownership, optional persistence and shortcuts, HTTP compatibility, deterministic Skeleton widths,
-direction, public defaults, and semantic modules are recorded together to prevent repeating the adaptation decisions.
-
-See
-[docs/agent-operating-charter/sidebar-component-adaptation-decision.md](docs/agent-operating-charter/sidebar-component-adaptation-decision.md).
-
-## Toast Component Adaptation Decision
-
-Toast provider versus root responsibilities, manager-backed public API, built-in status metadata, screen-reader
-priority, decomposition, and the representative interactive Storybook contract are recorded together to prevent
-repeating the adaptation investigation.
-
-See
-[docs/agent-operating-charter/toast-component-adaptation-decision.md](docs/agent-operating-charter/toast-component-adaptation-decision.md).
+Component-specific contracts are indexed in the
+[adaptation references](docs/agent-operating-charter/shadcn-component-adaptation.md#reference-evidence).
+Read the relevant contract when changing its component.
 
 ## Overlay Layering Decision
 
 Standard overlays retain their shared recipe level; global Toast feedback stays above modal surfaces. Portal placement,
 root isolation, upstream evidence, and application-owned priorities are explained in
 [docs/agent-operating-charter/overlay-layering-decision.md](docs/agent-operating-charter/overlay-layering-decision.md).
-
-## Select API
-
-Select preserves the Base UI compound contract while exporting focused readonly option types for strict flat-option data
-shared across consumer component boundaries.
-
-See [docs/agent-operating-charter/select-api.md](docs/agent-operating-charter/select-api.md).
 
 ## Icon Generation
 

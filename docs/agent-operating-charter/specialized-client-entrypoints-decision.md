@@ -6,11 +6,8 @@ Source placement follows execution requirements: `src/core` must remain RSC-safe
 interactive primitives, and React Compiler output. Public entrypoints describe consumer-facing import graphs. A
 specialized entry can expose part of the client layer without creating another source layer.
 
-| Public import        | Responsibility                                    | Source owner                                        |
-| -------------------- | ------------------------------------------------- | --------------------------------------------------- |
-| `@nodzimo/ui`        | RSC-safe components and icons                     | `src/core`                                          |
-| `@nodzimo/ui/client` | General client components, hooks, and providers   | `src/client`                                        |
-| `@nodzimo/ui/charts` | NUI Chart composition and the Recharts public API | `src/client/components/chart` and external Recharts |
+The current public imports and artifacts are listed in [Public Package Shape](public-package-shape.md#public-entrypoints);
+source ownership is described in [Source Layout](source-layout.md).
 
 Charts have one canonical public route: `/charts`. The general client barrel does not export their wrappers. A client
 source location does not imply membership in `/client`; routing through both would leave consumers choosing between
