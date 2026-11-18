@@ -256,13 +256,11 @@ verification passes, using Select and Dropdown Menu as quality references rather
 See
 [docs/agent-operating-charter/shadcn-component-adaptation.md](docs/agent-operating-charter/shadcn-component-adaptation.md).
 
-## Chart And Table Adaptation Decisions
+## Chart Component Adaptation Decision
 
 Chart dependency ownership, theme CSS, content contracts, stable keys, legend migration, tooltip corrections, and
 accessibility behavior are recorded in the
 [Chart decision](docs/agent-operating-charter/chart-component-adaptation-decision.md).
-Table's native core contract, consumer-owned data behavior, RTL, and separator ownership are recorded in the
-[Table decision](docs/agent-operating-charter/table-component-adaptation-decision.md).
 
 ## Base UI Checkbox State And Disabled Decision
 

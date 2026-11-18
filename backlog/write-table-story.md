@@ -18,6 +18,7 @@ consumer; TanStack Table is not a dependency of the component.
 - A colocated `table.stories.tsx` imports all eight parts through `.` and demonstrates caption, header, body, and footer
   in one representative composition.
 - The story preserves native table semantics and accessible header associations, including appropriate `scope` values.
+- Verify that caller props and classes target the native `table`, while its wrapper owns horizontal overflow.
 - Coverage includes selected row styling through consumer-owned `data-state`, checkbox-containing header/body cells,
   and horizontal scrolling in a constrained viewport without inventing component variants or built-in selection.
 - Controls reflect meaningful public props or clearly identified demo settings, without exposing arbitrary children,
@@ -33,9 +34,9 @@ representative story when this record is selected. Preserve the existing compone
 
 ## References
 
-- [Table adaptation decision](../docs/agent-operating-charter/table-component-adaptation-decision.md)
 - [Table implementation](../src/core/components/table/table.tsx)
 - [Table public surface](../src/core/components/table/index.ts)
 - [Storybook story writer](../.agents/skills/storybook-story-writer/SKILL.md)
 - [shadcn Table examples](https://ui.shadcn.com/docs/components/base/table)
+- [shadcn Data Table composition](https://ui.shadcn.com/docs/components/base/data-table)
 - [shadcn component adaptation workflow](../docs/agent-operating-charter/shadcn-component-adaptation.md)

@@ -45,13 +45,6 @@ and [maintainer explanation](https://github.com/recharts/recharts/issues/7186#is
   and the `.dark` selector without an HTML insertion escape hatch. It is not a CSS sanitizer: configuration remains
   code-owned styling input. String children are the supported
   [React style API](https://react.dev/reference/react-dom/components/style).
-- Surface, border, label, and cursor recipes use NUI semantic tokens. Series colors remain supplied by `ChartConfig`
-  or Recharts data; do not prefix generated `--color-*` series variables as if they were NUI theme tokens.
-- Small indicators use `rounded-xs` deliberately so their radius scales with the root font size. It replaces the
-  copied fixed-pixel recipe; it is not a new NUI radius token. Existing hidden outlines on Recharts surfaces are
-  retained; do not add unrelated focus or foundation rules during token adaptation.
-- These custom contents accept string `className` and use `mcn`; they do not have a primitive state-callback class
-  contract requiring `ccn`. Preserve contextual text inheritance and explicit component-owned separator colors.
 
 ## Legend Position And Orientation
 

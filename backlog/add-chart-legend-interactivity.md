@@ -10,9 +10,9 @@ NUI `ChartLegendContent` is presentational. Recharts passes parent legend props 
 renderer must attach item handlers itself. Passing `onClick` to `ChartLegend` therefore does not make the current NUI
 items interactive. The standard Recharts content has its own event wiring; replacing it bypasses that implementation.
 
-The maintainer requested a separate task for this capability. The shadcn feature request and PR discuss using the
-existing parent handler rather than introducing renamed callback props. The PR was automatically closed, which does
-not establish either an accepted implementation or a technical rejection.
+The shadcn feature request and PR discuss using the existing parent handler rather than introducing renamed callback
+props. The PR was automatically closed, which does not establish either an accepted implementation or a technical
+rejection.
 
 ## Outcome
 
