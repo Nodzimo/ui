@@ -101,12 +101,9 @@ Inspect declarations:
 Get-ChildItem dist -Recurse -Filter *.d.ts
 ```
 
-Expected declaration topology:
-
-- `dist/ui.d.ts`
-- `dist/client.d.ts`
-- `dist/charts.d.ts`
-- no public `dist/src` declaration tree
+Compare declaration roots with the export map in
+[Public Package Shape](../../../../docs/agent-operating-charter/public-package-shape.md#public-entrypoints).
+Reject a public `dist/src` tree.
 
 Run `bun run check:dist-types` after generation. Source `bun run build:ts` alone does not validate the artifacts.
 When duplication or implementation leakage appears, inspect whether intermediate internal imports resolve back into

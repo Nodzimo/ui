@@ -1,10 +1,9 @@
 ## Vite Build Notes
 
-- Library mode declares three JavaScript entries through `libraryEntries`:
-  - `ui: 'src/index'`
-  - `client: 'src/client'`
-  - `charts: 'src/charts'`
-- Both client entries must retain `'use client'`. Shared chunks may contain common Chart or utility code; inspect their
+- Library mode takes its JavaScript entries from `libraryEntries` in `vite.config.ts`. Public paths and artifacts are
+  listed in [Public Package Shape](public-package-shape.md#public-entrypoints); source ownership is in
+  [Source Layout](source-layout.md#entrypoints).
+- Each client entry must retain `'use client'`. Shared chunks may contain common Chart or utility code; inspect their
   reachable imports to verify that `/charts` does not pull unrelated client components or third-party UI runtimes.
 - Only `formats: ['es']` is needed for the modern target.
 - Keep native-loaded config imports explicit and standards-compliant: import JSON with `with { type: 'json' }`, and
@@ -30,9 +29,8 @@
 - `unplugin-dts` must use `tsconfigPath: 'tsconfig.app.json'`; the root `tsconfig.json` only contains project references
   from the Vite template.
 - `unplugin-dts` must set plugin-local `compilerOptions.rootDir: 'src'`. This is the explicit declaration emit root for
-  the library source tree and keeps bundled public declarations at `dist/ui.d.ts`, `dist/client.d.ts`, and
-  `dist/charts.d.ts` instead of
-  allowing root inference to emit a `dist/src` declaration tree. This became important after the
+  the library source tree and keeps bundled declarations at the public entry roots instead of allowing root inference
+  to emit a `dist/src` declaration tree. This became important after the
   `unplugin-dts@1.0.2` root-inference fix/behavior change exposed the previous implicit assumption.
 - `unplugin-dts` should exclude Storybook story files from public declarations, for example
   `exclude: ['**/*.stories.*']`.

@@ -32,9 +32,8 @@ Use `references/rsc-package-boundaries.md` for compact task checklists and commo
 ## Workflow
 
 1. Identify the affected boundary.
-   - Core/root: `src/core`, `src/index.ts`, `dist/ui.js`, or `dist/ui.d.ts`.
-   - Client: `src/client.ts`, `src/client/**`, `dist/client.js`, or `dist/client.d.ts`.
-   - Charts: `src/charts.ts`, `src/client/components/chart/**`, `dist/charts.js`, or `dist/charts.d.ts`.
+   - Map changed source to its canonical public entry using `source-layout.md` and the export map in
+     `public-package-shape.md`; do not maintain another entry/artifact inventory in this skill.
    - Package contract: `package.json`, `vite.config.ts`, dependency metadata, public exports, declaration output, or
      built package artifacts.
    - Icons: `assets/icons`, `svgr.config.cjs`, `src/core/icons`, or core components importing icons.
@@ -61,7 +60,7 @@ Use `references/rsc-package-boundaries.md` for compact task checklists and commo
      Source `build:ts` alone does not check emitted artifacts. Do not put the artifact gate in a source-only audit.
    - Confirm root output stays free of client/runtime leaks.
    - Confirm client output keeps `"use client";` and does not inline third-party internals or CommonJS shims.
-   - Confirm declaration topology stays rooted at `dist/ui.d.ts`, `dist/client.d.ts`, and `dist/charts.d.ts`.
+   - Compare generated declaration roots with the package type exports; reject a mirrored `dist/src` tree.
    - When changing CSS delivery, verify the bundled compiler input separately from compiled browser CSS. Keep CSS out
      of the declaration entry map; reject an empty `tailwind.d.ts`, unpublished-source imports, or an expanded raw
      source whitelist. Preserve the root/client runtime graph while adding a CSS bundler input.

@@ -51,8 +51,8 @@ in skills as well; keep unrun checks pending and distinguish source conclusions 
   remains required private package content.
 - Before publishing to npmjs, run `bun run publish:dry` after the final build and confirm the package name, version,
   file list, access, and registry are expected.
-- After changing declaration bundling or package type exports, confirm `dist` contains `ui.d.ts`,
-  `client.d.ts`, and `charts.d.ts`, does not contain `dist/src`, and that package type exports point at the bundled files.
+- After changing declaration bundling or package type exports, verify every declaration target in the
+  [public export map](public-package-shape.md#public-entrypoints) exists and is a bundled entry, with no `dist/src` tree.
 - After charts entry or chunking changes, check the packed `/charts` entry from a TypeScript/Vite consumer without a
   direct Recharts dependency. Verify its client directive, upstream component identity and type exports, and tree
   shaking against equivalent direct Recharts imports. Chart wrappers and Recharts must be absent from root and general
@@ -80,8 +80,8 @@ in skills as well; keep unrun checks pending and distinguish source conclusions 
   decisions, not compiler defaults. A scaffold's choice to enable `skipLibCheck` is not a reason to skip artifact
   checks.
 - `tsconfig.dist.json` extends the app config, sets `skipLibCheck: false`, overrides `types` with an empty array to
-  remove Vite-specific globals, clears inherited `include`, and selects `dist/ui.d.ts`, `dist/client.d.ts`, and
-  `dist/charts.d.ts` through `files`. React and other dependency types remain available through declaration imports.
+  remove Vite-specific globals, clears inherited `include`, and selects all public declaration roots through `files`,
+  aligned with the package type exports. React and other dependency types remain available through declaration imports.
   Strict checking and `noEmit` are inherited; do not duplicate those options or disable unused checks without a
   demonstrated need.
 - This is a check of already-generated artifacts, not another declaration generator. Missing artifacts and invalid
@@ -180,8 +180,9 @@ utility sets and responsive override migration require different diagnoses.
 
 ### Built JS Inspection
 
-- Inspect `dist/ui.js`, `dist/client.js`, and `dist/charts.js` after build changes that affect React Compiler or
-  entrypoints. Follow each entry's relative chunk imports; do not infer graph membership from file location alone.
+- Inspect every public JavaScript entry listed in [Public Package Shape](public-package-shape.md#public-entrypoints)
+  after build changes that affect React Compiler or entrypoints. Follow each entry's relative chunk imports; do not
+  infer graph membership from file location alone.
 - When Rolldown extracts code shared by the root and client entries into `dist/internal`, scanning `dist/ui.js` alone
   does not cover the root execution graph. Follow relative chunk imports from `dist/ui.js` transitively and apply the
   root/RSC-safe checks to every reachable internal chunk. Do not treat all `dist` JavaScript as one root graph because
