@@ -78,6 +78,10 @@
 			"types": "./dist/client.d.ts",
 			"import": "./dist/client.js"
 		},
+		"./charts": {
+			"types": "./dist/charts.d.ts",
+			"import": "./dist/charts.js"
+		},
 		"./styles.css": "./dist/styles.css",
 		"./globals.css": "./dist/globals.css",
 		"./tailwind.css": "./dist/tailwind.css",

@@ -7,6 +7,7 @@ import packageJson from './package.json' with { type: 'json' }
 const clientCompilerIncludes = [/src[\\/]client\.ts$/, /src[\\/]client[\\/]/]
 
 const libraryEntries = {
+	charts: 'src/charts',
 	client: 'src/client',
 	ui: 'src/index',
 }

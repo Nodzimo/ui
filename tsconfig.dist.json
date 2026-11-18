@@ -4,6 +4,6 @@
 		"types": []
 	},
 	"extends": "./tsconfig.app.json",
-	"files": ["dist/ui.d.ts", "dist/client.d.ts"],
+	"files": ["dist/ui.d.ts", "dist/client.d.ts", "dist/charts.d.ts"],
 	"include": []
 }
