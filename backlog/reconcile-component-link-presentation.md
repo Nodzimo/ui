@@ -19,7 +19,7 @@ universal hyperlink recipe:
   of a preset is not a prohibition on links.
 
 The foundation audit preserves those contextual recipes and adds required browser outline colors. It does not resolve
-the maintainer's broader requirement for consistent branded hyperlinks inside package components and portalled content
+the broader requirement for consistent branded hyperlinks inside package components and portalled content
 without repeating foundation classes in each consumer overlay. A scope on an application wrapper does not reach an
 overlay mounted elsewhere in the DOM. Applying `nui-links` alone also cannot reconcile recipes: description utilities
 can override its base-layer declarations, and the descendant scope reaches anchors rendered as styled buttons or other

@@ -76,9 +76,6 @@ For import path rules, see [Internal Package Imports](internal-package-imports.m
   `src/client/components/button/button.tsx`, `button-variants.ts`, `button.stories.tsx`, and `index.ts`.
 - A component folder's `index.ts` is the local public surface for that component. Export only what other project code or
   consumers should intentionally depend on.
-- Source layer and package export route are separate choices. The Chart folder stays under `src/client/components`,
-  but only `src/charts.ts` publishes it; it is absent from the general client aggregate. See the
-  [specialized entrypoint decision](specialized-client-entrypoints-decision.md).
 - Decompose large compound components into self-contained semantic modules after their public API is stable. Target zero
   sibling implementation cross-imports, but do not duplicate helpers or force unrelated parts together merely to reach
   that target. See [shadcn Component Adaptation](shadcn-component-adaptation.md#decomposition).

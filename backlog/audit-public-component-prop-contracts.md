@@ -30,7 +30,7 @@ the upstream primitive, an existing NUI wrapper, a component-owned finite option
 styling API. The repository needs one explicit decision framework before more components are ported and more local
 exceptions become accidental conventions.
 
-The maintainer reported a consumer integration where an adapted component unexpectedly required a prop that was
+In a reported consumer integration, an adapted component unexpectedly required a prop that was
 optional in the original shadcn wrapper. The reported regression occurred at the public API adaptation boundary and
 was discovered only when the packaged component was consumed. The specific component, prop, and introducing or fixing
 commit have not been recovered from versioned evidence. Preserve that uncertainty; do not substitute an unrelated
