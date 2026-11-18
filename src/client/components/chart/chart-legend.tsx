@@ -33,15 +33,16 @@ const CHART_LEGEND_POSITIONS = Object.freeze([
 
 const ChartLegend = RechartsPrimitive.Legend
 
-type ChartLegendContentProps = ComponentProps<'div'> & {
-	getItemKey?: (item: RechartsPrimitive.LegendPayload) => Key
-	hideIcon?: boolean
-	nameKey?: string
-} & Omit<
-		RechartsPrimitive.DefaultLegendContentProps,
-		'align' | 'verticalAlign'
-	> &
-	Pick<ChartLegendProps, 'position'>
+type ChartLegendContentProps = Pick<
+	ComponentProps<'div'>,
+	'className' | 'ref' | 'style'
+> &
+	Pick<RechartsPrimitive.DefaultLegendContentProps, 'layout' | 'payload'> &
+	Pick<ChartLegendProps, 'position'> & {
+		getItemKey?: (item: RechartsPrimitive.LegendPayload) => Key
+		hideIcon?: boolean
+		nameKey?: string
+	}
 
 function ChartLegendContent({
 	className,
@@ -51,6 +52,8 @@ function ChartLegendContent({
 	layout = 'horizontal',
 	position = 'bottom',
 	nameKey,
+	ref,
+	style,
 }: ChartLegendContentProps) {
 	const { config } = useChart()
 
@@ -67,6 +70,8 @@ function ChartLegendContent({
 				position === 'bottom' && 'pt-3',
 				className,
 			)}
+			ref={ref}
+			style={style}
 		>
 			{payload
 				.filter((item) => item.type !== 'none')

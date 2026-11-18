@@ -23,8 +23,19 @@ const CHART_TOOLTIP_INDICATORS = Object.freeze([
 
 type ChartTooltipIndicator = (typeof CHART_TOOLTIP_INDICATORS)[number]
 
-type ChartTooltipContentProps = ChartTooltipProps &
-	ComponentProps<'div'> & {
+type ChartTooltipContentProps = Pick<
+	ComponentProps<'div'>,
+	'className' | 'ref' | 'style'
+> &
+	Pick<ChartTooltipProps, 'active' | 'formatter'> &
+	Pick<
+		RechartsPrimitive.DefaultTooltipContentProps<
+			TooltipValueType,
+			TooltipNameType
+		>,
+		'label' | 'labelClassName' | 'labelFormatter' | 'payload'
+	> & {
+		color?: string
 		getItemKey?: (
 			item: RechartsPrimitive.TooltipPayloadEntry<
 				TooltipValueType,
@@ -36,13 +47,7 @@ type ChartTooltipContentProps = ChartTooltipProps &
 		indicator?: ChartTooltipIndicator
 		nameKey?: string
 		labelKey?: string
-	} & Omit<
-		RechartsPrimitive.DefaultTooltipContentProps<
-			TooltipValueType,
-			TooltipNameType
-		>,
-		'accessibilityLayer'
-	>
+	}
 
 function ChartTooltipContent({
 	active,
@@ -59,6 +64,8 @@ function ChartTooltipContent({
 	color,
 	nameKey,
 	labelKey,
+	ref,
+	style,
 }: ChartTooltipContentProps) {
 	const { config } = useChart()
 
@@ -115,6 +122,8 @@ function ChartTooltipContent({
 				'bg-nui-background shadow-xl',
 				className,
 			)}
+			ref={ref}
+			style={style}
 		>
 			{!shouldNestLabel ? tooltipLabel : null}
 			<div className={'grid gap-1.5'}>
