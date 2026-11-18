@@ -33,7 +33,11 @@ type ChartTooltipContentProps = Pick<
 			TooltipValueType,
 			TooltipNameType
 		>,
-		'label' | 'labelClassName' | 'labelFormatter' | 'payload'
+		| 'accessibilityLayer'
+		| 'label'
+		| 'labelClassName'
+		| 'labelFormatter'
+		| 'payload'
 	> & {
 		color?: string
 		getItemKey?: (
@@ -50,6 +54,7 @@ type ChartTooltipContentProps = Pick<
 	}
 
 function ChartTooltipContent({
+	accessibilityLayer,
 	active,
 	payload,
 	className,
@@ -115,6 +120,7 @@ function ChartTooltipContent({
 
 	return (
 		<div
+			aria-live={accessibilityLayer ? 'assertive' : undefined}
 			className={mcn(
 				'grid min-w-32 items-start',
 				'gap-1.5 px-2.5 py-1.5 text-xs',
@@ -123,6 +129,7 @@ function ChartTooltipContent({
 				className,
 			)}
 			ref={ref}
+			role={accessibilityLayer ? 'status' : undefined}
 			style={style}
 		>
 			{!shouldNestLabel ? tooltipLabel : null}

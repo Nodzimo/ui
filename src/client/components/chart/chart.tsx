@@ -48,6 +48,7 @@ function ChartContainer({
 				)}
 				data-chart={chartId}
 				data-slot={'chart'}
+				id={id}
 				{...restProps}
 			>
 				<ChartStyle config={config} id={chartId} />
