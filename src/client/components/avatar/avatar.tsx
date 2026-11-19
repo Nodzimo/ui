@@ -2,13 +2,15 @@ import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
 import type { ComponentProps } from 'react'
 import { ccn, mcn } from '#lib'
 
-function Avatar({
-	className,
-	size = 'default',
-	...restProps
-}: AvatarPrimitive.Root.Props & {
-	size?: 'default' | 'sm' | 'lg'
-}) {
+const AVATAR_SIZES = Object.freeze(['default', 'sm', 'lg'] as const)
+
+type AvatarSize = (typeof AVATAR_SIZES)[number]
+
+type AvatarProps = AvatarPrimitive.Root.Props & {
+	size?: AvatarSize
+}
+
+function Avatar({ className, size = 'default', ...restProps }: AvatarProps) {
 	return (
 		<AvatarPrimitive.Root
 			className={ccn(
@@ -26,7 +28,9 @@ function Avatar({
 	)
 }
 
-function AvatarImage({ className, ...restProps }: AvatarPrimitive.Image.Props) {
+type AvatarImageProps = AvatarPrimitive.Image.Props
+
+function AvatarImage({ className, ...restProps }: AvatarImageProps) {
 	return (
 		<AvatarPrimitive.Image
 			className={ccn(
@@ -39,10 +43,9 @@ function AvatarImage({ className, ...restProps }: AvatarPrimitive.Image.Props) {
 	)
 }
 
-function AvatarFallback({
-	className,
-	...restProps
-}: AvatarPrimitive.Fallback.Props) {
+type AvatarFallbackProps = AvatarPrimitive.Fallback.Props
+
+function AvatarFallback({ className, ...restProps }: AvatarFallbackProps) {
 	return (
 		<AvatarPrimitive.Fallback
 			className={ccn(
@@ -57,7 +60,9 @@ function AvatarFallback({
 	)
 }
 
-function AvatarBadge({ className, ...restProps }: ComponentProps<'span'>) {
+type AvatarBadgeProps = ComponentProps<'span'>
+
+function AvatarBadge({ className, ...restProps }: AvatarBadgeProps) {
 	return (
 		<span
 			className={mcn(
@@ -75,7 +80,9 @@ function AvatarBadge({ className, ...restProps }: ComponentProps<'span'>) {
 	)
 }
 
-function AvatarGroup({ className, ...restProps }: ComponentProps<'div'>) {
+type AvatarGroupProps = ComponentProps<'div'>
+
+function AvatarGroup({ className, ...restProps }: AvatarGroupProps) {
 	return (
 		<div
 			className={mcn(
@@ -89,7 +96,9 @@ function AvatarGroup({ className, ...restProps }: ComponentProps<'div'>) {
 	)
 }
 
-function AvatarGroupCount({ className, ...restProps }: ComponentProps<'div'>) {
+type AvatarGroupCountProps = ComponentProps<'div'>
+
+function AvatarGroupCount({ className, ...restProps }: AvatarGroupCountProps) {
 	return (
 		<div
 			className={mcn(
@@ -109,10 +118,18 @@ function AvatarGroupCount({ className, ...restProps }: ComponentProps<'div'>) {
 }
 
 export {
+	AVATAR_SIZES,
 	Avatar,
 	AvatarBadge,
+	type AvatarBadgeProps,
 	AvatarFallback,
+	type AvatarFallbackProps,
 	AvatarGroup,
 	AvatarGroupCount,
+	type AvatarGroupCountProps,
+	type AvatarGroupProps,
 	AvatarImage,
+	type AvatarImageProps,
+	type AvatarProps,
+	type AvatarSize,
 }
