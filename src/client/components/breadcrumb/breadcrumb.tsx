@@ -62,10 +62,8 @@ function BreadcrumbPage({ className, ...restProps }: ComponentProps<'span'>) {
 	return (
 		<span
 			aria-current={'page'}
-			aria-disabled={'true'}
 			className={mcn('text-foreground font-normal', className)}
 			data-slot={'breadcrumb-page'}
-			role={'link'}
 			{...restProps}
 		/>
 	)
