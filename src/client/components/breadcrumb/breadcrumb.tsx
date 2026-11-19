@@ -48,7 +48,7 @@ function BreadcrumbLink({
 		props: mergeProps<'a'>(
 			{
 				className: mcn(
-					'transition-colors hover:text-nui-foreground',
+					'outline-nui-ring/50 transition-colors hover:text-nui-foreground',
 					className,
 				),
 			},
