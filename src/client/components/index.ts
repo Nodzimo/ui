@@ -1,5 +1,6 @@
 export * from './alert-dialog'
 export * from './badge'
+export * from './breadcrumb'
 export * from './button'
 export * from './button-group'
 export * from './calendar'

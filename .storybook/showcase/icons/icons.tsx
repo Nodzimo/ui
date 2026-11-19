@@ -43,6 +43,7 @@ const {
 	SearchIcon,
 	RotateCcwClockIcon,
 	CircleDashedIcon,
+	EllipsisIcon,
 } = lucideIcons
 
 const FILLABLE_ICONS = {
@@ -79,6 +80,7 @@ const SPINNABLE_ICONS = {
 	CircleDashedIcon,
 	CircleEllipsisIcon,
 	CircleQuestionMarkIcon,
+	EllipsisIcon,
 	LoaderCircleIcon,
 	LoaderIcon,
 	LoaderPinwheelIcon,
