@@ -18,7 +18,7 @@ function AccordionItem({
 }: AccordionPrimitive.Item.Props) {
 	return (
 		<AccordionPrimitive.Item
-			className={ccn(className, 'not-last:border-b')}
+			className={ccn(className, 'border-nui-border not-last:border-b')}
 			data-slot={'accordion-item'}
 			{...restProps}
 		/>
@@ -87,7 +87,7 @@ function AccordionContent({
 				className={mcn(
 					'h-(--accordion-panel-height) pt-0 pb-2.5',
 					'data-ending-style:h-0 data-starting-style:h-0',
-					'[&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-nui-foreground',
+					'[&_a]:underline [&_a]:underline-offset-3 [&_a]:outline-nui-ring/50 [&_a]:hover:text-nui-foreground',
 					'[&_p:not(:last-child)]:mb-4',
 					typeof className === 'function' ? undefined : className,
 				)}
