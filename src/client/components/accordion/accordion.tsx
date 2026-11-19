@@ -65,8 +65,11 @@ function AccordionContent({
 }: AccordionPrimitive.Panel.Props) {
 	return (
 		<AccordionPrimitive.Panel
-			className={
-				'overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up'
+			className={(state) =>
+				mcn(
+					'overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up',
+					typeof className === 'function' ? className(state) : undefined,
+				)
 			}
 			data-slot={'accordion-content'}
 			{...restProps}
@@ -74,7 +77,7 @@ function AccordionContent({
 			<div
 				className={mcn(
 					'[&_a]:hover:text-foreground h-(--accordion-panel-height) pt-0 pb-2.5 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4',
-					className,
+					typeof className === 'function' ? undefined : className,
 				)}
 			>
 				{children}
