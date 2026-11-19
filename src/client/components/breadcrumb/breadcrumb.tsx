@@ -4,7 +4,9 @@ import type { ComponentProps } from 'react'
 import { ChevronRightIcon, EllipsisIcon } from '#core/icons'
 import { mcn } from '#lib'
 
-function Breadcrumb({ className, ...restProps }: ComponentProps<'nav'>) {
+type BreadcrumbProps = ComponentProps<'nav'>
+
+function Breadcrumb({ className, ...restProps }: BreadcrumbProps) {
 	return (
 		<nav
 			aria-label={'breadcrumb'}
@@ -15,7 +17,9 @@ function Breadcrumb({ className, ...restProps }: ComponentProps<'nav'>) {
 	)
 }
 
-function BreadcrumbList({ className, ...restProps }: ComponentProps<'ol'>) {
+type BreadcrumbListProps = ComponentProps<'ol'>
+
+function BreadcrumbList({ className, ...restProps }: BreadcrumbListProps) {
 	return (
 		<ol
 			className={mcn(
@@ -28,7 +32,9 @@ function BreadcrumbList({ className, ...restProps }: ComponentProps<'ol'>) {
 	)
 }
 
-function BreadcrumbItem({ className, ...restProps }: ComponentProps<'li'>) {
+type BreadcrumbItemProps = ComponentProps<'li'>
+
+function BreadcrumbItem({ className, ...restProps }: BreadcrumbItemProps) {
 	return (
 		<li
 			className={mcn('inline-flex items-center gap-1', className)}
@@ -38,11 +44,13 @@ function BreadcrumbItem({ className, ...restProps }: ComponentProps<'li'>) {
 	)
 }
 
+type BreadcrumbLinkProps = useRender.ComponentProps<'a'>
+
 function BreadcrumbLink({
 	className,
 	render,
 	...restProps
-}: useRender.ComponentProps<'a'>) {
+}: BreadcrumbLinkProps) {
 	return useRender({
 		defaultTagName: 'a',
 		props: mergeProps<'a'>(
@@ -61,7 +69,9 @@ function BreadcrumbLink({
 	})
 }
 
-function BreadcrumbPage({ className, ...restProps }: ComponentProps<'span'>) {
+type BreadcrumbPageProps = ComponentProps<'span'>
+
+function BreadcrumbPage({ className, ...restProps }: BreadcrumbPageProps) {
 	return (
 		<span
 			aria-current={'page'}
@@ -72,11 +82,13 @@ function BreadcrumbPage({ className, ...restProps }: ComponentProps<'span'>) {
 	)
 }
 
+type BreadcrumbSeparatorProps = ComponentProps<'li'>
+
 function BreadcrumbSeparator({
 	children,
 	className,
 	...restProps
-}: ComponentProps<'li'>) {
+}: BreadcrumbSeparatorProps) {
 	return (
 		<li
 			aria-hidden={'true'}
@@ -90,10 +102,12 @@ function BreadcrumbSeparator({
 	)
 }
 
+type BreadcrumbEllipsisProps = ComponentProps<'span'>
+
 function BreadcrumbEllipsis({
 	className,
 	...restProps
-}: ComponentProps<'span'>) {
+}: BreadcrumbEllipsisProps) {
 	return (
 		<span
 			aria-hidden={'true'}
@@ -114,9 +128,16 @@ function BreadcrumbEllipsis({
 export {
 	Breadcrumb,
 	BreadcrumbEllipsis,
+	type BreadcrumbEllipsisProps,
 	BreadcrumbItem,
+	type BreadcrumbItemProps,
 	BreadcrumbLink,
+	type BreadcrumbLinkProps,
 	BreadcrumbList,
+	type BreadcrumbListProps,
 	BreadcrumbPage,
+	type BreadcrumbPageProps,
+	type BreadcrumbProps,
 	BreadcrumbSeparator,
+	type BreadcrumbSeparatorProps,
 }
