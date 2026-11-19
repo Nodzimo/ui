@@ -2,7 +2,9 @@ import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { ChevronDownIcon, ChevronUpIcon } from '#core/icons'
 import { ccn, mcn } from '#lib'
 
-function Accordion({ className, ...restProps }: AccordionPrimitive.Root.Props) {
+type AccordionProps = AccordionPrimitive.Root.Props
+
+function Accordion({ className, ...restProps }: AccordionProps) {
 	return (
 		<AccordionPrimitive.Root
 			className={ccn(className, 'flex w-full flex-col')}
@@ -12,10 +14,9 @@ function Accordion({ className, ...restProps }: AccordionPrimitive.Root.Props) {
 	)
 }
 
-function AccordionItem({
-	className,
-	...restProps
-}: AccordionPrimitive.Item.Props) {
+type AccordionItemProps = AccordionPrimitive.Item.Props
+
+function AccordionItem({ className, ...restProps }: AccordionItemProps) {
 	return (
 		<AccordionPrimitive.Item
 			className={ccn(className, 'border-nui-border not-last:border-b')}
@@ -25,11 +26,13 @@ function AccordionItem({
 	)
 }
 
+type AccordionTriggerProps = AccordionPrimitive.Trigger.Props
+
 function AccordionTrigger({
 	className,
 	children,
 	...restProps
-}: AccordionPrimitive.Trigger.Props) {
+}: AccordionTriggerProps) {
 	return (
 		<AccordionPrimitive.Header className={'flex'}>
 			<AccordionPrimitive.Trigger
@@ -66,11 +69,13 @@ function AccordionTrigger({
 	)
 }
 
+type AccordionContentProps = AccordionPrimitive.Panel.Props
+
 function AccordionContent({
 	className,
 	children,
 	...restProps
-}: AccordionPrimitive.Panel.Props) {
+}: AccordionContentProps) {
 	return (
 		<AccordionPrimitive.Panel
 			className={(state) =>
@@ -98,4 +103,13 @@ function AccordionContent({
 	)
 }
 
-export { Accordion, AccordionContent, AccordionItem, AccordionTrigger }
+export {
+	Accordion,
+	AccordionContent,
+	type AccordionContentProps,
+	AccordionItem,
+	type AccordionItemProps,
+	type AccordionProps,
+	AccordionTrigger,
+	type AccordionTriggerProps,
+}
