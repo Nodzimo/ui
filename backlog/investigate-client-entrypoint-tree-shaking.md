@@ -11,6 +11,11 @@ Base UI modules when importing only `useIsMobile`, `MOBILE_BREAKPOINT`, and `MOB
 `SHEET_CONTENT_SIDES` instead retained the same Base UI module set. A core-only `Card` consumer retained none.
 This is an observed client-entrypoint efficiency problem, not evidence that the new hook introduced Base UI dependencies.
 
+The same comparison is relevant to Calendar locales: importing only `ru` through `/client` retained more code than
+its direct upstream subpath, while the tested `Calendar` plus `ru` composition and unrelated Button import did not
+grow after the locale re-export. Only Russian and the upstream default English locale remained in the localized
+Calendar probe. Include a locale-only entry when investigating the general retention cause.
+
 The package's own JS keeps runtime dependencies external. That boundary does not establish consumer tree-shaking
 efficiency. The exact retention cause remains unresolved. Neither the two-entrypoint architecture nor missing
 `sideEffects` metadata is a proven cause; do not apply blanket metadata that could discard required initialization.

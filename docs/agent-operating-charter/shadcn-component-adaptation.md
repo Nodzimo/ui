@@ -324,6 +324,7 @@ callbacks or controlled-state plumbing merely because they appear in the full AP
 
 ### Reference Evidence
 
+- [Calendar](calendar-day-picker-contract-decision.md): locale delivery, selection types, and DayPicker/Storybook contracts.
 - [Chart](chart-component-adaptation-decision.md): engine integration, Content contracts, and recipe corrections.
 - [Checkbox](checkbox-base-ui-state-and-disabled-decision.md): indeterminate, disabled, and Label peer contracts.
 - [Select API](select-api.md): readonly option types within the upstream compound contract.

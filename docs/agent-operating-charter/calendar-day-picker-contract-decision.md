@@ -49,6 +49,24 @@ relationships into independent optional properties.
 
 These are type-only conveniences over the existing component contract. They add no selection policy or runtime API.
 
+### Public Calendar Locales
+
+Import Calendar and locale objects such as `ru` or `enUS` from `@nodzimo/ui/client`. The Calendar barrel forwards
+`react-day-picker/locale` without a handwritten export list. These are upstream locale objects with date-formatting
+rules and DayPicker interface/ARIA translations; the plain date-fns locales do not supply those interface labels.
+Consumers need no additional direct dependency merely to obtain a Calendar locale. See the
+[upstream locale contract](https://daypicker.dev/localization/changing-locale).
+
+The reference Calendar preserves the upstream `en-US` default when `locale` is omitted; it does not detect browser
+language. Applications select their supported locale and any explicit week-start override. In RSC applications,
+resolve the locale object inside the client composition; the server can pass a serializable language code. Locale
+objects contain functions, so they are not ordinary serializable data props. SSR of that client composition remains
+supported. See [React's boundary rules](https://react.dev/reference/rsc/use-client#serializable-types-returned-by-server-components).
+
+The re-export does not bundle every locale into every application. Minimal locale-only imports remain subject to the
+[existing client-entry tree-shaking issue](../../backlog/investigate-client-entrypoint-tree-shaking.md); do not confuse
+that general retention problem with a requirement to load all locales.
+
 ### Stable Internal Component Identities
 
 Keep the default Chevron, Root, WeekNumber, and DayButton adapter as module-level components. Defining their component
