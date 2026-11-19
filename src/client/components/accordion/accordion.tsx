@@ -1,0 +1,86 @@
+import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
+import { ChevronDownIcon, ChevronUpIcon } from '#core/icons'
+import { mcn } from '#lib'
+
+function Accordion({ className, ...restProps }: AccordionPrimitive.Root.Props) {
+	return (
+		<AccordionPrimitive.Root
+			className={mcn('flex w-full flex-col', className)}
+			data-slot={'accordion'}
+			{...restProps}
+		/>
+	)
+}
+
+function AccordionItem({
+	className,
+	...restProps
+}: AccordionPrimitive.Item.Props) {
+	return (
+		<AccordionPrimitive.Item
+			className={mcn('not-last:border-b', className)}
+			data-slot={'accordion-item'}
+			{...restProps}
+		/>
+	)
+}
+
+function AccordionTrigger({
+	className,
+	children,
+	...restProps
+}: AccordionPrimitive.Trigger.Props) {
+	return (
+		<AccordionPrimitive.Header className={'flex'}>
+			<AccordionPrimitive.Trigger
+				className={mcn(
+					'group/accordion-trigger focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-3 aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4',
+					className,
+				)}
+				data-slot={'accordion-trigger'}
+				{...restProps}
+			>
+				{children}
+				<ChevronDownIcon
+					className={
+						'pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden'
+					}
+					data-slot={'accordion-trigger-icon'}
+				/>
+				<ChevronUpIcon
+					className={
+						'pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline'
+					}
+					data-slot={'accordion-trigger-icon'}
+				/>
+			</AccordionPrimitive.Trigger>
+		</AccordionPrimitive.Header>
+	)
+}
+
+function AccordionContent({
+	className,
+	children,
+	...restProps
+}: AccordionPrimitive.Panel.Props) {
+	return (
+		<AccordionPrimitive.Panel
+			className={
+				'overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up'
+			}
+			data-slot={'accordion-content'}
+			{...restProps}
+		>
+			<div
+				className={mcn(
+					'[&_a]:hover:text-foreground h-(--accordion-panel-height) pt-0 pb-2.5 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4',
+					className,
+				)}
+			>
+				{children}
+			</div>
+		</AccordionPrimitive.Panel>
+	)
+}
+
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger }
