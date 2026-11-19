@@ -1,14 +1,29 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
+import { mcn } from '#lib'
 
 function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
 	return <CollapsiblePrimitive.Root data-slot={'collapsible'} {...props} />
 }
 
-function CollapsibleTrigger({ ...props }: CollapsiblePrimitive.Trigger.Props) {
+function CollapsibleTrigger({
+	className,
+	render,
+	...restProps
+}: CollapsiblePrimitive.Trigger.Props) {
 	return (
 		<CollapsiblePrimitive.Trigger
+			className={(state) =>
+				mcn(
+					render == null && 'outline-nui-ring/50',
+					render == null &&
+						!(restProps.disabled ?? state.disabled) &&
+						'cursor-pointer',
+					typeof className === 'function' ? className(state) : className,
+				)
+			}
 			data-slot={'collapsible-trigger'}
-			{...props}
+			render={render}
+			{...restProps}
 		/>
 	)
 }
