@@ -84,6 +84,23 @@ The name _compose_ describes constructing a deferred class computation; _merge_ 
 The adapter needs no Base UI import and can serve another component with the same state-callback contract. Naming it
 after the operation preserves that boundary without coupling it to a dependency's name.
 
+## Accordion Content Class Targets
+
+`AccordionContent` keeps a string `className` on its inner content div, matching the shadcn recipe. A functional
+`className` instead targets the outer Base UI Panel, which invokes it with the actual panel state. Its result is merged
+after the panel's existing classes; the inner defaults remain intact. Other props, including `style`, `ref`, and
+`render`, continue to target the panel. These two class forms intentionally have different targets.
+
+The original recipe accepts the callback type but passes the callback to the inner div's string merger, where it is
+silently ignored. The local reproduction confirmed that the callback was never invoked. NUI adopts the focused
+[Accordion patch proposed in PR #11826](https://github.com/shadcn-ui/ui/pull/11826/files): preserve the existing string
+placement and resolve only functional input through the primitive. This is proposal evidence, not a merged upstream
+fix. Moving every caller class to the panel would change existing spacing/layout overrides; routing panel state back
+into the inner div would require additional rendering machinery. Neither is needed to restore the callback contract.
+Do not pass `ccn` to the inner native div or invent state from wrapper props. Server-rendered checks confirmed actual
+Base UI state forwarding, static placement, caller override priority, and custom panel rendering; they do not verify
+browser animation or dynamic content sizing.
+
 ## Why The General mcn Was Not Extended
 
 The selected design preserves `mcn(...ClassValue[]): string` for all existing string-class callers. A transparent
