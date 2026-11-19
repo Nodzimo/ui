@@ -35,7 +35,15 @@ function AccordionTrigger({
 			<AccordionPrimitive.Trigger
 				className={ccn(
 					className,
-					'group/accordion-trigger relative flex flex-1 items-start justify-between rounded-nui-lg border border-transparent py-2.5 text-start text-sm font-medium transition-all outline-none hover:underline focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50 focus-visible:after:border-nui-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-nui-muted-foreground',
+					'group/accordion-trigger relative flex flex-1 items-start justify-between',
+					'py-2.5 text-start text-sm font-medium',
+					'rounded-nui-lg border border-transparent transition-all outline-none',
+					'hover:underline',
+					'focus-visible:border-nui-ring focus-visible:ring-3 focus-visible:ring-nui-ring/50 focus-visible:after:border-nui-ring',
+					'aria-disabled:pointer-events-none aria-disabled:opacity-50',
+					'**:data-[slot=accordion-trigger-icon]:ms-auto',
+					'**:data-[slot=accordion-trigger-icon]:size-4',
+					'**:data-[slot=accordion-trigger-icon]:text-nui-muted-foreground',
 				)}
 				data-slot={'accordion-trigger'}
 				{...restProps}
@@ -67,7 +75,8 @@ function AccordionContent({
 		<AccordionPrimitive.Panel
 			className={(state) =>
 				mcn(
-					'overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up',
+					'overflow-hidden text-sm',
+					'data-open:animate-accordion-down data-closed:animate-accordion-up',
 					typeof className === 'function' ? className(state) : undefined,
 				)
 			}
@@ -76,7 +85,10 @@ function AccordionContent({
 		>
 			<div
 				className={mcn(
-					'h-(--accordion-panel-height) pt-0 pb-2.5 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-nui-foreground [&_p:not(:last-child)]:mb-4',
+					'h-(--accordion-panel-height) pt-0 pb-2.5',
+					'data-ending-style:h-0 data-starting-style:h-0',
+					'[&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-nui-foreground',
+					'[&_p:not(:last-child)]:mb-4',
 					typeof className === 'function' ? undefined : className,
 				)}
 			>
