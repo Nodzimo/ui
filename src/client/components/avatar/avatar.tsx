@@ -1,6 +1,6 @@
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
 import type { ComponentProps } from 'react'
-import { mcn } from '#lib'
+import { ccn, mcn } from '#lib'
 
 function Avatar({
 	className,
@@ -11,9 +11,9 @@ function Avatar({
 }) {
 	return (
 		<AvatarPrimitive.Root
-			className={mcn(
-				'group/avatar after:border-border relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten',
+			className={ccn(
 				className,
+				'group/avatar after:border-border relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten',
 			)}
 			data-size={size}
 			data-slot={'avatar'}
@@ -25,9 +25,9 @@ function Avatar({
 function AvatarImage({ className, ...restProps }: AvatarPrimitive.Image.Props) {
 	return (
 		<AvatarPrimitive.Image
-			className={mcn(
-				'aspect-square size-full rounded-full object-cover',
+			className={ccn(
 				className,
+				'aspect-square size-full rounded-full object-cover',
 			)}
 			data-slot={'avatar-image'}
 			{...restProps}
@@ -41,9 +41,9 @@ function AvatarFallback({
 }: AvatarPrimitive.Fallback.Props) {
 	return (
 		<AvatarPrimitive.Fallback
-			className={mcn(
-				'bg-muted text-muted-foreground flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
+			className={ccn(
 				className,
+				'bg-muted text-muted-foreground flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
 			)}
 			data-slot={'avatar-fallback'}
 			{...restProps}
