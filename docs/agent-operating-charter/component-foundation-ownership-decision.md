@@ -148,6 +148,15 @@ No border color is added because this recipe draws no border or supported separa
 supplies NUI's chosen pointer cursor through `!state.disabled && 'cursor-pointer'`. This cursor is an NUI policy, not a
 mandatory shadcn application default. Keep text inheritance and transparent background intact.
 
+CollapsibleTrigger follows the same native-default rule, but resolves cursor availability through
+`restProps.disabled ?? state.disabled`. In
+[Base UI 1.9.0](https://github.com/mui/base-ui/blob/v1.9.0/packages/react/src/collapsible/trigger/CollapsibleTrigger.tsx),
+the callback receives Root's state while the actual button uses its own `disabled` prop when supplied, falling back
+to Root's value. Checking only `state.disabled` would therefore give an explicitly disabled Trigger a pointer cursor
+under an enabled Root. This expression matches the primitive's precedence for styling; Base UI still owns interaction.
+Recheck that precedence and the callback state when updating the primitive rather than copying this expression to
+other triggers. Collapsible Root and Content require no additional boundary colors.
+
 Use one primitive JSX return and its state-aware `className` callback. Resolve a caller's string or function-valued
 `className` with the same primitive state, then pass that result last to `mcn` after the applicable defaults. This
 preserves the Base UI state callback contract and permits ordinary `cursor-default` or an outline-color utility to
