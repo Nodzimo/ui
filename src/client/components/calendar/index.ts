@@ -1,3 +1,5 @@
+export * from 'react-day-picker/locale'
+
 export {
 	CALENDAR_CAPTION_LAYOUTS,
 	CALENDAR_MODES,
