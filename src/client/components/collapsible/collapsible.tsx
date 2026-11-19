@@ -1,15 +1,19 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
 import { mcn } from '#lib'
 
-function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
+type CollapsibleProps = CollapsiblePrimitive.Root.Props
+
+function Collapsible({ ...props }: CollapsibleProps) {
 	return <CollapsiblePrimitive.Root data-slot={'collapsible'} {...props} />
 }
+
+type CollapsibleTriggerProps = CollapsiblePrimitive.Trigger.Props
 
 function CollapsibleTrigger({
 	className,
 	render,
 	...restProps
-}: CollapsiblePrimitive.Trigger.Props) {
+}: CollapsibleTriggerProps) {
 	return (
 		<CollapsiblePrimitive.Trigger
 			className={(state) =>
@@ -28,10 +32,19 @@ function CollapsibleTrigger({
 	)
 }
 
-function CollapsibleContent({ ...props }: CollapsiblePrimitive.Panel.Props) {
+type CollapsibleContentProps = CollapsiblePrimitive.Panel.Props
+
+function CollapsibleContent({ ...props }: CollapsibleContentProps) {
 	return (
 		<CollapsiblePrimitive.Panel data-slot={'collapsible-content'} {...props} />
 	)
 }
 
-export { Collapsible, CollapsibleContent, CollapsibleTrigger }
+export {
+	Collapsible,
+	CollapsibleContent,
+	type CollapsibleContentProps,
+	type CollapsibleProps,
+	CollapsibleTrigger,
+	type CollapsibleTriggerProps,
+}
