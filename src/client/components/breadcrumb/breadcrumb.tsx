@@ -19,7 +19,7 @@ function BreadcrumbList({ className, ...restProps }: ComponentProps<'ol'>) {
 	return (
 		<ol
 			className={mcn(
-				'text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm wrap-break-word',
+				'flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-nui-muted-foreground',
 				className,
 			)}
 			data-slot={'breadcrumb-list'}
@@ -47,7 +47,10 @@ function BreadcrumbLink({
 		defaultTagName: 'a',
 		props: mergeProps<'a'>(
 			{
-				className: mcn('hover:text-foreground transition-colors', className),
+				className: mcn(
+					'transition-colors hover:text-nui-foreground',
+					className,
+				),
 			},
 			restProps,
 		),
@@ -62,7 +65,7 @@ function BreadcrumbPage({ className, ...restProps }: ComponentProps<'span'>) {
 	return (
 		<span
 			aria-current={'page'}
-			className={mcn('text-foreground font-normal', className)}
+			className={mcn('font-normal text-nui-foreground', className)}
 			data-slot={'breadcrumb-page'}
 			{...restProps}
 		/>
@@ -82,7 +85,7 @@ function BreadcrumbSeparator({
 			role={'presentation'}
 			{...restProps}
 		>
-			{children ?? <ChevronRightIcon className={'cn-rtl-flip'} />}
+			{children ?? <ChevronRightIcon className={'rtl:rotate-180'} />}
 		</li>
 	)
 }
