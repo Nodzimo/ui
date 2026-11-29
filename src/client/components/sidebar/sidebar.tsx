@@ -127,7 +127,7 @@ function Sidebar({
 					'md:flex',
 					// Adjust the padding for floating and inset variants
 					variant === 'floating' || variant === 'inset'
-						? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--nui-sidebar-width-icon)+(--spacing(4))+2px)]'
+						? 'group-data-[collapsible=icon]:w-[calc(var(--nui-sidebar-width-icon)+(--spacing(4))+2px)] p-2'
 						: [
 								'group-data-[collapsible=icon]:w-(--nui-sidebar-width-icon)',
 								'border-nui-border',

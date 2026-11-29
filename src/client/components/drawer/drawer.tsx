@@ -193,7 +193,7 @@ function DrawerContent({
 						'group/drawer-popup pointer-events-auto fixed z-50 m-(--drawer-inset,0px) flex h-(--drawer-content-height) max-h-(--drawer-content-max-height,none) min-h-0 w-(--drawer-content-width,auto) transform-[translate3d(var(--translate-x,0px),var(--translate-y,0px),0)_scale(var(--stack-scale))] flex-col select-none',
 						'rounded-[min(var(--radius-nui-4xl),24px)] border border-nui-popover bg-nui-popover text-sm text-nui-popover-foreground shadow-xl outline-none',
 						'transition-[transform,height,opacity,filter] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform',
-						'[--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)] [--drawer-stacked-shadow:0_-20px_25px_-5px_rgb(0_0_0/0.1),0_-8px_10px_-6px_rgb(0_0_0/0.1)] [interpolate-size:allow-keywords]',
+						'[--drawer-inset:--spacing(2)] [--drawer-bleed-background:transparent] [--drawer-stacked-shadow:0_-20px_25px_-5px_rgb(0_0_0/0.1),0_-8px_10px_-6px_rgb(0_0_0/0.1)] [interpolate-size:allow-keywords]',
 						'data-[swipe-direction=down]:data-nested-drawer-open:shadow-(--drawer-stacked-shadow) dark:border-nui-border',
 						// Nested
 						'data-nested-drawer-open:overflow-hidden data-nested-drawer-open:brightness-95',

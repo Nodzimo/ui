@@ -71,7 +71,7 @@ function Calendar({
 			className={mcn(
 				'group/calendar bg-nui-background p-2',
 				'in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent',
-				'[--cell-radius:var(--radius-nui-md)] [--cell-size:--spacing(7)]',
+				'[--cell-size:--spacing(7)] [--cell-radius:var(--radius-nui-md)]',
 				String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
 				String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
 				className,
