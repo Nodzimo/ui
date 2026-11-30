@@ -49,7 +49,10 @@
   `-c-1` because `http-server` does not support a long `--cache -1` flag in the tested version.
 - `bun run storybook:preview` runs the public static Storybook build and then serves `storybook-static`. Use this when a
   bug appears only after deployment or production build; the dev server is not enough for those incidents.
-- `bun run storybook:test` runs the Storybook Vitest browser test project.
+- `bun run storybook:test` runs the Storybook Vitest browser test project in interactive watch mode.
+- `bun run storybook:test-run` runs the same project once and exits.
+- `bun run storybook:install-browser` installs Playwright's required Chromium revision. Browser setup and execution
+  modes are explained in [Storybook Testing](storybook-testing.md).
 - `bun run storybook:tools` exposes Storybook's agent tools CLI. For example, `bun run storybook:tools docs list`
   reads component documentation; add `--help` for the available discovery, preview, and test commands. MCP is not
   required. Some tools need a running Storybook; the CLI help identifies those requirements.
@@ -97,6 +100,8 @@
   through the [dependency policy](dependency-concepts.md#package-metadata).
 - `bun run deps:outdated` checks dependency updates.
 - `bun run deps:update` starts Bun's interactive dependency update flow.
+- `bun run deps:update-browserslist` refreshes the transitive browser databases through the official updater; see
+  [browser compatibility data](dependency-concepts.md#browser-compatibility-data).
 - `bun run publish:dry` runs `bun publish --dry-run` to inspect the npmjs package contents without publishing.
 - `bun run publish:npmjs` publishes the package to npmjs with `bun publish` using the package's `publishConfig`.
 - `bun run publish:who` checks the active npm account through `bun pm whoami`.

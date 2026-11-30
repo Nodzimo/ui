@@ -85,8 +85,20 @@
 - Consider `overrides` heavy artillery for transitive vulnerabilities. Use them only after explicit review and
   agreement, especially for critical/high findings or confirmed runtime exposure that cannot wait for upstream fixes.
 
+### Browser Compatibility Data
+
+Browserslist's old-data warning refers to the transitive `caniuse-lite` database, not the installed test browser or a
+new browser-support requirement. Refresh it with `deps:update-browserslist`, separately from builds. The
+[official updater](https://github.com/browserslist/update-db#readme) also refreshes `baseline-browser-mapping`.
+Keep `@latest` on the updater command: a cached older updater can retain obsolete Bun lockfile handling. Its supported
+Bun path uses temporary overrides and restores the manifest; review the resulting lockfile rather than adding these
+databases as direct dependencies or keeping overrides. This operation does not replace review of normal dependency
+updates or change the package's modern-only target.
+
 ### Dependency Review Sources
 
+- For adapted components, include the [upstream recipe comparison](shadcn-component-adaptation.md#source-capture-and-cleanup)
+  alongside package release notes and the local component contract.
 - Keep `.agents/skills/dependency-update-reviewer/references/dependency-sources.md` aligned with direct dependencies,
   peer dependencies, and dev dependencies. When adding a new direct package, add its official repository/docs/changelog
   source and the local review focus.

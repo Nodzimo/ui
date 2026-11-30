@@ -64,54 +64,14 @@ are relative paths; this convention follows the respective
 
 ### Strict Opt-In Rules
 
-The following nursery rules are explicitly enabled as errors. They are project choices, not implied by the recommended
-React rules. Adopt useful correctness checks and project consistency rules at `error`, even when their native severity
-is warning or information. Keep rules already enabled at the intended severity by defaults implicit; do not enable the
-entire nursery group.
+Enable applicable correctness, consistency, and best-practice rules at `error`, including useful nursery opt-ins.
+The linter should settle automatable style choices and reject mistakes that it cannot fix. Keep rules already enabled
+at the intended severity by defaults implicit; do not enable the entire nursery group. `biome.json` owns the selected
+rule set; do not maintain a second catalog of rule names, examples, severities, or native fixes here.
 
 Keep each rule's native fix classification except the existing safe sorting policy. `useTailwindSortedClasses` has a
 native unsafe fix; the project deliberately marks it safe so ordinary safe-fix runs also maintain class order. Do not
 repeat native `fix` settings or assign a fix classification to a rule that has no fix.
-
-| Rule                                                                                                               | Purpose                                                                                 | Fix policy             |
-| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ---------------------- |
-| [useTailwindSortedClasses](https://biomejs.dev/linter/rules/use-tailwind-sorted-classes/javascript/)               | Consistent utility order                                                                | Project override: safe |
-| [useTailwindShorthandClasses](https://biomejs.dev/linter/rules/use-tailwind-shorthand-classes/javascript/)         | Replace equivalent pairs, such as `w-4 h-4`, with `size-4`                              | Native unsafe          |
-| [noTailwindLegacyUtilities](https://biomejs.dev/linter/rules/no-tailwind-legacy-utilities/javascript/)             | Replace legacy utility names with current equivalents                                   | Native safe            |
-| [useTailwindStaticClassStrings](https://biomejs.dev/linter/rules/use-tailwind-static-class-strings/javascript/)    | Reject interpolated utility fragments that Tailwind cannot discover                     | No fix                 |
-| [useTailwindVariablesShorthand](https://biomejs.dev/linter/rules/use-tailwind-variables-shorthand/javascript/)     | Prefer `bg-(--brand)` over equivalent `bg-[var(--brand)]`                               | Native safe            |
-| [noInvalidPropertyInitValue](https://biomejs.dev/linter/rules/no-invalid-property-init-value/)                     | Check `@property` initial values against their declared syntax                          | No fix                 |
-| [useReactCompiler](https://biomejs.dev/linter/rules/use-react-compiler/)                                           | Report React Compiler compatibility diagnostics                                         | No fix                 |
-| [noAwaitInPromiseMethods](https://biomejs.dev/linter/rules/no-await-in-promise-methods/)                           | Reject serializing array construction with `Promise.all([await first(), second()])`     | Native unsafe          |
-| [noChainedComparison](https://biomejs.dev/linter/rules/no-chained-comparison/)                                     | Reject misleading comparisons such as `0 < value < 10`                                  | No fix                 |
-| [noConstantComparisons](https://biomejs.dev/linter/rules/no-constant-comparisons/)                                 | Reject contradictory or redundant conditions such as `value <= 400 && value > 500`      | No fix                 |
-| [noInvalidRemoveEventListener](https://biomejs.dev/linter/rules/no-invalid-remove-event-listener/)                 | Reject removing a listener with a newly created function                                | No fix                 |
-| [noLateEventControl](https://biomejs.dev/linter/rules/no-late-event-control/)                                      | Reject event cancellation after `await` or inside deferred callbacks                    | No fix                 |
-| [noMissingThrow](https://biomejs.dev/linter/rules/no-missing-throw/)                                               | Reject discarded `new Error(...)` statements that omit `throw`                          | Native unsafe          |
-| [noNegationInEqualityCheck](https://biomejs.dev/linter/rules/no-negation-in-equality-check/)                       | Prefer direct equality checks over negating an operand before comparison                | Native unsafe          |
-| [noNumberArgumentOutOfRange](https://biomejs.dev/linter/rules/no-number-argument-out-of-range/)                    | Reject numeric arguments that throw, such as `value.toFixed(101)`                       | No fix                 |
-| [noObjectLiteralComparison](https://biomejs.dev/linter/rules/no-object-literal-comparison/)                        | Reject identity comparisons with fresh literals, such as `value === []`                 | No fix                 |
-| [noUninvokedArrayCallback](https://biomejs.dev/linter/rules/no-uninvoked-array-callback/)                          | Reject callbacks skipped by empty slots, such as `new Array(5).map(createItem)`         | No fix                 |
-| [noAsyncPromiseFinally](https://biomejs.dev/linter/rules/no-async-promise-finally/)                                | Reject async cleanup callbacks whose rejection can replace a promise's original outcome | No fix                 |
-| [noDuplicateTypeConstituents](https://biomejs.dev/linter/rules/no-duplicate-type-constituents/)                    | Remove duplicate union and intersection members                                         | Native safe            |
-| [noRedundantTypeConstituents](https://biomejs.dev/linter/rules/no-redundant-type-constituents/)                    | Reject absorbed type members, such as `string \| 'ready'`                               | No fix                 |
-| [noInvalidFetchOptions](https://biomejs.dev/linter/rules/no-invalid-fetch-options/)                                | Reject request bodies for GET and HEAD, including implicit GET                          | No fix                 |
-| [noNewArray](https://biomejs.dev/linter/rules/no-new-array/)                                                       | Reject single-argument array construction with number-dependent meaning                 | Native safe            |
-| [noUselessFallbackInSpread](https://biomejs.dev/linter/rules/no-useless-fallback-in-spread/)                       | Remove empty object fallbacks from object spreads                                       | Native unsafe          |
-| [noUselessParameterPropertyAssignment](https://biomejs.dev/linter/rules/no-useless-parameter-property-assignment/) | Reject assignments already performed by TypeScript parameter properties                 | No fix                 |
-| [noUselessSpread](https://biomejs.dev/linter/rules/no-useless-spread/)                                             | Remove unnecessary spreading, such as `new Set([...items])`                             | Native unsafe          |
-| [useAtomicUpdates](https://biomejs.dev/linter/rules/use-atomic-updates/)                                           | Reject assignments based on values read before an intervening `await` or `yield`        | No fix                 |
-| [useConsistentTupleLabels](https://biomejs.dev/linter/rules/use-consistent-tuple-labels/)                          | Require consistent labeling within tuples                                               | No fix                 |
-| [useGlobalRegexInMatchAll](https://biomejs.dev/linter/rules/use-global-regex-in-match-all/)                        | Require the global flag for regular expressions passed to `matchAll`                    | No fix                 |
-| [useGlobalRegexInReplaceAll](https://biomejs.dev/linter/rules/use-global-regex-in-replace-all/)                    | Require the global flag for regular expressions passed to `replaceAll`                  | No fix                 |
-| [useValidCharacterComparison](https://biomejs.dev/linter/rules/use-valid-character-comparison/)                    | Reject character comparisons against strings of incompatible length                     | No fix                 |
-| [noUselessQualifier](https://biomejs.dev/linter/rules/no-useless-qualifier/)                                       | Remove redundant namespace or enum qualification inside its own scope                   | Native unsafe          |
-| [useCatchErrorName](https://biomejs.dev/linter/rules/use-catch-error-name/)                                        | Standardize catch bindings as `error`                                                   | Native unsafe          |
-| [noUnresolvedDefaultImport](https://biomejs.dev/linter/rules/no-unresolved-default-import/)                        | Reject default imports from resolved modules without a default export                   | No fix                 |
-| [useConsistentBooleanName](https://biomejs.dev/linter/rules/use-consistent-boolean-name/)                          | Require boolean prefixes and reserve them for boolean values and predicates             | No fix                 |
-| [useConsistentFontWeightNotation](https://biomejs.dev/linter/rules/use-consistent-font-weight-notation/)           | Use the default numeric font-weight notation, preserving variable references            | Native safe            |
-
-For example, an `@property` with `syntax: '<length>'` cannot have `initial-value: red`; `0px` is valid.
 
 Treat boolean naming as a machine-enforced convention, not a recurring author preference. Use names such as
 `isReady`, `hasAccess`, and `IS_BUTTON_DISABLED_BY_DEFAULT`; preserve `UPPER_SNAKE_CASE` for module constants.
@@ -142,8 +102,11 @@ instead of disabling the rule globally. See the rule's
 
 Do not enable `noTailwindRestyledComponents` globally: consumer appearance overrides are intentional in a UI kit. Likewise,
 undeclared custom-property checks must account for variables supplied by consumers and Base UI. Keep logical-property
-conversion scoped to deliberate RTL work; a global fix must not silently rewrite pinned vendor extensions. Framework
-rules for unused stacks, such as Svelte, do not belong here.
+conversion scoped to deliberate RTL work; a global fix must not silently rewrite pinned vendor extensions.
+
+Test rules must match Storybook's Vitest environment. Keep lifecycle hooks available for setup and cleanup; do not
+adopt a blanket hook prohibition. Rules specific to unused frameworks or libraries, including Jasmine and TanStack
+Query, do not belong here. CommonJS configuration files under `config/svgr` are intentional and remain in lint scope.
 
 Do not enable `noDisabledAttribute` globally. It is an opinionated usability rule, not a WCAG requirement. Native
 `disabled` and focusable `aria-disabled` controls serve different interaction patterns; preserve the component's native
