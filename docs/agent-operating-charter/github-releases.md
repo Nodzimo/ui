@@ -71,7 +71,7 @@ jobs:
 ### Required Pieces
 
 - `publish-package` runs first so GitHub Release creation is blocked when GitHub Packages publishing fails.
-- `bun ci` keeps the GitHub Packages workflow lockfile-strict and aligned with other CI/Nixpacks install phases.
+- `bun ci` installs dependencies from the lockfile and fails when it is out of sync with the manifest.
 - `bun run build:all` regenerates icons, builds JS/types, and builds the published stylesheet before packaging.
 - `bun publish --registry https://npm.pkg.github.com` sends the package to GitHub Packages without changing
   `publishConfig.registry`, keeping npmjs as the default local publish target.

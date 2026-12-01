@@ -305,9 +305,7 @@ Component usage guides keep existing Autodocs and follow
 
 ## Storybook Deployment
 
-The public Storybook deploys as a static Coolify/Nixpacks site at `ui.nodzimo.com` with generated output outside git.
-
-See [docs/agent-operating-charter/storybook-deployment.md](docs/agent-operating-charter/storybook-deployment.md).
+See [Storybook Deployment](docs/agent-operating-charter/storybook-deployment.md) for the public Coolify deployment.
 
 ## Local Consumer Testing
 
