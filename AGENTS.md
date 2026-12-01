@@ -303,9 +303,10 @@ See [docs/agent-operating-charter/storybook.md](docs/agent-operating-charter/sto
 Component usage guides keep existing Autodocs and follow
 [the component documentation decision](docs/agent-operating-charter/component-documentation-decision.md).
 
-## Storybook Deployment
+## Storybook Build And Public Assets
 
-See [Storybook Deployment](docs/agent-operating-charter/storybook-deployment.md) for the public Coolify deployment.
+See [Storybook Build And Public Assets](docs/agent-operating-charter/storybook-deployment.md) for the static build and
+public download URLs.
 
 ## Local Consumer Testing
 

@@ -22,7 +22,7 @@ part of the published library JS entrypoints.
   Autodocs, showcase prose, file naming, and Markdown/MDX artifact isolation with verification evidence.
 - [Calendar DayPicker Contract And Storybook Decision](calendar-day-picker-contract-decision.md): Calendar defaults,
   disabled semantics, locale mapping, and representative-control boundaries.
-- [Storybook Deployment](storybook-deployment.md): public static deployment through Coolify.
+- [Storybook Build And Public Assets](storybook-deployment.md): static build output and stable download URLs.
 
 Use `component-docs-writer` for component usage guides and showcase explanations, `storybook-story-writer` for
 executable stories, and [Verification](verification.md) for build/runtime checks.
