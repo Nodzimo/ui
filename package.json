@@ -213,7 +213,7 @@
 		"react-dom": "19.x"
 	},
 	"engines": {
-		"bun": "1.3.x",
+		"bun": "1.4.x",
 		"node": "26.x"
 	},
 	"publishConfig": {
